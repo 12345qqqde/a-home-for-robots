@@ -1,0 +1,1747 @@
+2026-12-06T04:44:31.040Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T04:44:31.042Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T04:44:31.270Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T04:44:31.272Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T04:44:31.301Z [INFO] [zion-mcp] Daemon listening on tcp://127.0.0.1:6220 
+2026-12-06T04:44:31.301Z [INFO] [zion-mcp] Backend environment: production (api=https://zionbackend.functorz.com) 
+2026-12-06T04:44:34.314Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T04:44:34.316Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T04:45:01.288Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T04:45:01.289Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T04:45:31.288Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T04:45:31.289Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T04:46:01.299Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T04:46:01.300Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T04:46:31.307Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T04:46:31.308Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T04:47:01.321Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T04:47:01.321Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T04:47:31.335Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T04:47:31.336Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T04:48:01.348Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T04:48:01.349Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T04:48:31.357Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T04:48:31.358Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T04:49:01.360Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T04:49:01.360Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T04:49:31.376Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T04:49:31.376Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T04:50:01.378Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T04:50:01.379Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T04:50:31.391Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T04:50:31.392Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T04:51:01.396Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T04:51:01.397Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T04:51:31.411Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T04:51:31.413Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T04:52:01.419Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T04:52:01.420Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T04:52:31.419Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T04:52:31.421Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T04:53:01.433Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T04:53:01.434Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T04:53:31.434Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T04:53:31.435Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T04:54:01.439Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T04:54:01.440Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T04:54:31.455Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T04:54:31.455Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T04:55:01.455Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T04:55:01.456Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T04:55:31.464Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T04:55:31.464Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T04:56:01.476Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T04:56:01.477Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T04:56:31.480Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T04:56:31.481Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T04:57:01.490Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T04:57:01.491Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T04:57:31.504Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T04:57:31.505Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T04:58:01.506Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T04:58:01.506Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T04:58:31.517Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T04:58:31.518Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T04:59:01.523Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T04:59:01.524Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T04:59:31.532Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T04:59:31.533Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:00:01.546Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:00:01.547Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:00:31.549Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:00:31.550Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:01:01.563Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:01:01.564Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:01:31.574Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:01:31.574Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:02:01.585Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:02:01.586Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:02:31.599Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:02:31.600Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:03:01.607Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:03:01.608Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:03:31.611Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:03:31.612Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:04:01.623Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:04:01.624Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:04:31.625Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:04:31.626Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:05:01.627Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:05:01.628Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:05:31.633Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:05:31.634Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:06:01.639Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:06:01.640Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:06:31.652Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:06:31.653Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:07:01.658Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:07:01.660Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:07:31.659Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:07:31.660Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:08:01.665Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:08:01.666Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:08:31.668Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:08:31.669Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:09:01.679Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:09:01.680Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:09:31.687Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:09:31.688Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:10:01.700Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:10:01.701Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:10:31.707Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:10:31.707Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:11:01.709Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:11:01.710Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:11:31.712Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:11:31.713Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:12:01.719Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:12:01.720Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:12:31.720Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:12:31.721Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:13:01.732Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:13:01.733Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:13:31.737Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:13:31.738Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:14:01.737Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:14:01.737Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:14:31.743Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:14:31.744Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:15:01.747Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:15:01.748Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:15:31.750Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:15:31.751Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:16:01.760Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:16:01.761Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:16:31.767Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:16:31.768Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:17:01.775Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:17:01.776Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:17:31.781Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:17:31.782Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:18:01.784Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:18:01.785Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:18:31.794Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:18:31.794Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:19:01.794Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:19:01.795Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:19:31.805Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:19:31.806Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:20:01.805Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:20:01.805Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:20:31.807Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:20:31.808Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:21:01.820Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:21:01.821Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:21:31.823Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:21:31.824Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:22:01.825Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:22:01.826Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:22:31.838Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:22:31.839Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:23:01.848Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:23:01.848Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:23:31.850Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:23:31.850Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:24:01.859Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:24:01.859Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:24:31.872Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:24:31.872Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:25:01.879Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:25:01.880Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:25:31.888Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:25:31.889Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:26:01.899Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:26:01.899Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:26:31.900Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:26:31.900Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:27:01.907Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:27:01.907Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:27:31.921Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:27:31.921Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:28:01.936Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:28:01.937Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:28:31.944Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:28:31.944Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:29:01.952Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:29:01.953Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:29:31.964Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:29:31.965Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:30:01.965Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:30:01.966Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:30:31.979Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:30:31.979Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:31:01.988Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:31:01.989Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:31:31.998Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:31:31.999Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:32:02.003Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:32:02.004Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:32:32.011Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:32:32.012Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:33:02.021Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:33:02.022Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:33:32.025Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:33:32.026Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:34:02.038Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:34:02.038Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:34:32.043Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:34:32.044Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:35:02.047Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:35:02.047Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:35:32.051Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:35:32.051Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:36:02.063Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:36:02.064Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:36:32.073Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:36:32.074Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:37:02.084Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:37:02.085Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:37:32.095Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:37:32.097Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:38:02.100Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:38:02.101Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:38:32.110Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:38:32.111Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:39:02.125Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:39:02.126Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:39:32.131Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:39:32.131Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:40:02.133Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:40:02.133Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:40:32.141Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:40:32.142Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:41:02.143Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:41:02.144Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:41:32.153Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:41:32.154Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:42:02.153Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:42:02.154Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:42:32.161Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:42:32.162Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:43:02.164Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:43:02.165Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:43:32.172Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:43:32.172Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:44:02.175Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:44:02.176Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:44:32.183Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:44:32.184Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:45:02.190Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:45:02.190Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:45:32.200Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:45:32.201Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:46:02.201Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:46:02.202Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:46:32.202Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:46:32.203Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:47:02.207Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:47:02.208Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:47:32.211Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:47:32.212Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:48:02.213Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:48:02.214Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:48:32.219Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:48:32.220Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:49:02.229Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:49:02.230Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:49:32.235Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:49:32.236Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:50:02.249Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:50:02.250Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:50:32.261Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:50:32.262Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:51:02.269Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:51:02.270Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:51:32.283Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:51:32.284Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:52:02.288Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:52:02.289Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:52:32.291Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:52:32.292Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:53:02.302Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:53:02.303Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:53:32.305Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:53:32.306Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:54:02.307Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:54:02.308Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:54:32.307Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:54:32.307Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:55:02.314Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:55:02.314Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:55:32.324Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:55:32.325Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:56:02.325Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:56:02.326Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:56:32.327Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:56:32.328Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:57:02.332Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:57:02.333Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:57:32.338Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:57:32.339Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:58:02.339Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:58:02.339Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:58:32.348Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:58:32.349Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:59:02.348Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:59:02.349Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T05:59:32.355Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T05:59:32.356Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:00:02.361Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:00:02.361Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:00:32.368Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:00:32.368Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:01:02.369Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:01:02.370Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:01:32.382Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:01:32.383Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:02:02.385Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:02:02.386Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:02:32.388Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:02:32.389Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:03:02.399Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:03:02.400Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:03:32.405Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:03:32.406Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:04:02.406Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:04:02.407Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:04:32.409Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:04:32.410Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:05:02.411Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:05:02.412Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:05:32.412Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:05:32.414Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:06:02.424Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:06:02.424Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:06:32.429Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:06:32.430Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:07:02.431Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:07:02.432Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:07:32.439Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:07:32.440Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:08:02.447Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:08:02.447Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:08:32.457Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:08:32.457Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:09:02.468Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:09:02.468Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:09:32.472Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:09:32.473Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:10:02.483Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:10:02.484Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:10:32.488Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:10:32.489Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:11:02.491Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:11:02.492Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:11:32.503Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:11:32.504Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:12:02.512Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:12:02.512Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:12:32.518Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:12:32.519Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:13:02.522Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:13:02.522Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:13:32.525Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:13:32.526Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:14:02.526Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:14:02.527Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:14:32.529Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:14:32.529Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:15:02.532Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:15:02.532Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:15:32.533Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:15:32.534Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:16:02.544Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:16:02.545Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:16:32.550Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:16:32.550Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:17:02.551Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:17:02.552Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:17:32.566Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:17:32.567Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:18:02.573Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:18:02.574Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:18:32.586Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:18:32.587Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:19:02.599Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:19:02.600Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:19:32.605Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:19:32.605Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:20:02.609Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:20:02.610Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:20:32.621Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:20:32.623Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:21:02.633Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:21:02.634Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:21:32.637Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:21:32.638Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:22:02.640Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:22:02.641Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:22:32.650Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:22:32.651Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:23:02.651Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:23:02.652Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:23:32.657Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:23:32.657Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:24:02.670Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:24:02.671Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:24:32.674Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:24:32.675Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:25:02.678Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:25:02.680Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:25:32.685Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:25:32.687Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:26:02.687Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:26:02.688Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:26:32.688Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:26:32.689Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:27:02.694Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:27:02.694Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:27:32.699Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:27:32.699Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:28:02.701Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:28:02.702Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:28:32.701Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:28:32.702Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:29:02.703Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:29:02.703Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:29:32.707Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:29:32.708Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:30:02.717Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:30:02.717Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:30:32.723Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:30:32.724Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:31:02.724Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:31:02.725Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:31:32.737Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:31:32.738Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:32:02.744Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:32:02.746Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:32:32.755Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:32:32.756Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:33:02.763Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:33:02.764Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:33:32.766Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:33:32.767Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:34:02.767Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:34:02.767Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:34:32.778Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:34:32.778Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:35:02.779Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:35:02.780Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:35:32.786Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:35:32.787Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:36:02.791Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:36:02.792Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:36:32.803Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:36:32.804Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:37:02.811Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:37:02.812Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:37:32.813Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:37:32.814Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:38:02.814Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:38:02.815Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:38:32.826Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:38:32.827Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:39:02.830Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:39:02.831Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:39:32.841Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:39:32.842Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:40:02.841Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:40:02.842Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:40:32.844Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:40:32.844Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:41:02.858Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:41:02.859Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:41:32.858Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:41:32.859Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:42:02.858Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:42:02.858Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:42:32.864Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:42:32.865Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:43:02.879Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:43:02.880Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:43:32.880Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:43:32.881Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:44:02.882Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:44:02.882Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:44:32.897Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:44:32.898Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:45:02.899Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:45:02.900Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:45:32.915Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:45:32.916Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:46:02.920Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:46:02.921Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:46:32.932Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:46:32.933Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:47:02.937Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:47:02.938Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:47:32.942Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:47:32.943Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:48:02.946Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:48:02.948Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:48:32.947Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:48:32.949Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:49:02.962Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:49:02.963Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:49:32.973Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:49:32.974Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:50:02.987Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:50:02.988Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:50:33.001Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:50:33.001Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:51:03.003Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:51:03.004Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:51:33.006Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:51:33.007Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:52:03.018Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:52:03.018Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:52:33.021Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:52:33.022Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:53:03.023Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:53:03.024Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:53:33.032Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:53:33.033Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:54:03.033Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:54:03.034Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:54:33.036Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:54:33.037Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:55:03.043Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:55:03.044Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:55:33.047Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:55:33.048Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:56:03.048Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:56:03.049Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:56:33.051Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:56:33.052Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:57:03.066Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:57:03.067Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:57:33.067Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:57:33.067Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:58:03.074Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:58:03.075Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:58:33.076Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:58:33.077Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:59:03.078Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:59:03.079Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T06:59:33.081Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T06:59:33.082Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:00:03.095Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:00:03.096Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:00:33.108Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:00:33.109Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:01:03.117Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:01:03.118Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:01:33.120Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:01:33.121Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:02:03.121Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:02:03.121Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:02:33.136Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:02:33.137Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:03:03.136Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:03:03.137Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:03:33.141Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:03:33.141Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:04:03.156Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:04:03.157Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:04:33.156Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:04:33.157Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:05:03.163Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:05:03.164Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:05:33.167Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:05:33.168Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:06:03.175Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:06:03.175Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:06:33.177Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:06:33.180Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:07:03.185Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:07:03.186Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:07:33.194Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:07:33.195Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:08:03.195Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:08:03.196Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:08:33.198Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:08:33.199Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:09:03.199Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:09:03.200Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:09:33.208Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:09:33.209Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:10:03.216Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:10:03.217Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:10:33.219Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:10:33.219Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:11:03.221Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:11:03.222Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:11:33.221Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:11:33.222Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:12:03.224Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:12:03.225Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:12:33.227Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:12:33.228Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:13:03.238Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:13:03.239Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:13:33.243Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:13:33.244Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:14:03.245Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:14:03.246Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:14:33.251Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:14:33.251Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:15:03.262Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:15:03.263Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:15:33.276Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:15:33.276Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:16:03.285Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:16:03.286Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:16:33.286Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:16:33.287Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:17:03.298Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:17:03.300Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:17:33.303Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:17:33.303Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:18:03.316Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:18:03.317Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:18:33.319Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:18:33.320Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:19:03.320Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:19:03.321Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:19:33.329Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:19:33.330Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:20:03.337Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:20:03.337Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:20:33.340Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:20:33.340Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:21:03.351Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:21:03.352Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:21:33.355Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:21:33.356Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:22:03.358Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:22:03.359Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:22:33.368Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:22:33.369Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:23:03.370Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:23:03.371Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:23:33.381Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:23:33.382Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:24:03.384Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:24:03.384Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:24:33.400Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:24:33.401Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:25:03.409Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:25:03.409Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:25:33.412Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:25:33.412Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:26:03.417Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:26:03.417Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:26:33.431Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:26:33.432Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:27:03.435Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:27:03.436Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:27:33.436Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:27:33.436Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:28:03.437Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:28:03.438Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:28:33.440Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:28:33.441Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:29:03.450Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:29:03.450Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:29:33.462Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:29:33.463Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:30:03.476Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:30:03.477Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:30:33.478Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:30:33.479Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:31:03.480Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:31:03.481Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:31:33.496Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:31:33.496Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:32:03.507Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:32:03.508Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:32:33.512Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:32:33.513Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:33:03.513Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:33:03.514Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:33:33.516Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:33:33.516Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:34:03.517Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:34:03.518Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:34:33.526Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:34:33.527Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:35:03.531Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:35:03.532Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:35:33.535Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:35:33.536Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:36:03.535Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:36:03.535Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:36:33.543Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:36:33.544Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:37:03.551Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:37:03.552Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:37:33.568Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:37:33.568Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:38:03.567Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:38:03.568Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:38:33.583Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:38:33.584Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:39:03.598Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:39:03.599Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:39:33.600Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:39:33.601Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:40:03.602Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:40:03.603Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:40:33.604Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:40:33.605Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:41:03.607Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:41:03.608Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:41:33.616Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:41:33.617Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:42:03.617Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:42:03.618Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:42:33.620Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:42:33.621Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:43:03.622Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:43:03.623Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:43:33.625Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:43:33.625Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:44:03.630Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:44:03.630Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:44:33.637Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:44:33.638Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:45:03.636Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:45:03.637Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:45:33.643Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:45:33.644Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:46:03.646Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:46:03.648Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:46:33.651Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:46:33.651Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:47:03.651Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:47:03.651Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:47:33.666Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:47:33.667Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:48:03.667Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:48:03.668Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:48:33.676Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:48:33.676Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:49:03.684Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:49:03.685Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:49:33.687Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:49:33.689Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:50:03.700Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:50:03.703Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:50:33.708Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:50:33.709Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:51:03.710Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:51:03.712Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:51:33.713Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:51:33.715Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:52:03.715Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:52:03.716Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:52:33.718Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:52:33.718Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:53:03.722Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:53:03.724Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:53:33.728Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:53:33.729Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:54:03.741Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:54:03.742Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:54:33.743Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:54:33.746Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:55:03.752Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:55:03.752Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:55:33.754Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:55:33.755Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:56:03.755Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:56:03.755Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:56:33.769Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:56:33.770Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:57:03.776Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:57:03.777Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:57:33.780Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:57:33.781Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:58:03.794Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:58:03.795Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:58:33.794Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:58:33.795Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:59:03.799Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:59:03.800Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T07:59:33.807Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T07:59:33.808Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:00:03.819Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:00:03.819Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:00:33.826Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:00:33.828Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:01:03.841Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:01:03.842Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:01:33.844Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:01:33.846Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:02:03.847Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:02:03.848Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:02:33.862Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:02:33.863Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:03:03.864Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:03:03.865Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:03:33.867Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:03:33.868Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:04:03.869Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:04:03.869Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:04:33.870Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:04:33.871Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:05:03.872Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:05:03.873Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:05:33.875Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:05:33.876Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:06:03.877Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:06:03.878Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:06:33.886Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:06:33.887Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:07:03.889Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:07:03.889Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:07:33.905Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:07:33.906Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:08:03.917Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:08:03.917Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:08:33.924Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:08:33.924Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:09:03.929Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:09:03.930Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:09:33.932Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:09:33.933Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:10:03.932Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:10:03.933Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:10:33.941Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:10:33.941Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:11:03.956Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:11:03.956Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:11:33.961Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:11:33.962Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:12:03.972Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:12:03.973Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:12:33.979Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:12:33.980Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:13:03.979Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:13:03.980Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:13:33.986Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:13:33.986Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:14:03.989Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:14:03.990Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:14:33.996Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:14:33.997Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:15:04.010Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:15:04.011Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:15:34.026Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:15:34.027Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:16:04.028Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:16:04.028Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:16:34.034Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:16:34.034Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:17:04.037Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:17:04.037Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:17:34.040Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:17:34.041Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:18:04.052Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:18:04.052Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:18:34.070Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:18:34.071Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:19:04.077Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:19:04.078Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:19:34.085Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:19:34.086Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:20:04.093Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:20:04.094Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:20:34.110Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:20:34.111Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:21:04.112Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:21:04.113Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:21:34.117Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:21:34.118Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:22:04.129Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:22:04.130Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:22:34.137Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:22:34.138Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:23:04.145Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:23:04.146Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:23:34.151Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:23:34.151Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:24:04.152Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:24:04.153Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:24:34.159Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:24:34.160Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:25:04.169Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:25:04.170Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:25:34.177Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:25:34.178Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:26:04.192Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:26:04.193Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:26:34.196Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:26:34.197Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:27:04.198Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:27:04.199Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:27:34.209Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:27:34.209Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:28:04.212Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:28:04.214Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:28:34.217Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:28:34.218Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:29:04.218Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:29:04.219Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:29:34.222Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:29:34.223Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:30:04.226Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:30:04.227Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:30:34.239Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:30:34.239Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:31:04.243Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:31:04.244Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:31:34.251Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:31:34.252Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:32:04.259Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:32:04.259Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:32:34.271Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:32:34.271Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:33:04.281Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:33:04.282Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:33:34.287Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:33:34.288Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:34:04.291Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:34:04.292Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:34:34.297Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:34:34.298Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:35:04.299Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:35:04.301Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:35:34.305Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:35:34.306Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:36:04.306Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:36:04.308Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:36:34.322Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:36:34.323Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:37:04.323Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:37:04.324Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:37:34.332Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:37:34.333Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:38:04.333Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:38:04.336Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:38:34.347Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:38:34.348Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:38:59.528Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:38:59.530Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:39:02.400Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:39:02.402Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:39:04.350Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:39:04.350Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:39:34.358Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:39:34.359Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:40:04.369Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:40:04.369Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:40:34.378Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:40:34.379Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:41:04.379Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:41:04.380Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:41:34.391Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:41:34.391Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:42:04.392Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:42:04.393Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:42:34.396Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:42:34.397Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:43:04.405Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:43:04.406Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:43:34.418Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:43:34.419Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:44:04.422Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:44:04.423Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:44:34.437Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:44:34.438Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:45:04.438Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:45:04.439Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:45:34.454Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:45:34.454Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:46:04.457Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:46:04.458Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:46:34.463Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:46:34.464Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:47:04.465Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:47:04.466Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:47:34.483Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:47:34.484Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:48:04.485Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:48:04.486Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:48:34.492Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:48:34.493Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:49:04.498Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:49:04.498Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:49:34.503Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:49:34.504Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:50:04.514Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:50:04.514Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:50:34.522Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:50:34.523Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:51:04.525Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:51:04.526Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:51:34.530Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:51:34.531Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:52:04.538Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:52:04.538Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:52:34.548Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:52:34.549Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:53:04.562Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:53:04.563Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:53:34.573Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:53:34.574Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:54:04.576Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:54:04.577Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:54:34.583Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:54:34.584Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:55:04.593Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:55:04.594Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:55:34.605Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:55:34.605Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:56:04.615Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:56:04.616Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:56:34.628Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:56:34.628Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:57:04.639Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:57:04.640Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:57:34.655Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:57:34.656Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:58:04.657Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:58:04.657Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:58:34.663Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:58:34.664Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:59:04.663Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:59:04.664Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T08:59:34.668Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T08:59:34.669Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:00:04.679Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:00:04.680Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:00:34.680Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:00:34.681Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:01:04.691Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:01:04.692Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:01:34.980Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:01:34.990Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:02:04.708Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:02:04.709Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:02:34.722Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:02:34.724Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:03:04.731Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:03:04.732Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:03:34.744Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:03:34.745Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:04:04.749Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:04:04.750Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:04:34.763Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:04:34.764Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:05:04.776Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:05:04.777Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:05:34.781Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:05:34.783Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:06:04.795Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:06:04.798Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:06:34.803Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:06:34.804Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:07:04.817Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:07:04.818Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:07:34.823Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:07:34.824Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:08:04.829Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:08:04.830Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:08:34.865Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:08:34.865Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:09:04.840Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:09:04.841Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:09:34.842Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:09:34.843Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:10:04.848Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:10:04.849Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:10:34.853Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:10:34.854Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:11:04.864Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:11:04.865Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:11:34.871Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:11:34.872Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:12:04.879Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:12:04.880Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:12:34.883Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:12:34.884Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:13:04.891Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:13:04.892Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:13:34.899Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:13:34.900Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:14:04.901Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:14:04.901Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:14:34.914Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:14:34.915Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:15:04.930Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:15:04.932Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:15:34.940Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:15:34.942Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:16:04.941Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:16:04.942Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:16:34.955Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:16:34.956Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:17:04.965Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:17:04.965Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:17:34.977Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:17:34.978Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:18:04.990Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:18:04.991Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:18:34.993Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:18:34.994Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:19:05.001Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:19:05.001Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:19:35.002Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:19:35.003Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:20:05.005Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:20:05.006Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:20:35.005Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:20:35.006Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:21:05.009Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:21:05.011Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:21:35.014Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:21:35.015Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:22:05.016Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:22:05.017Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:22:35.029Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:22:35.030Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:23:05.034Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:23:05.035Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:23:35.037Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:23:35.038Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:24:05.039Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:24:05.040Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:24:35.053Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:24:35.054Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:25:05.059Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:25:05.060Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:25:35.067Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:25:35.068Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:26:05.082Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:26:05.083Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:26:35.086Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:26:35.088Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:27:05.088Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:27:05.089Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:27:35.096Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:27:35.097Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:28:05.107Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:28:05.108Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:28:35.113Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:28:35.114Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:29:05.120Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:29:05.121Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:29:35.129Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:29:35.130Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:30:05.144Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:30:05.145Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:30:35.156Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:30:35.156Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:31:05.171Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:31:05.171Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:31:35.182Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:31:35.183Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:32:05.190Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:32:05.191Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:32:35.203Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:32:35.204Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:33:05.211Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:33:05.212Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:33:35.219Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:33:35.220Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:34:05.221Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:34:05.222Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:34:35.222Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:34:35.223Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:35:05.235Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:35:05.236Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:35:35.244Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:35:35.245Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:36:05.252Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:36:05.253Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:36:35.263Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:36:35.264Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:37:05.274Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:37:05.276Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:37:35.277Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:37:35.278Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:38:05.284Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:38:05.286Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:38:35.290Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:38:35.291Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:39:05.292Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:39:05.293Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:39:35.306Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:39:35.307Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:40:05.317Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:40:05.318Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:40:35.332Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:40:35.333Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:41:05.346Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:41:05.349Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:41:35.361Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:41:35.362Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:42:05.373Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:42:05.374Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:42:35.405Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:42:35.406Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:43:05.406Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:43:05.407Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:43:35.411Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:43:35.412Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:44:05.420Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:44:05.420Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:44:35.432Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:44:35.433Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:45:05.445Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:45:05.446Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:45:35.455Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:45:35.455Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:46:05.455Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:46:05.456Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:46:35.462Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:46:35.462Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:47:05.468Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:47:05.469Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:47:35.474Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:47:35.475Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:48:05.479Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:48:05.480Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:48:35.482Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:48:35.483Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:49:05.492Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:49:05.493Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:49:35.493Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:49:35.493Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:50:05.496Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:50:05.497Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:50:35.510Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:50:35.511Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:51:05.520Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:51:05.521Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:51:35.532Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:51:35.533Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:52:05.534Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:52:05.535Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:52:35.551Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:52:35.552Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:53:05.557Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:53:05.558Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:53:35.565Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:53:35.566Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:54:05.571Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:54:05.572Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:54:35.579Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:54:35.580Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:55:05.591Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:55:05.592Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:55:35.597Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:55:35.598Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:56:05.604Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:56:05.605Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:56:35.607Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:56:35.608Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:57:05.611Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:57:05.613Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:57:35.617Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:57:35.618Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:58:05.617Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:58:05.618Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:58:35.627Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:58:35.628Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:59:05.642Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:59:05.642Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T09:59:35.654Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T09:59:35.655Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:00:05.663Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:00:05.664Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:00:35.673Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:00:35.674Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:01:05.687Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:01:05.688Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:01:35.698Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:01:35.698Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:02:05.706Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:02:05.706Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:02:35.718Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:02:35.719Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:03:05.731Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:03:05.732Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:03:35.741Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:03:35.741Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:04:05.746Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:04:05.747Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:04:35.749Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:04:35.749Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:05:05.754Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:05:05.755Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:05:35.765Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:05:35.766Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:06:05.776Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:06:05.777Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:06:35.785Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:06:35.786Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:07:05.787Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:07:05.787Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:07:35.794Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:07:35.795Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:08:05.809Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:08:05.810Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:08:35.825Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:08:35.826Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:09:05.831Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:09:05.832Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:09:35.836Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:09:35.836Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:10:05.840Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:10:05.841Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:10:35.841Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:10:35.841Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:11:05.854Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:11:05.855Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:11:35.858Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:11:35.859Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:12:05.870Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:12:05.870Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:12:35.882Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:12:35.883Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:13:05.886Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:13:05.888Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:13:35.898Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:13:35.899Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:14:05.911Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:14:05.912Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:14:35.912Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:14:35.913Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:15:05.926Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:15:05.927Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:15:35.936Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:15:35.937Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:16:05.937Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:16:05.939Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:16:35.951Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:16:35.952Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:17:05.958Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:17:05.959Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:17:35.961Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:17:35.962Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:18:05.971Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:18:05.972Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:18:35.973Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:18:35.974Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:19:05.979Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:19:05.980Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:19:35.995Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:19:35.996Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:20:06.006Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:20:06.007Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:20:36.021Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:20:36.021Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:21:06.025Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:21:06.026Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:21:36.031Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:21:36.032Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:22:06.041Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:22:06.042Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:22:36.048Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:22:36.051Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:23:06.061Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:23:06.062Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:23:36.075Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:23:36.076Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:24:06.077Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:24:06.079Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:24:36.085Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:24:36.086Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:25:06.093Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:25:06.094Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:25:36.102Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:25:36.103Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:26:06.117Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:26:06.118Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:26:36.129Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:26:36.129Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:27:06.144Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:27:06.144Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:27:36.156Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:27:36.157Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:28:06.170Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:28:06.171Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:28:36.184Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:28:36.185Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:29:06.194Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:29:06.195Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:29:36.205Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:29:36.206Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:30:06.209Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:30:06.210Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:30:36.224Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:30:36.225Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:31:06.229Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:31:06.230Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:31:36.239Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:31:36.240Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:32:06.241Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:32:06.241Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:32:36.244Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:32:36.245Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:33:06.258Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:33:06.258Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:33:36.265Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:33:36.266Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:34:06.278Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:34:06.279Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:34:36.287Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:34:36.288Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:35:06.301Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:35:06.302Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:35:36.309Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:35:36.309Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:36:06.311Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:36:06.312Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:36:36.321Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:36:36.322Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:37:06.319Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:37:06.320Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:37:36.322Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:37:36.323Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:38:06.329Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:38:06.330Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:38:36.334Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:38:36.334Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:39:06.345Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:39:06.346Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:39:36.353Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:39:36.354Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:40:06.358Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:40:06.359Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:40:36.371Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:40:36.372Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:41:06.372Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:41:06.373Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:41:36.375Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:41:36.376Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:42:06.389Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:42:06.391Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:42:36.395Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:42:36.396Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:43:06.404Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:43:06.405Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:43:36.416Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:43:36.417Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:44:06.429Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:44:06.430Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:44:36.438Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:44:36.440Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:45:06.442Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:45:06.443Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:45:36.445Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:45:36.446Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:46:06.446Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:46:06.447Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:46:36.459Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:46:36.459Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:47:06.464Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:47:06.466Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:47:36.467Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:47:36.468Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:48:06.475Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:48:06.476Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:48:36.490Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:48:36.491Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:49:06.494Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:49:06.495Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:49:36.501Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:49:36.502Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:50:06.503Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:50:06.504Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:50:36.510Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:50:36.511Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:51:06.514Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:51:06.515Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:51:36.527Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:51:36.529Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:52:06.538Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:52:06.540Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:52:36.543Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:52:36.544Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:53:06.546Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:53:06.547Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:53:36.556Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:53:36.557Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:54:06.565Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:54:06.566Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:54:36.582Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:54:36.583Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:55:06.587Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:55:06.587Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:55:36.588Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:55:36.589Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:56:06.594Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:56:06.595Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:56:36.610Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:56:36.611Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:57:06.613Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:57:06.613Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:57:36.618Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:57:36.619Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:58:06.626Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:58:06.627Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:58:36.629Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:58:36.630Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:59:06.644Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:59:06.645Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T10:59:36.652Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T10:59:36.654Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:00:06.656Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:00:06.657Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:00:36.660Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:00:36.661Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:01:06.673Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:01:06.674Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:01:36.684Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:01:36.687Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:02:06.698Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:02:06.699Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:02:36.712Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:02:36.713Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:03:06.717Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:03:06.718Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:03:36.724Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:03:36.726Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:04:06.733Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:04:06.734Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:04:36.746Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:04:36.747Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:05:06.757Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:05:06.759Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:05:36.763Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:05:36.764Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:06:06.774Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:06:06.775Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:06:36.782Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:06:36.782Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:07:06.794Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:07:06.797Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:07:36.808Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:07:36.809Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:08:06.823Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:08:06.824Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:08:36.834Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:08:36.835Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:09:06.841Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:09:06.842Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:09:36.855Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:09:36.858Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:10:06.870Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:10:06.871Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:10:36.878Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:10:36.879Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:11:06.879Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:11:06.880Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:11:36.884Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:11:36.884Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:12:06.885Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:12:06.885Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:12:36.886Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:12:36.887Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:13:06.890Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:13:06.891Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:13:36.900Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:13:36.901Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:14:06.903Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:14:06.904Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:14:36.907Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:14:36.908Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:15:06.915Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:15:06.916Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:15:36.929Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:15:36.930Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:16:06.934Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:16:06.935Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:16:36.937Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:16:36.938Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:17:06.938Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:17:06.939Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:17:36.944Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:17:36.945Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:18:06.959Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:18:06.960Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:18:36.968Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:18:36.969Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:19:06.970Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:19:06.971Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:19:36.982Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:19:36.982Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:20:06.996Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:20:06.997Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:20:36.997Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:20:36.998Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:21:07.010Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:21:07.011Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:21:37.022Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:21:37.023Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:22:07.029Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:22:07.029Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:22:37.033Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:22:37.034Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:23:07.049Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:23:07.050Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:23:37.058Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:23:37.059Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:24:07.070Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:24:07.070Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:24:37.073Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:24:37.074Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:25:07.079Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:25:07.080Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:25:37.088Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:25:37.088Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:26:07.100Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:26:07.101Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:26:37.114Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:26:37.115Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:27:07.125Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:27:07.125Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:27:37.132Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:27:37.133Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:28:07.145Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:28:07.146Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:28:37.149Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:28:37.151Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:29:07.156Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:29:07.157Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:29:37.158Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:29:37.159Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:30:07.161Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:30:07.162Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:30:37.176Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:30:37.177Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:31:07.190Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:31:07.191Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:31:37.197Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:31:37.198Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:32:07.211Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:32:07.212Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:32:37.222Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:32:37.222Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:33:07.231Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:33:07.232Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:33:37.238Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:33:37.239Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:34:07.251Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:34:07.252Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:34:37.256Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:34:37.257Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:35:07.269Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:35:07.272Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:35:37.282Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:35:37.283Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:36:07.283Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:36:07.284Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:36:37.292Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:36:37.293Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:37:07.299Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:37:07.300Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:37:37.301Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:37:37.302Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:38:07.312Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:38:07.313Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:38:37.320Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:38:37.321Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:39:07.330Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:39:07.332Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:39:37.344Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:39:37.345Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:40:07.351Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:40:07.352Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:40:37.353Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:40:37.354Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:41:07.366Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:41:07.369Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:41:37.379Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:41:37.380Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:42:07.393Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:42:07.394Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:42:37.406Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:42:37.407Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:43:07.418Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:43:07.419Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:43:37.426Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:43:37.426Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:44:07.429Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:44:07.430Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:44:37.440Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:44:37.442Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:45:07.450Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:45:07.451Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:45:37.461Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:45:37.462Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:46:07.463Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:46:07.463Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:46:37.479Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:46:37.479Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:47:07.487Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:47:07.488Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:47:37.493Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:47:37.494Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:48:07.508Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:48:07.509Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:48:37.510Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:48:37.511Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:49:07.511Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:49:07.512Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:49:37.518Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:49:37.519Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:50:07.526Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:50:07.527Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:50:37.537Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:50:37.537Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:51:07.546Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:51:07.548Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:51:37.550Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:51:37.550Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:52:07.551Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:52:07.552Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:52:37.562Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:52:37.563Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:53:07.571Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:53:07.572Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:53:37.576Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:53:37.577Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:54:07.575Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:54:07.576Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:54:37.581Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:54:37.582Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:55:07.594Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:55:07.595Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:55:37.601Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:55:37.601Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:56:07.614Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:56:07.615Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:56:37.619Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:56:37.620Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:57:07.634Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:57:07.635Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:57:37.648Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:57:37.649Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 
+2026-12-06T11:58:07.653Z [INFO] [zion-mcp] Daemon idle timeout reached; shutting down 
+2026-12-06T11:58:07.675Z [ERROR] [zion-mcp] [CredentialStore] JWT token has expired 
+2026-12-06T11:58:07.676Z [ERROR] [zion-mcp] [CredentialStore] Global credentials are invalid or expired 

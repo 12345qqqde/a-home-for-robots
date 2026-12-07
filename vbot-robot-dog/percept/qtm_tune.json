@@ -1,0 +1,37 @@
+[
+ {
+  "scale": 35,
+  "ratio": 4.0,
+  "tier": "fast",
+  "pen": 820,
+  "ok": true,
+  "samples": 10,
+  "valid": 0,
+  "order": null,
+  "length": null,
+  "raw_energy": -1640.0,
+  "task": "e8c39406",
+  "elapsed": 14.12
+ },
+ {
+  "scale": 15,
+  "ratio": 8.0,
+  "tier": "fast",
+  "pen": 704,
+  "ok": true,
+  "samples": 10,
+  "valid": 5,
+  "order": [
+   4,
+   1,
+   5,
+   0,
+   2,
+   3
+  ],
+  "length": 15.6316,
+  "raw_energy": -7978.0,
+  "task": "380ab6bf",
+  "elapsed": 14.64
+ }
+]

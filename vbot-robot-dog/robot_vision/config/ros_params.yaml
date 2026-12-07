@@ -1,0 +1,90 @@
+# ROS 2 node parameters.
+#
+# `params.yaml` is the single source of truth for the algorithms in `core/` and is
+# read directly by Python. rclpy cannot consume that file: ROS requires each node
+# name to be a top-level key with `ros__parameters` underneath, and Jazzy's parser
+# rejects the flat layout outright ("Cannot have a value before ros__parameters").
+#
+# This file mirrors the values in `params.yaml` in the layout rclpy expects.
+# Keep the two in sync when tuning. Node names must match the `name=` in the launch file.
+
+/**:
+  ros__parameters:
+    # camera
+    color_width: 640
+    color_height: 480
+    color_fps: 30
+    depth_width: 640
+    depth_height: 480
+    depth_fps: 30
+    # Lock exposure after calibration so colour does not drift with ambient light.
+    lock_exposure: true
+    exposure_us: 8000
+    gain: 64.0
+
+    # depth
+    # Native vs learned depth: per-pixel relative disagreement above this means we
+    # trust the learned reconstruction instead of the raw sensor.
+    consistency_threshold: 0.02
+    temporal_alpha: 0.30
+    temporal_persistence: 3
+    outlier_std_ratio: 2.0
+    voxel_size: 0.002
+
+    # block_detector
+    model: "models/block_yolov8n.onnx"
+    conf_threshold: 0.60
+    nms_threshold: 0.45
+    input_size: 640
+
+    # block_pose
+    plane_ransac_threshold: 0.004
+    plane_ransac_iterations: 200
+    cluster_tolerance: 0.015
+    cluster_min_points: 80
+    min_visibility: 0.60
+
+    # face_gate
+    # Values read as float by the nodes must be written as float here: rclpy rejects
+    # an INTEGER override when the declared default is a DOUBLE.
+    detector_model: "models/face_yunet.onnx"
+    recognizer_model: "models/face_sface.onnx"
+    liveness_model: "models/liveness_minifasnet.onnx"
+    similarity_threshold: 0.45
+    liveness_threshold: 0.50
+    min_face_size: 80.0
+    min_sharpness: 60.0
+    brightness_min: 40.0
+    brightness_max: 220.0
+    vote_window: 5
+    vote_agree: 3
+
+    # grasp
+    gripper_max_width: 0.080
+    width_margin: 0.002
+    approach_height: 0.080
+    lift_height: 0.100
+    max_candidates: 3
+    reach_limit: 0.600
+
+    # cascade — supervisor reads these with a `cascade_` prefix
+    cascade_execute: 0.70
+    cascade_retry_capture: 0.50
+    cascade_change_view: 0.30
+    cascade_abort_after_retries: 3
+
+    # supervisor
+    heartbeat_hz: 10.0
+    stale_after: 1.0
+    low_confidence_hold: 0.40
+
+    # usb_cam_driver (face camera)
+    device_index: 0
+    face_width: 1280
+    face_height: 720
+    face_fps: 30
+
+    # face_recognizer / mission_manager / arm_executor
+    gallery: "data/face_gallery.sqlite3"
+    target_class: ""
+    sim_action_duration: 0.8

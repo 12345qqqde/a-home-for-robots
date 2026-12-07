@@ -1,0 +1,197 @@
+Subscribing to topic '/voice/event' (key: aorta/default/pub/voice/event)
+--- Message 1 ---
+{
+  aorta_header: {
+    publish_stamp_ns: 1796540514233521480,
+    publisher_node: "baidu_speech_service",
+    sequence: 542
+  },
+  session_id: 3,
+  generation: 1,
+  payload_type: MachineLanguageEvent,
+  payload: {
+    phase: CREATE,
+    channel: 3,
+    mixer_session_id: 8
+  },
+  provider_id: BAIDU,
+  user_interaction_context: {
+    user_interaction_id: "01a24a24-f173-7781-8717-8e1d9cc612dd",
+    source_event_type: UserVoiceLocal,
+    source_timestamp_ns: 1796540264819250918
+  }
+}
+
+
+--- Message 2 ---
+{
+  aorta_header: {
+    publish_stamp_ns: 1796540514233680273,
+    publisher_node: "baidu_speech_service",
+    sequence: 543
+  },
+  session_id: 3,
+  generation: 1,
+  payload_type: TtsStartEvent,
+  payload: {
+    text: "\u6211\u6B63\u8DB4\u7740\u5145\u7535",
+    interrupt_generation: 1,
+    link: BAIDU_ACTIVE,
+    kind: ACTIVE,
+    audio_session_id: 8,
+    expected_first_frame_timeout_ms: 0
+  },
+  provider_id: BAIDU,
+  user_interaction_context: {
+    user_interaction_id: "01a24a24-f173-7781-8717-8e1d9cc612dd",
+    source_event_type: UserVoiceLocal,
+    source_timestamp_ns: 1796540264819250918
+  }
+}
+
+
+--- Message 3 ---
+{
+  aorta_header: {
+    publish_stamp_ns: 1796540516085179162,
+    publisher_node: "baidu_speech_service",
+    sequence: 544
+  },
+  session_id: 3,
+  generation: 1,
+  payload_type: TtsDataCompleteEvent,
+  payload: {
+    link: BAIDU_ACTIVE
+  },
+  provider_id: BAIDU,
+  user_interaction_context: {
+    user_interaction_id: "01a24a24-f173-7781-8717-8e1d9cc612dd",
+    source_event_type: UserVoiceLocal,
+    source_timestamp_ns: 1796540264819250918
+  }
+}
+
+
+--- Message 4 ---
+{
+  aorta_header: {
+    publish_stamp_ns: 1796540516631230137,
+    publisher_node: "baidu_speech_service",
+    sequence: 545
+  },
+  session_id: 3,
+  generation: 1,
+  payload_type: MachineLanguageEvent,
+  payload: {
+    phase: CREATE,
+    channel: 3,
+    mixer_session_id: 9
+  },
+  provider_id: BAIDU,
+  user_interaction_context: {
+    user_interaction_id: "01a24a24-f173-7781-8717-8e1d9cc612dd",
+    source_event_type: UserVoiceLocal,
+    source_timestamp_ns: 1796540264819250918
+  }
+}
+
+
+--- Message 5 ---
+{
+  aorta_header: {
+    publish_stamp_ns: 1796540516631404263,
+    publisher_node: "baidu_speech_service",
+    sequence: 546
+  },
+  session_id: 3,
+  generation: 1,
+  payload_type: TtsStartEvent,
+  payload: {
+    text: "\u6211\u5148\u8DB4\u7740\uFF0C\u8BF7\u8BA9\u6211\u7AD9\u8D77\u6765",
+    interrupt_generation: 1,
+    link: BAIDU_ACTIVE,
+    kind: ACTIVE,
+    audio_session_id: 9,
+    expected_first_frame_timeout_ms: 0
+  },
+  provider_id: BAIDU,
+  user_interaction_context: {
+    user_interaction_id: "01a24a24-f173-7781-8717-8e1d9cc612dd",
+    source_event_type: UserVoiceLocal,
+    source_timestamp_ns: 1796540264819250918
+  }
+}
+
+
+--- Message 6 ---
+{
+  aorta_header: {
+    publish_stamp_ns: 1796540516646926556,
+    publisher_node: "baidu_speech_service",
+    sequence: 547
+  },
+  session_id: 3,
+  generation: 1,
+  payload_type: MachineLanguageEvent,
+  payload: {
+    phase: END,
+    channel: 3,
+    mixer_session_id: 8,
+    reason: "interrupted"
+  },
+  provider_id: BAIDU,
+  user_interaction_context: {
+    user_interaction_id: "01a24a24-f173-7781-8717-8e1d9cc612dd",
+    source_event_type: UserVoiceLocal,
+    source_timestamp_ns: 1796540264819250918
+  }
+}
+
+
+--- Message 7 ---
+{
+  aorta_header: {
+    publish_stamp_ns: 1796540516647054265,
+    publisher_node: "baidu_speech_service",
+    sequence: 548
+  },
+  session_id: 3,
+  generation: 1,
+  payload_type: TtsPlaybackCompleteEvent,
+  payload: {
+    link: BAIDU_ACTIVE,
+    interrupted: true,
+    reason: "interrupted",
+    audio_session_id: 8
+  },
+  provider_id: BAIDU,
+  user_interaction_context: {
+    user_interaction_id: "01a24a24-f173-7781-8717-8e1d9cc612dd",
+    source_event_type: UserVoiceLocal,
+    source_timestamp_ns: 1796540264819250918
+  }
+}
+
+
+--- Message 8 ---
+{
+  aorta_header: {
+    publish_stamp_ns: 1796540517976257906,
+    publisher_node: "baidu_speech_service",
+    sequence: 549
+  },
+  session_id: 3,
+  generation: 1,
+  payload_type: TtsDataCompleteEvent,
+  payload: {
+    link: BAIDU_ACTIVE
+  },
+  provider_id: BAIDU,
+  user_interaction_context: {
+    user_interaction_id: "01a24a24-f173-7781-8717-8e1d9cc612dd",
+    source_event_type: UserVoiceLocal,
+    source_timestamp_ns: 1796540264819250918
+  }
+}
+
+

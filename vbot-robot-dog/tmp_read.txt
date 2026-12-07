@@ -1,0 +1,45 @@
+﻿������ ��1~2A ��ת�����ٶ�բ��
+                # һ��һ�٣�����·ʱ���� block��stats ����ʵ����
+                if self._charging() and not self.charge_override:
+                    vel.update(vx=0.0, vy=0.0, wz=0.0)
+                    self.out = (0.0, 0.0)
+                    self.block["charge"] += 1
+                    return
+                # --- Ӳբ 3.5����ײ��⣨raw ģʽҲ��Ч��---
+                # �û�ָ�2026-12-07������Ť��/���Ϊ����ײ��������֤�ݡ�
+                # raw ֱͨ�ص���������״�բ��front/panic/turn����������һ����
+                # ��ײ�˱���ͣ ���� ������ raw ģʽ��Ψһ���ڸڵ�������ߡ�
+                if self._collision_tick(now, abs(vx_w)):
+                    vel.update(vx=0.0, vy=0.0, wz=0.0)
+                    self.out = (0.0, 0.0)
+                    self.block["real_collision"] = \
+                        self.block.get("real_collision", 0) + 1
+                    try:
+                        self.log("��ײ a=%.2fg ��λ%.0f�� �� ͣ��+���(%.2f,%.2f)"
+                                 % (self.coll_event["a"],
+                                    math.degrees(self.coll_event["bearing"]),
+                                    self.coll_event["x"], self.coll_event["y"]))
+                    except Exception:
+                        pass
+                    return
+      
+====CONST====
+= 0.30
+MAX_WZ = 0.60
+K_REP_X = 0.10         # ������ vx ������
+K_REP_W = 0.35         # ������ wz ������
+# ---- ��ײ��⣨2026-12-07���û�ָ�Ť��/���������ײ��----
+# ����ʵ�⣨/imu_raw ��λ g������Ϣ |a|=1.020��0.002��������̬ p90=1.021��
+# ˲�� 1.469��footfall �������2.0g ֻ������ײ��/��� ���� ��̬����֮����
+# 0.5g �����������״��ϰ����ߡ�ϸ�ˡ�����ջ�������ĵ�������������
+# �����˲�����ײ�ˣ�ײ�˲���ײ��
+IMU_HIT_G = 2.0        # ��ײ�����ֵ��g��
+COLL_ARM_VX = 0.05     # ����ǰ�����ڴ��ٲ���װ�ж���վ�Ų�����̸ײ��
+COLL_COOLDOWN_S = 2.0  # һ��ײ�������ȴ����ͬһ����ظ�����
+COLL_MARK_TTL = 600.0  # ��ʵ�ϰ���Ǵ��ʱ��������ϵ��10 ���ӣ�
+REAL_MARK_D = 0.30     # ײ�������ڽӴ���λ��Զ���״�ԭ����Ӵ�����ƣ�
+
+
+def _clamp(v, lo, hi):
+    return lo if v < lo else (hi if v > hi else v)
+

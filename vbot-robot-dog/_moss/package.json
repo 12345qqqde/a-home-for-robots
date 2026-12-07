@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "@rdk-moss/agent": "^0.32.0"
+  }
+}

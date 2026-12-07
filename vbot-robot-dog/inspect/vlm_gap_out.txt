@@ -1,0 +1,15 @@
+{
+  "scene": "低机位画面中，正前方坐着一人，右侧是一张垂着黑色桌布的桌子。",
+  "opening": {
+    "seen": true,
+    "where": "画面中",
+    "looks_like": "空隙",
+    "width_ratio": "无法从单帧可靠估算",
+    "beyond": "两腿之间可见椅腿、地面和一张白色纸片，不能确认机器狗能否通过。"
+  },
+  "obstacles": [
+    {"what": "坐着的人的双腿", "where": "画面左下和中下", "dist_m": null},
+    {"what": "椅腿", "where": "画面中下、两腿之间", "dist_m": null},
+    {"what": "垂着黑色桌布的桌子", "where": "画面右侧", "dist_m": null}
+  ]
+}

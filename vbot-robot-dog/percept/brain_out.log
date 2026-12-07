@@ -1,0 +1,289 @@
+[brain] http://127.0.0.1:8920/api/state  走+视觉仲裁+握手+召唤+摸头躺下撒欢
+[system] {"msg": "大脑启动：自主走 + 视觉仲裁 + gated坐下抬爪"}
+[vision] {"person": true, "hand": true, "gesture": "none", "which": "unknown", "dist": "near", "calling": false, "bearing": "center", "conf": 0.93, "note": "画面中有人且可见手部，但未见明确朝向机器狗的握手、击掌、摸头或召唤手势。"}
+[turn] {"deg": 45.8, "ok": true, "why": "朝正后（净空 1.36m）", "secs": 11.5}
+[vision] {"person": true, "hand": true, "gesture": "none", "which": "unknown", "dist": "far", "calling": false, "bearing": "right", "conf": 0.88, "note": "右侧人物站在设备后，手部局部可见但无明确互动手势，无法可靠判断左右手。"}
+[turn] {"deg": 45.8, "ok": true, "why": "朝正后（净空 1.06m）", "secs": 11.3}
+[vision] {"person": true, "hand": true, "gesture": "none", "which": "unknown", "dist": "near", "calling": false, "bearing": "left", "conf": 0.88, "note": "画面左侧坐着的人手靠近面部，未见明确朝向机器狗的手势。"}
+[vision] {"person": true, "hand": true, "gesture": "none", "which": "unknown", "dist": "far", "calling": false, "bearing": "right", "conf": 0.9, "note": "画面右侧有人站立，手部靠近身前物体，未见明确可辨的互动手势。"}
+[turn] {"deg": 45.8, "ok": true, "why": "朝左后（净空 1.07m）", "secs": 11.2}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "near", "calling": false, "bearing": "right", "conf": 0.9, "note": "画面右侧有人背对镜头坐着，未见清晰可辨的手或明确手势。"}
+[turn] {"deg": 45.8, "ok": true, "why": "朝正后（净空 1.18m）", "secs": 7.6}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "near", "calling": false, "bearing": "right", "conf": 0.9, "note": "右侧近处有人坐着，双手被遮挡，未见可明确辨认的手势。"}
+[turn] {"deg": 45.8, "ok": true, "why": "朝左中（净空 1.23m）", "secs": 7.0}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "center", "conf": 0.88, "note": "画面中远处有人站立，但手部不清晰，无法辨认明确手势。"}
+[move] {"dir": "forward", "dist": 0.33, "ok": true, "why": "正前净空 0.58m", "secs": 3.3}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "right", "conf": 0.85, "note": "右侧远处可见站立人物，手部不清晰，无明确可辨手势。"}
+[move] {"dir": "forward", "dist": 0.35, "ok": true, "why": "正前净空 0.60m", "secs": 3.0}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "right", "conf": 0.89, "note": "人物位于画面右侧远处，未见可辨认的手部或明确手势。"}
+[turn] {"deg": 45.8, "ok": true, "why": "朝左后（净空 1.49m）", "secs": 5.0}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "near", "calling": false, "bearing": "center", "conf": 0.87, "note": "画面中央近处有人，但手部被器械遮挡，无法辨认明确手势。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 0.80m", "secs": 7.7}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "left", "conf": 0.78, "note": "画面左侧边缘有局部人影，未见清晰手部或明确手势。"}
+[vision] {"person": false, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "center", "conf": 0.98, "note": "画面主要为座椅和室内设备，未见明确人物或手部。"}
+[move] {"dir": "forward", "dist": 0.39, "ok": true, "why": "正前净空 0.64m", "secs": 9.6}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "right", "conf": 0.87, "note": "画面右后方有人，手部被遮挡且不清晰，无法辨认明确手势。"}
+[move] {"dir": "forward", "dist": 0.37, "ok": true, "why": "正前净空 0.62m", "secs": 9.7}
+[vision] {"person": false, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "center", "conf": 0.98, "note": "画面主要为座椅和室内设备，未见可辨认的人或手部。"}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "near", "calling": false, "bearing": "left", "conf": 0.87, "note": "画面左侧边缘仅见人物局部，未见清晰手部或可辨认手势。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 0.89m", "secs": 10.4}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "near", "calling": false, "bearing": "right", "conf": 0.9, "note": "人物位于画面右侧近处，手部被遮挡，无法辨认明确手势。"}
+[move] {"dir": "forward", "dist": 0.43, "ok": true, "why": "正前净空 0.68m", "secs": 8.1}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "near", "calling": false, "bearing": "right", "conf": 0.9, "note": "画面右侧近处有人坐着，但未见清晰可辨的手部或明确手势。"}
+[vision] {"person": true, "hand": true, "gesture": "none", "which": "unknown", "dist": "near", "calling": false, "bearing": "right", "conf": 0.86, "note": "右侧近处有人，画面边缘可见局部手部，但左右手及明确手势无法辨认。"}
+[move] {"dir": "forward", "dist": 0.37, "ok": true, "why": "正前净空 0.62m", "secs": 8.4}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "near", "calling": false, "bearing": "right", "conf": 0.94, "note": "人物坐在画面右侧近处，双手未清晰露出，无法辨认明确手势。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 0.96m", "secs": 8.7}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "right", "conf": 0.94, "note": "人物位于画面右后方，手部被座椅遮挡，无法辨认明确手势。"}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "near", "calling": false, "bearing": "left", "conf": 0.78, "note": "画面左侧近处可见疑似人物下肢，未见清晰手部或明确手势。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 0.81m", "secs": 8.8}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "left", "conf": 0.78, "note": "画面左侧背景疑似有人，但未见清晰手部或可辨认手势。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 0.82m", "secs": 8.9}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "near", "calling": false, "bearing": "left", "conf": 0.85, "note": "画面左侧近处可见人物局部，但未见清晰手部或明确手势。"}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "left", "conf": 0.78, "note": "画面左侧深处可见被椅子遮挡的人物，未见清晰手部或明确手势。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 0.81m", "secs": 8.9}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "near", "calling": false, "bearing": "left", "conf": 0.92, "note": "画面左侧近处仅见人物部分身体，未见清晰手部或明确手势。"}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "near", "calling": false, "bearing": "left", "conf": 0.83, "note": "画面左侧仅见近处人物局部，未见清晰手部或可辨认手势。"}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "near", "calling": false, "bearing": "left", "conf": 0.86, "note": "画面左侧近处可见人物局部身体，未见清晰手部或明确手势。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 0.83m", "secs": 11.6}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "near", "calling": false, "bearing": "left", "conf": 0.85, "note": "左侧近处仅见人物局部身体，未见可辨认的手或明确手势。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 0.81m", "secs": 29.0}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 1.54m", "secs": 3.2}
+[vision] {"person": true, "hand": true, "gesture": "none", "which": "left", "dist": "near", "calling": false, "bearing": "right", "conf": 0.86, "note": "人物位于画面右侧，左手自然下垂，未见明确互动手势。"}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "left", "conf": 0.94, "note": "画面左上方可见人物，未见清晰手部或明确手势。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 1.47m", "secs": 8.2}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "left", "conf": 0.88, "note": "画面左上方可见部分人物，但未见清晰手部，无法识别手势。"}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "left", "conf": 0.94, "note": "画面左上方远处有人，未见清晰手部或明确手势。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 1.67m", "secs": 8.2}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "left", "conf": 0.92, "note": "画面左上方远处有人，未见清晰手部或明确手势。"}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "left", "conf": 0.9, "note": "画面左侧远处可见人物，但未见清晰手部或明确手势。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 1.68m", "secs": 8.5}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "left", "conf": 0.92, "note": "画面左上方及远处有人，但未见清晰手部或明确手势。"}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "left", "conf": 0.91, "note": "画面左上方有人露出头肩，但未见清晰手部或明确手势。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 1.67m", "secs": 8.3}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "left", "conf": 0.94, "note": "画面左上方可见远处人物，未见清晰手部或明确手势。"}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "left", "conf": 0.92, "note": "画面左上方可见远处人物，未见清晰手部或明确手势。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 1.66m", "secs": 8.2}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "left", "conf": 0.93, "note": "画面左上方可见远处人物，手部被遮挡，无法辨认明确手势。"}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "left", "conf": 0.9, "note": "画面左上方可见远处人物，未见可辨认的手部或明确手势。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 1.89m", "secs": 8.3}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "left", "conf": 0.88, "note": "画面左上方远处可见人物，未见清晰手部或明确手势。"}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "left", "conf": 0.96, "note": "画面左上方可见远处人物，未见清晰手部或明确手势。"}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "left", "conf": 0.91, "note": "画面左上方远处有人，未见可辨认的手部或明确手势。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 1.89m", "secs": 8.5}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "left", "conf": 0.94, "note": "画面左上方可见远处人物，但未见清晰手部或可辨认手势。"}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "left", "conf": 0.93, "note": "左上方远处可见人物，未见清晰手部或明确手势。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 1.89m", "secs": 8.3}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "left", "conf": 0.92, "note": "画面左上方远处有人，未见清晰手部或明确手势。"}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "left", "conf": 0.96, "note": "画面左上方远处有人，仅见头部及部分上身，未见清晰手部或明确手势。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 1.89m", "secs": 8.4}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "left", "conf": 0.94, "note": "画面左上方可见远处人物，未见清晰手部或明确手势。"}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "left", "conf": 0.91, "note": "画面左上方可见远处人物，但未见清晰手部或明确手势。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 1.89m", "secs": 8.6}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "left", "conf": 0.91, "note": "画面左上方有人，未见清晰手部或明确手势。"}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "left", "conf": 0.91, "note": "画面左上方有人，但未见清晰手部或明确手势。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 1.89m", "secs": 9.0}
+[vision] {"person": true, "hand": true, "gesture": "none", "which": "unknown", "dist": "far", "calling": false, "bearing": "left", "conf": 0.88, "note": "左上方有人及局部手部，但手势不清晰，无法判断明确互动动作。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 1.89m", "secs": 8.4}
+[vision] {"person": true, "hand": true, "gesture": "none", "which": "unknown", "dist": "far", "calling": false, "bearing": "left", "conf": 0.84, "note": "画面左上方有人，手部仅局部可见，无法辨明左右手或明确手势。"}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "left", "conf": 0.91, "note": "画面左上方有局部人物，但未见清晰手部或可辨认的手势。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 1.89m", "secs": 8.3}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "left", "conf": 0.88, "note": "画面左上方有人物局部，未见清晰手部或可辨认手势。"}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "left", "conf": 0.91, "note": "画面左上方可见部分人物和手臂，但手部不清晰，无法确认明确手势。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 1.89m", "secs": 8.9}
+[vision] {"person": true, "hand": true, "gesture": "none", "which": "unknown", "dist": "near", "calling": false, "bearing": "left", "conf": 0.88, "note": "人物位于画面左上方且被裁切，手部细节不清，无法确认明确手势。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 1.89m", "secs": 8.2}
+[vision] {"person": true, "hand": true, "gesture": "none", "which": "unknown", "dist": "far", "calling": false, "bearing": "left", "conf": 0.86, "note": "左上方有人，手部位于画面边缘且不清晰，无法确认明确手势。"}
+[vision] {"person": true, "hand": true, "gesture": "none", "which": "unknown", "dist": "near", "calling": false, "bearing": "left", "conf": 0.78, "note": "画面左上角仅露出部分手臂和手，无法辨认人物自身左右手或明确手势。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 1.89m", "secs": 8.6}
+[vision] {"person": true, "hand": true, "gesture": "none", "which": "unknown", "dist": "far", "calling": false, "bearing": "left", "conf": 0.88, "note": "画面左上方有人，手部较小且不清晰，无法辨认明确手势。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 1.89m", "secs": 8.6}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "right", "conf": 0.7, "note": "画面右后方疑似有人俯身，未见清晰手部，无法辨认明确手势。"}
+[vision] {"person": false, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "center", "conf": 0.99, "note": "画面中未见人物或手部，无明确手势。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 1.89m", "secs": 8.8}
+[vision] {"person": false, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "center", "conf": 0.99, "note": "画面中为室内通道及物品，未见可辨认的人物或手部。"}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "near", "calling": false, "bearing": "right", "conf": 0.83, "note": "画面右上方可见疑似人物躯干，未见清晰手部或明确手势。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 1.90m", "secs": 8.5}
+[vision] {"person": false, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "center", "conf": 0.98, "note": "画面中未见人物或手部，无明确手势。"}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "near", "calling": false, "bearing": "right", "conf": 0.93, "note": "画面右上方可见近处人物的部分躯干，未见清晰手部或明确手势。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 1.89m", "secs": 8.4}
+[vision] {"person": false, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "center", "conf": 0.98, "note": "画面中仅见设备与座椅状结构，未见人物或手部。"}
+[vision] {"person": true, "hand": true, "gesture": "none", "which": "unknown", "dist": "far", "calling": false, "bearing": "left", "conf": 0.88, "note": "人物位于画面左上方远处，手部较小且姿态不清，无法确认明确手势。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 1.89m", "secs": 8.4}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "near", "calling": false, "bearing": "center", "conf": 0.9, "note": "画面上方可见人物部分躯干和腿部，未见清晰手部或明确手势。"}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "near", "calling": false, "bearing": "left", "conf": 0.88, "note": "左前方可见人物局部身体，但未见清晰手部或明确手势。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 1.81m", "secs": 8.6}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "near", "calling": false, "bearing": "center", "conf": 0.91, "note": "画面上方可见人物部分身体，但未见清晰手部或明确手势。"}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "near", "calling": false, "bearing": "left", "conf": 0.87, "note": "画面左上方可见部分人体，未见清晰可辨的手部或明确手势。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 1.82m", "secs": 8.4}
+[vision] {"person": false, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "center", "conf": 0.98, "note": "画面中可见桌面与电脑，未见可辨认的人物或手部。"}
+[vision] {"person": false, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "center", "conf": 0.98, "note": "画面中可见座椅和电脑，未见人物或手部。"}
+[pet_touch] {"n": 1, "need": 3, "err": 0.8, "moved": 0.0, "tid": null}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 1.88m", "secs": 8.4}
+[vision] {"person": false, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "center", "conf": 0.98, "note": "画面中仅见座椅和笔记本电脑，未见人物、手部或明确手势。"}
+[turn] {"deg": 45.8, "ok": true, "why": "朝正后（净空 0.55m）", "secs": 2.5}
+[vision] {"person": false, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "center", "conf": 0.94, "note": "画面主要为展台与遮挡物，未见可明确辨认的人物、手部或手势。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 0.70m", "secs": 2.7}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "near", "calling": false, "bearing": "center", "conf": 0.98, "note": "人物躯干近距离占据画面中央，未见可辨认的手部或明确手势。"}
+[vision] {"person": false, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "center", "conf": 0.95, "note": "画面主要被近处物体遮挡，未见可辨认的人或手势。"}
+[move] {"dir": "forward", "dist": 0.38, "ok": true, "why": "正前净空 0.63m", "secs": 7.8}
+[vision] {"person": false, "hand": false, "gesture": "none", "which": "none", "dist": "near", "calling": false, "bearing": "center", "conf": 0.98, "note": "画面主要为近处物体，未见可辨认的人物、手部或明确手势。"}
+[turn] {"deg": 44.7, "ok": true, "why": "朝左前（净空 0.61m）", "secs": 3.5}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "left", "conf": 0.9, "note": "画面左侧远处有人，但未见清晰手部或可辨认的手势。"}
+[pet_touch] {"n": 1, "need": 3, "err": 0.4, "moved": 0.0, "tid": null}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 0.88m", "secs": 8.5}
+[vision] {"person": false, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "center", "conf": 0.97, "note": "画面主要为纸箱和展台，未见可明确辨认的人物或手势。"}
+[vision] {"person": false, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "center", "conf": 0.97, "note": "画面中未见明确人物或手部，无可辨认手势。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 0.99m", "secs": 5.5}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "right", "conf": 0.7, "note": "右侧背景疑似有人，但未见清晰手部，无法判定明确手势。"}
+[pet_touch] {"n": 1, "need": 3, "err": 0.4, "moved": 0.0, "tid": null}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 0.78m", "secs": 9.1}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "near", "calling": false, "bearing": "right", "conf": 0.95, "note": "右侧近处可见人物躯干，未见清晰手部或明确手势。"}
+[turn] {"deg": 45.8, "ok": true, "why": "朝正后（净空 0.81m）", "secs": 4.1}
+[vision] {"person": true, "hand": true, "gesture": "none", "which": "unknown", "dist": "far", "calling": false, "bearing": "center", "conf": 0.86, "note": "画面中有人，手部较小且受遮挡，无法辨认明确手势。"}
+[move] {"dir": "forward", "dist": 0.34, "ok": true, "why": "正前净空 0.59m", "secs": 7.0}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "near", "calling": false, "bearing": "left", "conf": 0.9, "note": "画面左侧有人近距离站立，但手部被遮挡，无法辨认明确手势。"}
+[move] {"dir": "forward", "dist": 0.3, "ok": true, "why": "正前净空 0.55m", "secs": 2.5}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "near", "calling": false, "bearing": "right", "conf": 0.95, "note": "人物位于画面右侧近处，未见清晰手部或明确手势。"}
+[move] {"dir": "forward", "dist": 0.32, "ok": true, "why": "正前净空 0.57m", "secs": 3.7}
+[vision] {"person": true, "hand": true, "gesture": "none", "which": "both", "dist": "near", "calling": false, "bearing": "center", "conf": 0.95, "note": "前方男子蹲着，双手持握拍摄设备，未见明确互动手势。"}
+[move] {"dir": "forward", "dist": 0.44, "ok": true, "why": "正前净空 0.69m", "secs": 7.0}
+[pet_touch] {"n": 1, "need": 3, "err": 0.3, "moved": 0.0, "tid": null}
+[vision] {"person": true, "hand": true, "gesture": "none", "which": "unknown", "dist": "near", "calling": false, "bearing": "left", "conf": 0.88, "note": "画面左侧有人蹲坐并持有物品，手部姿态不清晰，未见明确互动手势。"}
+[turn] {"deg": 44.7, "ok": true, "why": "朝左前（净空 1.34m）", "secs": 5.3}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 1.33m", "secs": 4.3}
+[vision] {"person": true, "hand": true, "gesture": "none", "which": "unknown", "dist": "near", "calling": false, "bearing": "center", "conf": 0.7, "note": "画面近处遮挡较重，手部姿态及人物自身左右难以辨清，无法确认明确手势。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 0.71m", "secs": 4.5}
+[turn] {"deg": 45.8, "ok": true, "why": "朝正后（净空 0.62m）", "secs": 3.7}
+[vision] {"person": true, "hand": true, "gesture": "none", "which": "unknown", "dist": "far", "calling": false, "bearing": "right", "conf": 0.86, "note": "右侧人物的手部在桌边仅少量露出，无法辨认明确手势。"}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "left", "conf": 0.88, "note": "画面左侧有人，手部被遮挡且看不清，未见明确手势。"}
+[turn] {"deg": 45.8, "ok": true, "why": "朝左中（净空 0.65m）", "secs": 11.3}
+[vision] {"person": true, "hand": true, "gesture": "none", "which": "unknown", "dist": "far", "calling": false, "bearing": "center", "conf": 0.58, "note": "画面中后方有人抬臂，但手部模糊，无法辨认左右手及明确手势。"}
+[turn] {"deg": 45.8, "ok": true, "why": "朝左中（净空 0.60m）", "secs": 12.5}
+[vision] {"person": true, "hand": true, "gesture": "none", "which": "unknown", "dist": "near", "calling": false, "bearing": "left", "conf": 0.92, "note": "画面左侧近处有人，手部仅局部可见，未见明确手势，无法可靠判断左右手。"}
+[turn] {"deg": 45.8, "ok": true, "why": "朝正后（净空 0.99m）", "secs": 11.1}
+[vision] {"person": true, "hand": true, "gesture": "none", "which": "left", "dist": "near", "calling": false, "bearing": "left", "conf": 0.9, "note": "人物位于画面左侧近处，左手自然垂放在膝前，未见明确互动手势。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 0.71m", "secs": 3.8}
+[vision] {"person": false, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "center", "conf": 0.9, "note": "画面主要为健身器械，未见可明确辨认的人物、手部或手势。"}
+[pet_touch] {"n": 1, "need": 3, "err": 0.3, "moved": 0.0, "tid": null}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "left", "conf": 0.94, "note": "画面左侧远处有人，但未见清晰手部或可辨认的手势。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 0.82m", "secs": 15.2}
+[pet_touch] {"n": 1, "need": 3, "err": 0.9, "moved": 0.0, "tid": null}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 1.58m", "secs": 12.7}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "left", "conf": 0.86, "note": "画面左侧远处有人，未见清晰可辨的手部或明确手势。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 1.45m", "secs": 10.0}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "left", "conf": 0.93, "note": "人物位于画面左侧远处，手部不可辨认，无明确手势。"}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "left", "conf": 0.94, "note": "画面左侧远处有人，未见清晰手部或明确手势。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 1.45m", "secs": 8.9}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "left", "conf": 0.93, "note": "画面左侧远处有人，但未见清晰可辨的手部或明确手势。"}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "left", "conf": 0.9, "note": "画面左侧远处有坐着的人，未见清晰手部或明确手势。"}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "left", "conf": 0.94, "note": "画面左侧远处有人坐着，未见清晰手部或明确手势。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 1.45m", "secs": 11.8}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "near", "calling": false, "bearing": "left", "conf": 0.86, "note": "人物位于画面左侧近处，未见清晰可辨的手部或明确手势。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 1.88m", "secs": 8.3}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 0.79m", "secs": 3.2}
+[vision] {"person": true, "hand": true, "gesture": "none", "which": "unknown", "dist": "far", "calling": false, "bearing": "right", "conf": 0.82, "note": "人物位于画面右侧深处，手部较小且不清晰，无法确认明确手势。"}
+[vision] {"person": false, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "center", "conf": 0.96, "note": "画面主要为背包和办公椅，未见明确人物、手部或手势。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 0.94m", "secs": 11.2}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "near", "calling": false, "bearing": "left", "conf": 0.93, "note": "画面左侧有近处人物局部，但未见清晰手部或明确手势。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 1.43m", "secs": 9.6}
+[move] {"dir": "forward", "dist": 0.31, "ok": true, "why": "正前净空 0.56m", "secs": 3.2}
+[vision] {"person": true, "hand": true, "gesture": "none", "which": "both", "dist": "far", "calling": false, "bearing": "left", "conf": 0.92, "note": "人物位于画面左侧较远处，双手持拍摄设备，未见明确互动手势。"}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "left", "conf": 0.88, "note": "画面左侧有人，但未见清晰可辨的手部或明确手势。"}
+[turn] {"deg": 45.8, "ok": true, "why": "朝左中（净空 1.44m）", "secs": 10.8}
+[vision] {"person": true, "hand": true, "gesture": "none", "which": "unknown", "dist": "far", "calling": false, "bearing": "left", "conf": 0.88, "note": "人物位于画面左侧较远处，双手附近有设备遮挡，无法辨认明确手势。"}
+[move] {"dir": "forward", "dist": 0.44, "ok": true, "why": "正前净空 0.69m", "secs": 10.8}
+[vision] {"person": true, "hand": true, "gesture": "none", "which": "both", "dist": "near", "calling": false, "bearing": "center", "conf": 0.95, "note": "前方人物双手持拍摄设备，未见明确朝向机器狗的互动手势。"}
+[vision] {"person": true, "hand": true, "gesture": "none", "which": "unknown", "dist": "far", "calling": false, "bearing": "left", "conf": 0.83, "note": "左侧远处有人，手部较小且模糊，无法辨明左右手或明确手势。"}
+[turn] {"deg": 45.8, "ok": true, "why": "朝正后（净空 0.85m）", "secs": 11.8}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "left", "conf": 0.91, "note": "左上方可见被设备遮挡的人物，未见清晰手部或明确手势。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 0.74m", "secs": 9.4}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "left", "conf": 0.93, "note": "人物位于画面左侧较远处，双手被设备遮挡，未见明确手势。"}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "left", "conf": 0.9, "note": "画面左侧有人，但未见清晰手部或可辨认的明确手势。"}
+[turn] {"deg": 45.8, "ok": true, "why": "朝正后（净空 2.58m）", "secs": 12.3}
+[vision] {"person": true, "hand": true, "gesture": "none", "which": "unknown", "dist": "near", "calling": false, "bearing": "left", "conf": 0.88, "note": "左侧近处有人，手抬在胸前，但未见明确朝向机器狗的互动手势。"}
+[turn] {"deg": 45.8, "ok": true, "why": "朝左后（净空 0.77m）", "secs": 12.7}
+[vision] {"person": true, "hand": true, "gesture": "none", "which": "unknown", "dist": "near", "calling": false, "bearing": "right", "conf": 0.87, "note": "右侧近处有人，手部局部可见但姿态不清，无法确认明确手势或人物自身左右手。"}
+[turn] {"deg": 45.8, "ok": true, "why": "朝左中（净空 1.14m）", "secs": 11.4}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "near", "calling": false, "bearing": "right", "conf": 0.94, "note": "人物位于画面右侧且背对镜头，手部被遮挡，未见明确手势。"}
+[vision] {"person": true, "hand": true, "gesture": "none", "which": "right", "dist": "near", "calling": false, "bearing": "center", "conf": 0.84, "note": "近处人物右手自然垂在身侧，未见明确互动手势。"}
+[turn] {"deg": 45.8, "ok": false, "why": "朝左中（净空 0.90m）", "secs": 30.0}
+[err] {"err": "TimeoutError: timed out", "tb": "l\\Programs\\Python\\Python310\\lib\\http\\client.py\", line 279, in _read_status\n    line = str(self.fp.readline(_MAXLINE + 1), \"iso-8859-1\")\n  File \"C:\\Users\\sunjunjie\\
+[err] {"err": "TimeoutError: timed out", "tb": "l\\Programs\\Python\\Python310\\lib\\http\\client.py\", line 279, in _read_status\n    line = str(self.fp.readline(_MAXLINE + 1), \"iso-8859-1\")\n  File \"C:\\Users\\sunjunjie\\
+[err] {"err": "TimeoutError: timed out", "tb": "l\\Programs\\Python\\Python310\\lib\\http\\client.py\", line 279, in _read_status\n    line = str(self.fp.readline(_MAXLINE + 1), \"iso-8859-1\")\n  File \"C:\\Users\\sunjunjie\\
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "near", "calling": false, "bearing": "center", "conf": 0.94, "note": "近处可见人物腿部，未见清晰手部或明确手势。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 0.75m", "secs": 9.4}
+[vision] {"person": true, "hand": true, "gesture": "none", "which": "both", "dist": "near", "calling": false, "bearing": "center", "conf": 0.92, "note": "近处人物双手在身体两侧，未见明确的握手、击掌、摸头或召唤手势。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 0.85m", "secs": 6.9}
+[vision] {"person": false, "hand": false, "gesture": "none", "which": "none", "dist": "near", "calling": false, "bearing": "center", "conf": 0.97, "note": "画面主要为行李和杂物，未见可明确辨认的人或手势。"}
+[turn] {"deg": 45.8, "ok": true, "why": "朝正后（净空 1.01m）", "secs": 9.6}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "near", "calling": false, "bearing": "right", "conf": 0.94, "note": "近处右侧有人坐着，但手部被遮挡，无法辨认明确手势。"}
+[move] {"dir": "forward", "dist": 0.32, "ok": true, "why": "正前净空 0.57m", "secs": 3.3}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "near", "calling": false, "bearing": "center", "conf": 0.95, "note": "人物近距离俯身位于画面中央，双手未清晰入镜，无法辨认明确手势。"}
+[vision] {"person": true, "hand": true, "gesture": "handshake", "which": "right", "dist": "near", "calling": false, "bearing": "center", "conf": 0.9, "note": "人物蹲在跟前，右手伸向镜头，掌心朝上且手指微曲，呈握手姿态。"}
+[move] {"dir": "forward", "dist": 0.37, "ok": true, "why": "正前净空 0.62m", "secs": 7.0}
+[interact_start] {"hand": "right", "paw_side": "left", "gesture": "handshake", "conf": 0.9}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "near", "calling": false, "bearing": "center", "conf": 0.95, "note": "人物在镜头前蹲下并向前伸臂，但双手未清晰入镜，无法确认手势。"}
+[vision] {"person": true, "hand": true, "gesture": "handshake", "which": "right", "dist": "near", "calling": false, "bearing": "center", "conf": 0.87, "note": "人物近距离蹲下，右手向镜头伸出，掌心朝上且手指弯曲呈抓握姿态，符合握手。"}
+[vision] {"person": true, "hand": true, "gesture": "none", "which": "both", "dist": "near", "calling": false, "bearing": "center", "conf": 0.83, "note": "人物在近处伸出一只手，另一只手垂在身侧，但伸出手的掌向及动作意图不清，无法确认具体手势。"}
+[paw] {"hand": "right", "paw_side": "left", "gesture": "handshake", "act": "paw", "ok": false, "detail": "左爪握手(actions/SHAKEHAND_L.json)：ABORTED", "switch": 0}
+[handshake_end] {"reason": "手放下", "switches": 0}
+[interact_done] {"hand": "right", "paw_side": "left", "sit": "坐下(actions/SITUP.json)：SUCCEEDED", "paw": "左爪握手(actions/SHAKEHAND_L.json)：ABORTED", "paw_ok": false, "switches": 0}
+[vision] {"person": true, "hand": true, "gesture": "none", "which": "both", "dist": "far", "calling": false, "bearing": "left", "conf": 0.83, "note": "人物位于画面左侧远处，双手靠近胸前，未见可明确辨认的互动手势。"}
+[vision] {"person": true, "hand": true, "gesture": "none", "which": "unknown", "dist": "far", "calling": false, "bearing": "left", "conf": 0.86, "note": "人物位于画面左侧远处，双手附近细节模糊，无法辨认明确手势。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 0.78m", "secs": 12.4}
+[vision] {"person": true, "hand": true, "gesture": "none", "which": "both", "dist": "far", "calling": false, "bearing": "left", "conf": 0.88, "note": "人物位于画面左侧较远处，双手在身前，但看不清掌形且无明确互动手势。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 1.04m", "secs": 5.8}
+[vision] {"person": true, "hand": true, "gesture": "none", "which": "both", "dist": "far", "calling": false, "bearing": "left", "conf": 0.82, "note": "人物位于画面左侧，手部较模糊，未见可明确辨认的互动手势。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 1.53m", "secs": 27.1}
+[err] {"err": "TimeoutError: timed out", "tb": "l\\Programs\\Python\\Python310\\lib\\http\\client.py\", line 279, in _read_status\n    line = str(self.fp.readline(_MAXLINE + 1), \"iso-8859-1\")\n  File \"C:\\Users\\sunjunjie\\
+[err] {"err": "TimeoutError: timed out", "tb": "l\\Programs\\Python\\Python310\\lib\\http\\client.py\", line 279, in _read_status\n    line = str(self.fp.readline(_MAXLINE + 1), \"iso-8859-1\")\n  File \"C:\\Users\\sunjunjie\\
+[pet_touch] {"n": 1, "need": 3, "err": 0.3, "moved": 0.0, "tid": null}
+[err] {"err": "TimeoutError: timed out", "tb": "l\\Programs\\Python\\Python310\\lib\\http\\client.py\", line 279, in _read_status\n    line = str(self.fp.readline(_MAXLINE + 1), \"iso-8859-1\")\n  File \"C:\\Users\\sunjunjie\\
+[err] {"err": "ConnectionResetError: [WinError 10054] 远程主机强迫关闭了一个现有的连接。", "tb": "ttp\\client.py\", line 279, in _read_status\n    line = str(self.fp.readline(_MAXLINE + 1), \"iso-8859-1\")\n  File \"C:\\Users\\sunjunjie\\AppDa
+[err] {"err": "URLError: <urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>", "tb": "st.py\", line 1377, in http_open\n    return self.do_open(http.client.HTTPConnection, req)\n  File \"C:\\Users\\sunjunjie\\AppData\\Local\\Pr
+[err] {"err": "URLError: <urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>", "tb": "st.py\", line 1377, in http_open\n    return self.do_open(http.client.HTTPConnection, req)\n  File \"C:\\Users\\sunjunjie\\AppData\\Local\\Pr
+[err] {"err": "URLError: <urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>", "tb": "st.py\", line 1377, in http_open\n    return self.do_open(http.client.HTTPConnection, req)\n  File \"C:\\Users\\sunjunjie\\AppData\\Local\\Pr
+[err] {"err": "URLError: <urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>", "tb": "st.py\", line 1377, in http_open\n    return self.do_open(http.client.HTTPConnection, req)\n  File \"C:\\Users\\sunjunjie\\AppData\\Local\\Pr
+[err] {"err": "URLError: <urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>", "tb": "st.py\", line 1377, in http_open\n    return self.do_open(http.client.HTTPConnection, req)\n  File \"C:\\Users\\sunjunjie\\AppData\\Local\\Pr
+[err] {"err": "URLError: <urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>", "tb": "st.py\", line 1377, in http_open\n    return self.do_open(http.client.HTTPConnection, req)\n  File \"C:\\Users\\sunjunjie\\AppData\\Local\\Pr
+[err] {"err": "URLError: <urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>", "tb": "st.py\", line 1377, in http_open\n    return self.do_open(http.client.HTTPConnection, req)\n  File \"C:\\Users\\sunjunjie\\AppData\\Local\\Pr
+[err] {"err": "URLError: <urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>", "tb": "st.py\", line 1377, in http_open\n    return self.do_open(http.client.HTTPConnection, req)\n  File \"C:\\Users\\sunjunjie\\AppData\\Local\\Pr
+[err] {"err": "URLError: <urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>", "tb": "st.py\", line 1377, in http_open\n    return self.do_open(http.client.HTTPConnection, req)\n  File \"C:\\Users\\sunjunjie\\AppData\\Local\\Pr
+[err] {"err": "URLError: <urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>", "tb": "st.py\", line 1377, in http_open\n    return self.do_open(http.client.HTTPConnection, req)\n  File \"C:\\Users\\sunjunjie\\AppData\\Local\\Pr
+[err] {"err": "URLError: <urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>", "tb": "st.py\", line 1377, in http_open\n    return self.do_open(http.client.HTTPConnection, req)\n  File \"C:\\Users\\sunjunjie\\AppData\\Local\\Pr
+[err] {"err": "URLError: <urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>", "tb": "st.py\", line 1377, in http_open\n    return self.do_open(http.client.HTTPConnection, req)\n  File \"C:\\Users\\sunjunjie\\AppData\\Local\\Pr
+[err] {"err": "URLError: <urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>", "tb": "st.py\", line 1377, in http_open\n    return self.do_open(http.client.HTTPConnection, req)\n  File \"C:\\Users\\sunjunjie\\AppData\\Local\\Pr
+[err] {"err": "URLError: <urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>", "tb": "st.py\", line 1377, in http_open\n    return self.do_open(http.client.HTTPConnection, req)\n  File \"C:\\Users\\sunjunjie\\AppData\\Local\\Pr
+[err] {"err": "URLError: <urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>", "tb": "st.py\", line 1377, in http_open\n    return self.do_open(http.client.HTTPConnection, req)\n  File \"C:\\Users\\sunjunjie\\AppData\\Local\\Pr
+[err] {"err": "URLError: <urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>", "tb": "st.py\", line 1377, in http_open\n    return self.do_open(http.client.HTTPConnection, req)\n  File \"C:\\Users\\sunjunjie\\AppData\\Local\\Pr
+[err] {"err": "URLError: <urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>", "tb": "st.py\", line 1377, in http_open\n    return self.do_open(http.client.HTTPConnection, req)\n  File \"C:\\Users\\sunjunjie\\AppData\\Local\\Pr
+[err] {"err": "URLError: <urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>", "tb": "st.py\", line 1377, in http_open\n    return self.do_open(http.client.HTTPConnection, req)\n  File \"C:\\Users\\sunjunjie\\AppData\\Local\\Pr
+[err] {"err": "URLError: <urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>", "tb": "st.py\", line 1377, in http_open\n    return self.do_open(http.client.HTTPConnection, req)\n  File \"C:\\Users\\sunjunjie\\AppData\\Local\\Pr
+[err] {"err": "URLError: <urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>", "tb": "st.py\", line 1377, in http_open\n    return self.do_open(http.client.HTTPConnection, req)\n  File \"C:\\Users\\sunjunjie\\AppData\\Local\\Pr
+[err] {"err": "URLError: <urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>", "tb": "st.py\", line 1377, in http_open\n    return self.do_open(http.client.HTTPConnection, req)\n  File \"C:\\Users\\sunjunjie\\AppData\\Local\\Pr
+[err] {"err": "URLError: <urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>", "tb": "st.py\", line 1377, in http_open\n    return self.do_open(http.client.HTTPConnection, req)\n  File \"C:\\Users\\sunjunjie\\AppData\\Local\\Pr
+[err] {"err": "URLError: <urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>", "tb": "st.py\", line 1377, in http_open\n    return self.do_open(http.client.HTTPConnection, req)\n  File \"C:\\Users\\sunjunjie\\AppData\\Local\\Pr
+[err] {"err": "URLError: <urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>", "tb": "st.py\", line 1377, in http_open\n    return self.do_open(http.client.HTTPConnection, req)\n  File \"C:\\Users\\sunjunjie\\AppData\\Local\\Pr
+[err] {"err": "URLError: <urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>", "tb": "st.py\", line 1377, in http_open\n    return self.do_open(http.client.HTTPConnection, req)\n  File \"C:\\Users\\sunjunjie\\AppData\\Local\\Pr
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "far", "calling": false, "bearing": "left", "conf": 0.95, "note": "画面左侧远处有人背对摄像头，未见清晰手部或明确手势。"}
+[move] {"dir": "forward", "dist": 0.3, "ok": true, "why": "正前净空 0.55m", "secs": 4.4}
+[vision] {"person": true, "hand": true, "gesture": "none", "which": "unknown", "dist": "far", "calling": false, "bearing": "center", "conf": 0.9, "note": "画面中央人物站立，手臂自然下垂，未见明确互动手势。"}
+[turn] {"deg": 45.8, "ok": true, "why": "朝正后（净空 0.72m）", "secs": 4.2}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "near", "calling": false, "bearing": "center", "conf": 0.94, "note": "近处中央有人坐在椅子上，但未见清晰手部或明确手势。"}
+[turn] {"deg": 45.8, "ok": true, "why": "朝左后（净空 0.62m）", "secs": 5.4}
+[turn] {"deg": 45.8, "ok": true, "why": "朝正后（净空 0.86m）", "secs": 4.5}
+[vision] {"person": true, "hand": true, "gesture": "none", "which": "unknown", "dist": "near", "calling": false, "bearing": "left", "conf": 0.88, "note": "左侧近处人物的手位于画面上缘且部分被截断，未见明确互动手势。"}
+[turn] {"deg": 44.7, "ok": true, "why": "朝左前（净空 0.73m）", "secs": 2.5}
+[vision] {"person": true, "hand": true, "gesture": "none", "which": "unknown", "dist": "near", "calling": false, "bearing": "right", "conf": 0.92, "note": "人物近距离坐在右侧，手在身前持物，未见明确朝向机器狗的手势。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 0.79m", "secs": 3.7}
+[vision] {"person": true, "hand": true, "gesture": "none", "which": "unknown", "dist": "near", "calling": false, "bearing": "right", "conf": 0.78, "note": "右侧人物距离较近，背景疑有抬手，但手掌朝向和手指姿态不清，无法确认明确手势。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 0.93m", "secs": 3.6}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 1.39m", "secs": 5.6}
+[vision] {"person": true, "hand": true, "gesture": "none", "which": "unknown", "dist": "near", "calling": false, "bearing": "center", "conf": 0.78, "note": "画面中央有人，手部被遮挡且细节不清，无法确认明确手势。"}
+[vision] {"person": true, "hand": true, "gesture": "none", "which": "unknown", "dist": "near", "calling": false, "bearing": "right", "conf": 0.82, "note": "右侧有人坐着，手部局部可见但姿态不清，无法确认明确互动手势。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 0.82m", "secs": 11.2}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "near", "calling": false, "bearing": "center", "conf": 0.91, "note": "画面中央有人，手部被座椅和衣物遮挡，未见明确手势。"}
+[move] {"dir": "forward", "dist": 0.44, "ok": true, "why": "正前净空 0.69m", "secs": 3.4}
+[vision] {"person": true, "hand": false, "gesture": "none", "which": "none", "dist": "near", "calling": false, "bearing": "center", "conf": 0.9, "note": "画面中有人坐在椅子上，未见清晰可辨的手部或明确互动手势。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": true, "why": "正前净空 0.76m", "secs": 19.2}

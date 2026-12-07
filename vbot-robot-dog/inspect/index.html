@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>VBOT · 实景巡检环境</title>
+<style>
+:root{
+  --bg:#04070d; --line:rgba(96,168,224,.13); --line2:rgba(96,168,224,.22);
+  --cyan:#35e6d4; --blue:#4aa8ff; --amber:#ffb84d; --red:#ff5d5d; --green:#5ef2a0;
+  --txt:#dcebf7; --dim:#7e97ad; --panel:rgba(8,16,27,.74);
+  --mono:"Cascadia Mono","Consolas",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;color:var(--txt);font-size:13px;
+  font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif;
+  background:
+    radial-gradient(1300px 760px at 70% 16%, #0c1a2c 0%, transparent 62%),
+    radial-gradient(900px 620px at 10% 96%, #091422 0%, transparent 58%),
+    linear-gradient(160deg,#04070d 0%,#060c16 55%,#03060a 100%)}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
+.vignette{position:fixed;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at center, transparent 52%, rgba(0,0,0,.62) 100%)}
+.scan{position:fixed;inset:0;pointer-events:none;opacity:.05;
+  background:repeating-linear-gradient(0deg, transparent 0 2px, #6bd8ff 2px 3px)}
+/* ---------- 顶栏 ---------- */
+.hdr{position:fixed;left:0;right:0;top:0;height:56px;display:flex;align-items:center;gap:16px;
+  padding:0 20px;z-index:5;
+  background:linear-gradient(180deg,rgba(4,8,14,.94),rgba(4,8,14,.42) 72%,transparent)}
+.hdr .logo{display:flex;align-items:baseline;gap:10px}
+.hdr .logo em{font-style:normal;font-weight:800;letter-spacing:.06em;font-size:16px;color:#fff}
+.hdr .logo b{font-weight:700;letter-spacing:.2em;font-size:12.5px;color:var(--cyan)}
+.hdr .sub{color:var(--dim);letter-spacing:.26em;font-size:9.5px;border-left:1px solid var(--line2);padding-left:14px}
+.hdr .stats{display:flex;gap:18px;margin-left:26px}
+.hdr .stats div{display:flex;flex-direction:column;gap:2px}
+.hdr .stats span{font-size:9px;letter-spacing:.18em;color:var(--dim)}
+.hdr .stats b{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--txt);letter-spacing:.02em}
+.clock{margin-left:auto;font-family:var(--mono);color:var(--dim);font-size:11px;letter-spacing:.1em}
+.live{display:flex;align-items:center;gap:8px;padding:5px 13px;border-radius:20px;
+  background:rgba(18,36,54,.7);border:1px solid var(--line);font-size:10.5px;letter-spacing:.14em;color:var(--dim)}
+.live .dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.live.off .dot{background:var(--red);box-shadow:0 0 10px var(--red)}
+/* ---------- 面板 ---------- */
+.panel{position:fixed;z-index:4;background:var(--panel);border:1px solid var(--line);border-radius:15px;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:0 14px 44px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.05)}
+.panel .cap{display:flex;align-items:center;gap:9px;padding:9px 13px 7px;font-size:10px;letter-spacing:.22em;
+  color:var(--dim);border-bottom:1px solid rgba(96,168,224,.08)}
+.panel .cap i{width:5px;height:5px;border-radius:50%;background:var(--cyan);box-shadow:0 0 9px var(--cyan);font-style:normal}
+.panel .cap em{margin-left:auto;font-style:normal;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;color:var(--dim)}
+/* —— 融合：实时占用栅格 —— */
+/* ===== 左右导轨：所有面板竖排，永不互相遮挡，超出就滚动 ===== */
+.rail{position:fixed;top:64px;bottom:80px;width:312px;z-index:4;
+  display:flex;flex-direction:column;gap:8px;
+  overflow-y:auto;overflow-x:hidden;padding:0 3px 4px 0;
+  scrollbar-width:thin;scrollbar-color:rgba(96,168,224,.35) transparent}
+.rail::-webkit-scrollbar{width:5px}
+.rail::-webkit-scrollbar-thumb{background:rgba(96,168,224,.35);border-radius:3px}
+.rail.left{left:14px}
+.rail.right{right:14px}
+.rail>.panel{position:static!important;left:auto!important;right:auto!important;
+  top:auto!important;bottom:auto!important;transform:none!important;
+  width:100%!important;flex:0 0 auto;margin:0!important}
+@media (max-width:1180px){ .rail{width:268px} }
+@media (max-height:720px){ .rail{top:58px;bottom:72px} }
+#occ{width:330px}
+#occ .obody{padding:9px 11px 10px}
+#occ img{width:100%;height:170px;object-fit:contain;display:block;border-radius:9px;
+  background:#070d16;border:1px solid rgba(96,168,224,.14);image-rendering:pixelated}
+#occ .olg{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:7px;font-size:9.5px;color:var(--dim)}
+#occ .olg i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+#occ .ometa{margin-top:6px;font-family:var(--mono);font-size:9.5px;color:var(--dim);line-height:1.6}
+#occ .ometa b{color:var(--cyan);font-weight:600}
+#occ .ometa b.bad{color:var(--red)}
+/* —— 融合：任务决策流 —— */
+#mission{width:100%}
+#mission .mbody{padding:9px 12px 11px}
+#mission .mrow{display:flex;gap:8px;font-size:10px;color:var(--dim);margin-bottom:5px}
+#mission .mrow b{font-family:var(--mono);color:var(--txt);font-weight:600}
+#mission .mrow b.hi{color:var(--green)} #mission .mrow b.warn{color:var(--amber)}
+#mission .mlog{height:112px;overflow-y:auto;font-family:var(--mono);font-size:10px;line-height:1.62;
+  background:rgba(4,10,18,.6);border:1px solid rgba(96,168,224,.1);border-radius:8px;padding:6px 8px}
+#mission .mlog div{margin-bottom:2px;word-break:break-all}
+#mission .mlog .t{color:#4d6478;margin-right:5px}
+.ev-llm{color:var(--cyan)} .ev-safety{color:var(--amber)} .ev-veto{color:var(--red)}
+.ev-result{color:var(--txt)} .ev-door{color:#c084fc} .ev-nav{color:var(--green)}
+.ev-explorer{color:#38bdf8} .ev-system{color:var(--dim)} .ev-plan{color:#38bdf8}
+#mission .mbar{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+#mission .mb{padding:5px 11px;border-radius:8px;font-size:10.5px;cursor:pointer;user-select:none;
+  background:rgba(20,42,64,.8);border:1px solid var(--line2);color:var(--txt);letter-spacing:.06em}
+#mission .mb:hover{background:rgba(32,66,98,.9);border-color:var(--cyan)}
+#mission .mb.go{background:rgba(20,70,52,.85);border-color:rgba(94,242,160,.4)}
+#mission .mb.stop{background:rgba(78,24,24,.85);border-color:rgba(255,93,93,.4)}
+.fold{margin-left:8px;cursor:pointer;color:var(--dim);font-size:11px;letter-spacing:0}
+.fold:hover{color:var(--cyan)}
+.panel.folded .obody,.panel.folded .mbody,.panel.folded .qbody{display:none}
+/* 相机 */
+#cams{width:100%}
+.cam{padding:9px 11px 10px}
+.cam .row{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:10px;letter-spacing:.14em;color:var(--dim)}
+.cam .row b{color:var(--txt);font-weight:600;letter-spacing:.04em;font-size:10.5px}
+.cam .row span{margin-left:auto;font-family:var(--mono);font-size:9.5px;color:var(--cyan)}
+.cam img{width:100%;display:block;border-radius:9px;background:#070d16;border:1px solid rgba(96,168,224,.14)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:9px 11px 2px}
+.duo .cam{padding:0}
+.duo img{aspect-ratio:16/9;object-fit:cover}
+#depthwrap{padding:9px 11px 11px;border-top:1px dashed rgba(96,168,224,.09);margin-top:6px}
+/* 本体状态 */
+#stats{width:100%}
+.kv{display:flex;justify-content:space-between;align-items:center;padding:7px 13px;font-size:12px;
+  border-bottom:1px dashed rgba(96,168,224,.08)}
+.kv span{color:var(--dim);font-size:11.5px;letter-spacing:.03em}
+.kv b{font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:600;color:var(--txt);font-size:12px}
+.kv b.hi{color:var(--cyan)} .kv b.warn{color:var(--amber)} .kv b.bad{color:var(--red)}
+.cov{display:flex;align-items:center;gap:14px;padding:12px 13px 13px}
+.cov canvas{width:74px;height:74px}
+.cov .txt{display:flex;flex-direction:column;gap:4px}
+.cov .txt b{font-size:20px;font-family:var(--mono);color:var(--cyan);font-weight:700;letter-spacing:.01em}
+.cov .txt span{font-size:10px;color:var(--dim);letter-spacing:.14em}
+.cov .txt em{font-style:normal;font-size:10px;color:var(--dim)}
+/* 小地图 */
+#mini{width:100%;height:168px;padding:7px}
+#mini canvas{width:100%;height:100%;border-radius:9px;background:rgba(3,7,12,.92)}
+/* GPT 视觉大脑卡片 */
+#gpt{width:100%}
+#gpt .gbody{padding:5px 13px 10px;display:flex;flex-direction:column;gap:5px}
+#gpt .grow{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--dim)}
+#gpt .grow b{color:var(--txt);font-weight:600;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#gpt .glog{margin-top:3px;max-height:132px;overflow:auto;display:flex;flex-direction:column;gap:3px;font-size:10px;color:var(--dim);font-family:var(--mono)}
+#gpt .glog div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#gpt .glog i{font-style:normal;color:var(--dim);opacity:.7}
+#gpt .glog div.gv{color:#7fd4ff}
+#gpt .glog div.gm{color:#5df2a8}
+#gpt .glog div.gi{color:#ffc24d}
+#gpt .glog div.gs{color:#ff7a6b}
+#gpt .gbar{display:flex;gap:6px;margin-top:5px}
+#gpt .gbtn{flex:1;background:rgba(9,16,28,.85);border:1px solid var(--line);color:var(--dim);border-radius:8px;padding:5px 8px;font-size:10.5px;cursor:pointer;transition:.15s}
+#gpt .gbtn.on{border-color:rgba(61,242,199,.45);color:var(--txt)}
+#gpt .gbtn:hover{border-color:rgba(96,168,224,.55)}
+/* 量子算力 · Metis 卡片 */
+#qtm{width:100%}
+#qtm .qbody{padding:5px 13px 10px;display:flex;flex-direction:column;gap:5px}
+#qtm .qrow{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--dim)}
+#qtm .qrow b{color:var(--txt);font-weight:600;font-family:var(--mono);font-variant-numeric:tabular-nums}
+#qtm .qrow b.hi{color:var(--cyan)} #qtm .qrow b.warn{color:var(--amber)}
+#qtm canvas{width:100%;height:104px;border-radius:9px;background:rgba(3,7,12,.92);margin-top:2px}
+#qtm .qbar{display:flex;gap:6px;margin-top:4px}
+#qtm .qbtn{flex:1;background:rgba(9,16,28,.85);border:1px solid var(--line);color:var(--dim);border-radius:8px;padding:5px 8px;font-size:10.5px;cursor:pointer;transition:.15s;text-align:center;text-decoration:none}
+#qtm .qbtn:hover{border-color:rgba(96,168,224,.55);color:var(--txt)}
+#qtm .qbtn.on{border-color:rgba(61,242,199,.45);color:var(--txt)}
+#qtm .qnote{font-size:9.5px;color:var(--dim);line-height:1.5;margin-top:2px}
+/* 图例 */
+#legend{padding:9px 12px;display:flex;flex-direction:column;gap:6px;font-size:10.5px;color:var(--dim)}
+#legend div{display:flex;align-items:center;gap:8px}
+#legend i{width:10px;height:2px;border-radius:2px;display:inline-block}
+/* 控制条 */
+#ctrls{left:50%;bottom:20px;transform:translateX(-50%);display:flex;gap:7px;padding:9px 11px;border-radius:999px}
+.btn{cursor:pointer;user-select:none;border:1px solid rgba(96,168,224,.2);background:rgba(14,27,43,.72);
+  color:var(--txt);padding:7px 15px;border-radius:999px;font-size:12px;letter-spacing:.05em;transition:.15s}
+.btn:hover{border-color:var(--cyan);color:#fff;background:rgba(22,50,70,.9)}
+.btn.on{border-color:var(--cyan);color:#03211f;background:var(--cyan);font-weight:700}
+#err{position:fixed;left:18px;bottom:20px;max-width:340px;font-size:11px;color:var(--amber);z-index:6;
+  line-height:1.55;white-space:pre-wrap;font-family:var(--mono)}
+#toast{position:fixed;left:50%;top:66px;transform:translateX(-50%);padding:7px 16px;border-radius:9px;
+  background:rgba(9,28,42,.94);border:1px solid var(--line2);font-size:12px;opacity:0;transition:.25s;z-index:9}
+#toast.on{opacity:1}
+.hint{position:fixed;left:50%;bottom:66px;transform:translateX(-50%);font-size:10.5px;color:var(--dim);
+  letter-spacing:.14em;z-index:3}
+/* 狗标签 */
+#dogTag{position:fixed;z-index:3;pointer-events:none;transform:translate(-50%,-100%);display:none;
+  font-size:10.5px;letter-spacing:.06em;color:var(--cyan);white-space:nowrap;
+  text-shadow:0 0 10px rgba(53,230,212,.6)}
+#dogTag::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:16px;
+  background:linear-gradient(180deg,var(--cyan),transparent)}
+.corner{position:fixed;width:26px;height:26px;border:1px solid rgba(96,168,224,.2);z-index:3;pointer-events:none}
+.corner.tl{left:8px;top:8px;border-right:0;border-bottom:0;border-radius:8px 0 0 0}
+.corner.tr{right:8px;top:8px;border-left:0;border-bottom:0;border-radius:0 8px 0 0}
+.corner.bl{left:8px;bottom:8px;border-right:0;border-top:0;border-radius:0 0 0 8px}
+.corner.br{right:8px;bottom:8px;border-left:0;border-top:0;border-radius:0 0 8px 0}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div class="vignette"></div>
+<div class="scan"></div>
+<div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+
+<div class="hdr">
+  <div class="logo"><em>VBOT</em><b>实景巡检环境</b></div>
+  <div class="sub">LIVE INSPECTION DIGITAL TWIN</div>
+  <div class="stats">
+    <div><span>点云</span><b id="hPts">0</b></div>
+    <div><span>帧率</span><b id="hFps">--</b></div>
+    <div><span>链路</span><b id="hLat">--</b></div>
+  
+    <div><span>已衰减</span><b id="hGone">0</b></div></div>
+  <div class="clock" id="clock">--:--:--</div>
+  <div class="live" id="live"><span class="dot"></span><span id="liveTxt">LIVE · 真机数据</span></div>
+</div>
+
+<div class="panel" id="cams">
+  <div class="cap"><i></i>机载视觉 · REAL-TIME<em id="camT">--</em></div>
+  <div class="duo">
+    <div class="cam"><div class="row">左目 <b>L</b></div><img id="imgL" alt="left"/></div>
+    <div class="cam"><div class="row">右目 <b>R</b></div><img id="imgR" alt="right"/></div>
+  </div>
+  <div id="depthwrap" class="cam">
+    <div class="row">深度图 <b>SGBM · 实时</b><span id="tD">--</span></div>
+    <img id="imgD" alt="depth"/>
+  </div>
+</div>
+
+<div class="panel" id="stats">
+  <div class="cap"><i></i>本体状态 · ROBOT<em id="sPosture">--</em></div>
+  <div class="kv"><span>电量</span><b id="sSoc">--</b></div>
+  <div class="kv"><span>位姿 x / y</span><b id="sPose">--</b></div>
+  <div class="kv"><span>朝向</span><b id="sYawDeg">--</b></div>
+  <div class="kv"><span>累计里程</span><b id="sDist">--</b></div>
+  <div class="cov">
+    <canvas id="ring" width="148" height="148"></canvas>
+    <div class="txt"><b id="sCov">0%</b><span>环视覆盖</span><em id="sCovTip">扫描中…</em></div>
+  </div>
+</div>
+
+<div class="panel" id="gpt">
+  <div class="cap"><i></i>GPT 决策 · 狗运动实况<em id="gT">待机</em></div>
+  <div class="gbody">
+    <div class="grow"><span>人物 / 手</span><b id="gPerson">--</b></div>
+    <div class="grow"><span>伸手判定</span><b id="gGesture">--</b></div>
+    <div class="grow"><span>意图 → 执行</span><b id="gIntent">--</b></div>
+    <div id="gLog" class="glog"><div>等待大脑事件…</div></div>
+    <div class="gbar">
+      <button class="gbtn on" id="gToggle">运行中</button>
+      <button class="gbtn" id="gLook">触发交互</button>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="mini"><canvas id="minimap" width="222" height="164"></canvas></div>
+
+<div class="panel" id="qtm">
+  <div class="cap"><i></i>量子算力 · Metis<em id="qT">离线回执</em><span class="fold" data-fold="qtm">▾</span></div>
+  <div class="qbody">
+    <div class="qrow"><span>CIM 额度 fast / ultra</span><b id="qQuota">--</b></div>
+    <div class="qrow"><span>巡检路径 · 量子解</span><b id="qRoute" class="hi">--</b></div>
+    <div class="qrow"><span>最近邻基线</span><b id="qNN">--</b></div>
+    <div class="qrow"><span>较基线缩短</span><b id="qGap" class="hi">--</b></div>
+    <div class="qrow"><span>云端任务 / 变量规模</span><b id="qTasks">--</b></div>
+    <canvas id="qCanvas" width="540" height="208"></canvas>
+    <div class="qnote" id="qNote">数耀量生 QuantSparkle · QUBO/Ising · SA+CIM</div>
+    <div class="qbar">
+      <div class="qbtn" id="qSolve">重算路径</div>
+      <a class="qbtn" id="qPage" href="http://127.0.0.1:8911/metis.html" target="_blank">评委展示页</a>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="occ">
+  <div class="cap"><i></i>实时占用栅格 · 按时间衰减<em id="occT">--</em><span class="fold" data-fold="occ">▾</span></div>
+  <div class="obody">
+    <img id="occImg" alt="occupancy"/>
+    <div class="olg">
+      <span><i style="background:#ff2828"></i>当前帧</span>
+      <span><i style="background:#111"></i>静态墙</span>
+      <span><i style="background:#f08c1e"></i>动态·约4s退净</span>
+      <span><i style="background:#f2f2f2"></i>空闲</span>
+      <span><i style="background:#6e6e6e"></i>未知</span>
+    </div>
+    <div class="ometa" id="occMeta">等待建图…</div>
+  </div>
+</div>
+
+<div class="panel" id="mission">
+  <div class="cap"><i></i>任务 · GPT 决策流<em id="mState">idle</em><span class="fold" data-fold="mission">▾</span></div>
+  <div class="mbody">
+    <div class="mrow"><span>步数</span><b id="mStep">0</b><span>位移</span><b id="mDisp">--</b>
+      <span>GPT</span><b id="mGpt">0</b><span>目标</span><b id="mGoal">--</b></div>
+    <div class="mrow"><span>净空方向</span><b id="mGap">--</b><span>数据龄</span><b id="mAge">--</b></div>
+    <div class="mlog" id="mLog"><div>等待任务…</div></div>
+    <div class="mbar">
+      <div class="mb go" id="mbDoor">找门</div>
+      <div class="mb go" id="mbPatrol">巡逻</div>
+      <div class="mb stop" id="mbStop">停止</div>
+      <div class="mb" id="mbWake">唤醒站立</div>
+      <div class="mb" id="mbClearOcc">清空地图</div>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="auto">
+  <div class="cap"><i></i>三层自主 · L0/L1/L2<em id="aState">停</em><span class="fold" data-fold="auto">▾</span></div>
+  <div class="mbody">
+    <div class="mrow"><span>L0反射</span><b id="aL0">--</b><span>L1探索</span><b id="aL1">--</b>
+      <span>L2语义</span><b id="aL2">--</b></div>
+    <div class="mrow"><span>输出vx</span><b id="aVx">--</b><span>wz</span><b id="aWz">--</b>
+      <span>前方</span><b id="aFront">--</b></div>
+    <div class="mrow"><span>覆盖</span><b id="aCov">--</b><span>走过格</span><b id="aCells">--</b>
+      <span>路径</span><b id="aPath">--</b></div>
+    <div class="mrow"><span>硬闸</span><b id="aBlock" style="flex:1;text-align:left">--</b></div>
+    <div class="mrow"><span>充电</span><b id="aChg">--</b><span>目标</span><b id="aGoal">--</b></div>
+    <div class="mlog" id="aLog"><div>等待 L2 决策…</div></div>
+    <div style="display:flex;gap:6px;margin:6px 0">
+      <input id="aSay" type="text" placeholder="告诉狗去哪，例如：去没走过的地方 / 找门 / 停下"
+        style="flex:1;min-width:0;background:#0d1420;border:1px solid #24384f;color:#cfe6ff;
+               border-radius:6px;padding:6px 8px;font-size:12px;outline:none">
+      <div class="mb" id="aMic" title="语音输入" style="flex:0 0 auto">🎤</div>
+      <div class="mb go" id="aSend" style="flex:0 0 auto">发送</div>
+    </div>
+    <div class="mbar">
+      <div class="mb go" id="aStart">开始自主</div>
+      <div class="mb stop" id="aStopAll">停止</div>
+      <div class="mb" id="aNoGpt">断网模式</div>
+      <div class="mb" id="aResetGrid">清空覆盖</div>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="legend">
+  <div><i style="background:#35e6d4"></i>双目重建点云（真彩色）</div>
+  <div><i style="background:#7fd2ff"></i>网格 1m / 5m</div>
+  <div><i style="background:#ffb84d"></i>本体轨迹</div>
+  <div><i style="background:#f24040"></i>X 轴（前）<i style="background:#4dea73;margin-left:8px"></i>Y 轴（左）<i style="background:#599eff;margin-left:8px"></i>Z 轴（上）</div>
+  <div id="lgLive" style="color:#35e6d4">点云按时间删除中…</div>
+</div>
+
+<div class="panel" id="ctrls">
+  <div class="btn on" id="bFollow">跟随狗</div>
+  <div class="btn" id="bOrbit">环绕</div>
+  <div class="btn" id="bTop">俯视</div>
+  <div class="btn" id="bReset">复位视角</div>
+  <div class="btn" id="bClear">清空点云</div>
+  <div class="btn" id="bMesh" title="开关实时重建网格（三角面）">网格 --</div>
+  <div class="btn" id="bFull">全屏</div>
+</div>
+<div class="hint">拖拽旋转 · 滚轮缩放 · 双击复位</div>
+<div id="err"></div>
+<div id="toast"></div>
+<div id="dogTag"></div>
+
+<script>
+"use strict";
+/* ================= 基础 ================= */
+const $ = (id) => document.getElementById(id);
+// 图像走 :8901，和轮询分开连接池
+const IMG_BASE = location.protocol + "//" + location.hostname + ":" +
+                 ((parseInt(location.port || "8900", 10) || 8900) + 1);
+const MAX_PTS = 260000;
+const canvas = $("gl");
+const gl = canvas.getContext("webgl", { antialias: true, alpha: false });
+if (!gl) { $("err").textContent = "此浏览器不支持 WebGL"; }
+
+/* ---------- 数学 ---------- */
+function perspective(fovy, aspect, near, far) {
+  const f = 1 / Math.tan(fovy / 2), nf = 1 / (near - far);
+  return new Float32Array([f / aspect, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) * nf, -1, 0, 0, 2 * far * near * nf, 0]);
+}
+function lookAt(eye, ctr, up) {
+  const z = norm(sub(eye, ctr)), x = norm(cross(up, z)), y = cross(z, x);
+  return new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0,
+    -dot(x, eye), -dot(y, eye), -dot(z, eye), 1]);
+}
+function mul(a, b) {
+  const o = new Float32Array(16);
+  for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) {
+    let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + j] * b[i * 4 + k];
+    o[i * 4 + j] = s;
+  }
+  return o;
+}
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const norm = (a) => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+
+/* ---------- 着色器 ---------- */
+const VS_POINT = `
+attribute vec3 aPos; attribute vec3 aCol;
+uniform mat4 uVP; uniform float uScale;
+varying vec3 vCol; varying float vD;
+void main(){
+  vec4 p = uVP * vec4(aPos,1.0);
+  gl_Position = p;
+  float d = max(0.001, -p.z);
+  gl_PointSize = clamp(uScale / d, 1.0, 5.0);
+  vCol = aCol;
+  vD = d;
+}`;
+const FS_POINT = `
+precision mediump float; varying vec3 vCol; varying float vD;
+void main(){
+  vec2 q = gl_PointCoord - vec2(0.5);
+  float r = dot(q,q);
+  if (r > 0.25) discard;
+  // 远处点本来就小，再压低不透明度会让结构消失，只做很轻的距离雾化
+  float a = (1.0 - r*2.4) * clamp(1.15 - vD*0.012, 0.62, 1.0);
+  gl_FragColor = vec4(vCol * (1.0 - r*1.1), a);
+}`;
+const VS_LINE = `
+attribute vec3 aPos; attribute vec3 aCol;
+uniform mat4 uVP; varying vec3 vC;
+void main(){ gl_Position = uVP*vec4(aPos,1.0); vC = aCol; }`;
+const FS_LINE = `
+precision mediump float; varying vec3 vC;
+void main(){ gl_FragColor = vec4(vC, 0.9); }`;
+/* ---- 三角网格：真实重建表面（带法线光照）---- */
+const VS_MESH = `
+attribute vec3 aPos; attribute vec3 aNrm; attribute vec3 aCol;
+uniform mat4 uVP; uniform vec3 uEye;
+varying vec3 vC; varying vec3 vN; varying float vD;
+void main(){
+  vec4 p = uVP * vec4(aPos,1.0);
+  gl_Position = p;
+  vN = aNrm; vC = aCol; vD = length(aPos - uEye);
+}`;
+const FS_MESH = `
+precision mediump float; varying vec3 vC; varying vec3 vN; varying float vD;
+void main(){
+  vec3 n = normalize(vN);
+  vec3 L1 = normalize(vec3(0.34, 0.46, 0.82));
+  vec3 L2 = normalize(vec3(-0.52, -0.28, 0.42));
+  float d = max(dot(n, L1), 0.0) * 0.80 + max(dot(n, L2), 0.0) * 0.28 + 0.34;
+  float fog = clamp(1.25 - vD * 0.055, 0.30, 1.0);
+  gl_FragColor = vec4(vC * min(d, 1.30) * fog, 1.0);
+}`;
+
+window.__shaderLog = [];
+function shader(type, src, tag) {
+  const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) window.__shaderLog.push(tag + ":" + gl.getShaderInfoLog(s));
+  return s;
+}
+function program(vs, fs, tag) {
+  const p = gl.createProgram();
+  gl.attachShader(p, shader(gl.VERTEX_SHADER, vs, tag + ".vs")); gl.attachShader(p, shader(gl.FRAGMENT_SHADER, fs, tag + ".fs"));
+  gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) window.__shaderLog.push(tag + ".link:" + gl.getProgramInfoLog(p));
+  return p;
+}
+const progP = program(VS_POINT, FS_POINT, "point");
+const progL = program(VS_LINE, FS_LINE, "line");
+const progM = program(VS_MESH, FS_MESH, "mesh");
+const locP = { aPos: gl.getAttribLocation(progP, "aPos"), aCol: gl.getAttribLocation(progP, "aCol"), uVP: gl.getUniformLocation(progP, "uVP"), uScale: gl.getUniformLocation(progP, "uScale") };
+const locL = { aPos: gl.getAttribLocation(progL, "aPos"), aCol: gl.getAttribLocation(progL, "aCol"), uVP: gl.getUniformLocation(progL, "uVP") };
+const locM = { aPos: gl.getAttribLocation(progM, "aPos"), aNrm: gl.getAttribLocation(progM, "aNrm"),
+  aCol: gl.getAttribLocation(progM, "aCol"), uVP: gl.getUniformLocation(progM, "uVP"),
+  uEye: gl.getUniformLocation(progM, "uEye") };
+window.__progs = { pLink: gl.getProgramParameter(progP, gl.LINK_STATUS), lLink: gl.getProgramParameter(progL, gl.LINK_STATUS),
+  mLink: gl.getProgramParameter(progM, gl.LINK_STATUS), locP, locL, locM };
+
+/* ---------- 点云缓冲 ---------- */
+const posBuf = gl.createBuffer();
+const colBuf = gl.createBuffer();
+let posArr = new Float32Array(MAX_PTS * 3);
+let colArr = new Uint8Array(MAX_PTS * 3);
+let nPts = 0;
+// —— 融合：体素槽位索引，支持按时间删点（swap-remove）——
+let slotOf = new Map();
+const vkey = (x, y, z) => x.toFixed(4) + "|" + y.toFixed(4) + "|" + z.toFixed(4);
+let goneSeq = 0, nGone = 0;
+function uploadCloud() {
+  gl.bindBuffer(gl.ARRAY_BUFFER, posBuf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, posArr.subarray(0, nPts * 3));
+  gl.bindBuffer(gl.ARRAY_BUFFER, colBuf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, colArr.subarray(0, nPts * 3));
+}
+function dropSlot(i) {
+  const last = nPts - 1;
+  if (i < 0 || i > last) return;
+  const lk = vkey(posArr[last * 3], posArr[last * 3 + 1], posArr[last * 3 + 2]);
+  if (i !== last) {
+    for (let c = 0; c < 3; c++) {
+      posArr[i * 3 + c] = posArr[last * 3 + c];
+      colArr[i * 3 + c] = colArr[last * 3 + c];
+    }
+    slotOf.set(lk, i);
+  }
+  slotOf.delete(vkey(posArr[last * 3], posArr[last * 3 + 1], posArr[last * 3 + 2]));
+  nPts = last;
+}
+gl.bindBuffer(gl.ARRAY_BUFFER, posBuf); gl.bufferData(gl.ARRAY_BUFFER, posArr.byteLength, gl.DYNAMIC_DRAW);
+gl.bindBuffer(gl.ARRAY_BUFFER, colBuf); gl.bufferData(gl.ARRAY_BUFFER, colArr.byteLength, gl.DYNAMIC_DRAW);
+
+/* ---------- 重建网格缓冲（来自 8912 /api/mesh）---------- */
+const MESH_BASE = location.protocol + "//" + location.hostname + ":8912";
+const meshBuf = { pos: gl.createBuffer(), nrm: gl.createBuffer(), col: gl.createBuffer(), idx: gl.createBuffer() };
+let meshNv = 0, meshNf = 0, meshVer = -1, meshTimer = null, meshOn = true;
+let meshBusy = false;
+function meshClear() { meshNv = 0; meshNf = 0; }
+async function pollMesh() {
+  if (meshBusy || !meshOn) return;
+  meshBusy = true;
+  try {
+    const r = await fetch(MESH_BASE + "/api/mesh", { cache: "no-store" });
+    if (!r.ok) throw new Error("http " + r.status);
+    const buf = await r.arrayBuffer();
+    if (buf.byteLength < 24) throw new Error("short");
+    const dv = new DataView(buf);
+    if (dv.getUint32(0, true) !== 0x4853454D) throw new Error("bad magic");  // 'MESH'
+    const nv = dv.getUint32(4, true), nf = dv.getUint32(8, true), ver = dv.getUint32(12, true);
+    if (ver === meshVer) return;
+    if (!nv || !nf) { meshClear(); meshVer = ver; return; }
+    const HDR = 24;                                  // <4sIIIIf → 24B（无对齐填充）
+    const need = HDR + nv * 27 + nf * 12;
+    if (buf.byteLength < need) throw new Error("len " + buf.byteLength + " < " + need);
+    const pos = new Float32Array(buf, HDR, nv * 3);
+    const nrm = new Float32Array(buf, HDR + nv * 12, nv * 3);
+    const col = new Uint8Array(buf, HDR + nv * 24, nv * 3);
+    const idx = new Uint32Array(buf.slice(HDR + nv * 27, need));   // 索引段起点常非 4 字节对齐，必须拷贝
+    gl.bindBuffer(gl.ARRAY_BUFFER, meshBuf.pos); gl.bufferData(gl.ARRAY_BUFFER, pos, gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ARRAY_BUFFER, meshBuf.nrm); gl.bufferData(gl.ARRAY_BUFFER, nrm, gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ARRAY_BUFFER, meshBuf.col); gl.bufferData(gl.ARRAY_BUFFER, col, gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, meshBuf.idx); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW);
+    meshNv = nv; meshNf = nf; meshVer = ver;
+    if ($("bMesh")) $("bMesh").textContent = "网格 " + (nv / 1000).toFixed(1) + "k";
+  } catch (e) {
+    window.__meshDiag = String(e);
+    meshClear();
+  } finally { meshBusy = false; }
+}
+function startMesh() {
+  if (!meshOn) return;
+  if (!meshTimer) meshTimer = setInterval(pollMesh, 2500);
+  pollMesh();
+}
+function stopMesh() {
+  meshOn = false;
+  if (meshTimer) { clearInterval(meshTimer); meshTimer = null; }
+  meshClear();
+}
+
+/* ---------- 线段：网格 / 狗 / 轨迹 ---------- */
+function gridLines() {
+  const MN = [], MC = [], L = 32;
+  const minor = [0.10, 0.22, 0.30], major = [0.22, 0.46, 0.60];
+  for (let i = -L; i <= L; i++) {
+    const c = (i % 5 === 0) ? major : minor;
+    const a = [i, -L, 0], b = [i, L, 0], d = [-L, i, 0], e = [L, i, 0];
+    MN.push(...a, ...b, ...d, ...e);
+    for (let k = 0; k < 4; k++) MC.push(...c);
+  }
+  return { pos: new Float32Array(MN), col: new Uint8Array(MC.map((v) => Math.round(v * 255))) };
+}
+const G = gridLines();
+const gridPosBuf = gl.createBuffer(), gridColBuf = gl.createBuffer();
+gl.bindBuffer(gl.ARRAY_BUFFER, gridPosBuf); gl.bufferData(gl.ARRAY_BUFFER, G.pos, gl.STATIC_DRAW);
+gl.bindBuffer(gl.ARRAY_BUFFER, gridColBuf); gl.bufferData(gl.ARRAY_BUFFER, G.col, gl.STATIC_DRAW);
+
+const dynPosBuf = gl.createBuffer(), dynColBuf = gl.createBuffer();
+let dynPos = new Float32Array(0), dynCol = new Uint8Array(0);
+const C = {
+  dog: [0.20, 0.92, 0.86], dogDark: [0.07, 0.44, 0.46],
+  arrow: [1.0, 0.72, 0.30], trail: [0.35, 0.72, 0.95],
+};
+
+/* ================= 状态 ================= */
+const S = {
+  pose: null, posture: "?", soc: null, seq: 0, target: [0, 0, 0.1],
+  yaw: -0.9, pitch: -0.55, dist: 7.5, autoOrbit: false, follow: true,
+  trail: [], points: 0, yawPct: 0, err: "", fps: 0, distTravelled: 0,
+};
+const ringCtx = $("ring").getContext("2d");
+const mini = $("minimap").getContext("2d");
+
+/* ================= 数据轮询 ================= */
+async function pollState() {
+  try {
+    const r = await fetch("/api/state", { cache: "no-store" });
+    const st = await r.json();
+    S.pose = st.pose; S.posture = st.posture; S.soc = st.soc;
+    S.points = st.points; S.yawPct = st.yaw_pct; S.trail = st.trail || [];
+    const p = st.pose || {};
+    S.target = [p.x || 0, p.y || 0, 0.15];
+    $("hPts").textContent = (st.points || 0).toLocaleString();
+    $("hFps").textContent = (st.fps || 0).toFixed(1);
+    if ($("hGone")) $("hGone").textContent = ((st.decayed || 0)).toLocaleString();
+    if ($("lgLive")) $("lgLive").textContent =
+      `实时：存活 ${(st.points||0).toLocaleString()} · 已删 ${(st.decayed||0).toLocaleString()}`
+      + ` · 静态 ${(st.static_pts||0).toLocaleString()} · TTL ${st.ttl_dyn||6}s`;
+    $("hLat").textContent = (st.latency_ms || 0).toFixed(0) + " ms";
+    $("hLat").className = (st.latency_ms || 0) > 800 ? "warn" : "";
+    $("sPosture").textContent = (st.posture === "STANDING" ? "STANDING · 站立" : st.posture === "LYING" ? "LYING · 趴下" : st.posture || "?");
+    $("sSoc").textContent = st.soc == null ? "--" : st.soc.toFixed(0) + " %";
+    $("sSoc").className = st.soc != null && st.soc < 25 ? "bad" : st.soc != null && st.soc < 40 ? "warn" : "hi";
+    $("sPose").textContent = p.x == null ? "--" : `${p.x.toFixed(2)} / ${p.y.toFixed(2)} m`;
+    $("sYawDeg").textContent = p.yaw == null ? "--" : ((p.yaw * 180 / Math.PI) % 360).toFixed(0) + "°";
+    // 里程
+    const t = S.trail; let dsum = 0;
+    for (let i = 1; i < t.length; i++) dsum += Math.hypot(t[i][0] - t[i - 1][0], t[i][1] - t[i - 1][1]);
+    S.distTravelled = dsum;
+    $("sDist").textContent = dsum.toFixed(1) + " m";
+    $("sCov").textContent = (st.yaw_pct || 0).toFixed(0) + "%";
+    $("sCovTip").textContent = (st.yaw_pct || 0) >= 90 ? "覆盖良好" : (st.yaw_pct || 0) >= 45 ? "继续环视" : "扫描中…";
+    drawRing(st.yaw_pct || 0);
+    $("live").classList.toggle("off", !(st.latency_ms >= 0 && st.latency_ms < 2500));
+    S.err = (st.errors || []).join("\n");
+    $("err").textContent = S.err;
+  } catch (e) { $("live").classList.add("off"); }
+}
+
+window.__cloudDiag = "init";
+async function pollCloud() {
+  try {
+    const r = await fetch("/api/cloud?since=" + S.seq, { cache: "no-store" });
+    const buf = await r.arrayBuffer();
+    window.__cloudDiag = "bytes=" + buf.byteLength + " status=" + r.status;
+    if (buf.byteLength < 16) return;
+    const dv = new DataView(buf);
+    const seq = dv.getUint32(4, true), cnt = dv.getUint32(8, true), full = dv.getUint8(12) === 1;
+    if (!cnt) { S.seq = seq; return; }
+    if (full) { nPts = 0; slotOf.clear(); }
+    const add = Math.min(cnt, MAX_PTS - nPts);
+    const base = 16;
+    for (let i = 0; i < add; i++) {
+      const o = base + i * 16, j = (nPts + i) * 3;
+      const x = dv.getFloat32(o, true), y = dv.getFloat32(o + 4, true), z = dv.getFloat32(o + 8, true);
+      posArr[j] = x; posArr[j + 1] = y; posArr[j + 2] = z;
+      colArr[j] = dv.getUint8(o + 12); colArr[j + 1] = dv.getUint8(o + 13); colArr[j + 2] = dv.getUint8(o + 14);
+      slotOf.set(vkey(x, y, z), nPts + i);
+    }
+    nPts += add;
+    gl.bindBuffer(gl.ARRAY_BUFFER, posBuf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, posArr.subarray(0, nPts * 3));
+    gl.bindBuffer(gl.ARRAY_BUFFER, colBuf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, colArr.subarray(0, nPts * 3));
+    S.seq = seq;
+    if (cnt > add) toast("点云已达上限，请清空后继续");
+  } catch (e) { window.__cloudDiag = "ERR " + e; }
+}
+
+// —— 融合：按时间删点。服务端 TTL 到点就发删除增量，这里真的把点从 GPU 缓冲里挪走 ——
+let pollGoneBusy = false;
+async function pollGone(){
+  if (pollGoneBusy) return; pollGoneBusy = true;
+  try { await pollGoneInner(); } finally { pollGoneBusy = false; }
+}
+async function pollGoneInner(){
+  try {
+    const r = await fetch("/api/gone?since=" + goneSeq, { cache: "no-store" });
+    const buf = await r.arrayBuffer();
+    if (buf.byteLength < 16) return;
+    const dv = new DataView(buf);
+    const gs = dv.getUint32(4, true), cnt = dv.getUint32(8, true), full = dv.getUint8(12) === 1;
+    if (full) {           // 落后太多：整层重取
+      nPts = 0; slotOf.clear(); S.seq = 0; goneSeq = gs; uploadCloud(); return;
+    }
+    if (!cnt) { goneSeq = gs; return; }
+    let removed = 0;
+    for (let i = 0; i < cnt; i++) {
+      const o = 16 + i * 12;
+      const k = vkey(dv.getFloat32(o, true), dv.getFloat32(o + 4, true), dv.getFloat32(o + 8, true));
+      const idx = slotOf.get(k);
+      if (idx !== undefined) { dropSlot(idx); removed++; }
+    }
+    if (removed) { uploadCloud(); nGone += removed; }
+    goneSeq = gs;
+  } catch (e) { /* 下一拍再试 */ }
+}
+
+function bindCam() {
+  const snap = location.search.indexOf("snap") >= 0;
+  const t = Date.now();
+  if (snap) {
+    $("imgL").src = IMG_BASE + "/api/left.jpg?t=" + t;
+    $("imgR").src = IMG_BASE + "/api/right.jpg?t=" + t;
+    $("imgD").src = IMG_BASE + "/api/depth.png?t=" + t;
+    $("tD").textContent = "快照";
+  } else {
+    $("imgL").src = IMG_BASE + "/api/left.mjpg?t=" + t;
+    $("imgR").src = IMG_BASE + "/api/right.mjpg?t=" + t;
+    $("imgD").src = IMG_BASE + "/api/depth.mjpg?t=" + t;
+    $("tD").textContent = "实时 MJPEG";
+  }
+  setInterval(() => { $("camT").textContent = new Date().toLocaleTimeString("zh-CN", { hour12: false }); }, 1000);
+}
+$("imgL").addEventListener("error", () => { $("camT").textContent = "无图像"; });
+
+/* ================= 渲染 ================= */
+function pushV(ax, ay, az, bx, by, bz, c) {
+  dynPos.push(ax, ay, az, bx, by, bz);
+  dynCol.push(c[0] * 255, c[1] * 255, c[2] * 255, c[0] * 255, c[1] * 255, c[2] * 255);
+}
+
+function rebuildDyn() {
+  dynPos = []; dynCol = [];
+  const p = S.pose;
+  if (p) {
+    const x = p.x, y = p.y, z = 0.02, yaw = p.yaw || 0, c = Math.cos(yaw), s = Math.sin(yaw);
+    const P = (fx, fy, fz) => [x + fx * c - fy * s, y + fx * s + fy * c, z + fz];
+    const w = 0.26, l = 0.50, h = 0.30;
+    // 地面矩形 + 竖柱（线框）
+    const base = [P(-l, -w, 0), P(l, -w, 0), P(l, w, 0), P(-l, w, 0)];
+    for (let i = 0; i < 4; i++) { const a = base[i], b = base[(i + 1) % 4]; pushV(a[0], a[1], a[2], b[0], b[1], b[2], C.dog); }
+    const top = [P(-l, -w, h), P(l, -w, h), P(l, w, h), P(-l, w, h)];
+    for (let i = 0; i < 4; i++) { const a = top[i], b = top[(i + 1) % 4]; pushV(a[0], a[1], a[2], b[0], b[1], b[2], C.dog); }
+    for (let i = 0; i < 4; i++) pushV(base[i][0], base[i][1], base[i][2], top[i][0], top[i][1], top[i][2], C.dogDark);
+    // 朝向箭头（粗三角）
+    const tip = P(l + 0.55, 0, 0.18), bl = P(l + 0.20, -0.18, 0.18), br = P(l + 0.20, 0.18, 0.18);
+    pushV(bl[0], bl[1], bl[2], tip[0], tip[1], tip[2], C.arrow);
+    pushV(br[0], br[1], br[2], tip[0], tip[1], tip[2], C.arrow);
+    // 地面光斑（十字）
+    const r = 0.9;
+    pushV(x - r, y, 0.012, x + r, y, 0.012, [0.05, 0.3, 0.32]);
+    pushV(x, y - r, 0.012, x, y + r, 0.012, [0.05, 0.3, 0.32]);
+  }
+  // —— 世界坐标轴：X 红 / Y 绿 / Z 蓝，每 1m 一个刻度 ——
+  const AX = 2.0;
+  pushV(0, 0, 0.005, AX, 0, 0.005, [0.95, 0.25, 0.25]);      // +X
+  pushV(0, 0, 0.005, 0, AX, 0.005, [0.30, 0.92, 0.45]);      // +Y
+  pushV(0, 0, 0.005, 0, 0, AX, [0.35, 0.62, 1.0]);           // +Z
+  for (let i = 1; i <= 2; i++) {
+    pushV(i, -0.07, 0.005, i, 0.07, 0.005, [0.55, 0.18, 0.18]);
+    pushV(-0.07, i, 0.005, 0.07, i, 0.005, [0.18, 0.55, 0.28]);
+    pushV(-0.07, 0, i, 0.07, 0, i, [0.20, 0.38, 0.62]);
+  }
+  // 狗位置的铅垂线，直观看出高度轴
+  if (p) pushV(p.x, p.y, 0.02, p.x, p.y, 1.20, [0.22, 0.40, 0.66]);
+  // 轨迹（渐亮）
+  const t = S.trail || [];
+  for (let i = 1; i < t.length; i++) {
+    const a = t[i - 1], b = t[i];
+    const k = i / Math.max(1, t.length - 1);
+    pushV(a[0], a[1], 0.02, b[0], b[1], 0.02, [0.10 + 0.15 * k, 0.40 + 0.30 * k, 0.52 + 0.28 * k]);
+  }
+  const pos = new Float32Array(dynPos), col = new Uint8Array(dynCol);
+  gl.bindBuffer(gl.ARRAY_BUFFER, dynPosBuf); gl.bufferData(gl.ARRAY_BUFFER, pos, gl.DYNAMIC_DRAW);
+  gl.bindBuffer(gl.ARRAY_BUFFER, dynColBuf); gl.bufferData(gl.ARRAY_BUFFER, col, gl.DYNAMIC_DRAW);
+}
+
+function resize() {
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  canvas.width = innerWidth * dpr; canvas.height = innerHeight * dpr;
+  gl.viewport(0, 0, canvas.width, canvas.height);
+}
+addEventListener("resize", resize); resize();
+
+window.__glLog = [];
+function chk(tag) { const e = gl.getError(); if (e !== gl.NO_ERROR) { window.__glLog.push(tag + ":" + e); if (window.__glLog.length > 8) window.__glLog.shift(); } }
+
+let lastT = 0, fpsAcc = 0, fpsCnt = 0, lastDyn = 0;
+function frame(t) {
+  const dt = lastT ? (t - lastT) / 1000 : 0.016; lastT = t;
+  fpsAcc += dt; fpsCnt++;
+  if (fpsAcc > 0.5) { S.fps = fpsCnt / fpsAcc; fpsAcc = 0; fpsCnt = 0; }
+  if (S.autoOrbit) S.yaw += dt * 0.22;
+  if (t - lastDyn > 300) { lastDyn = t; rebuildDyn(); }
+  const asp = canvas.width / canvas.height;
+  const proj = perspective(52 * Math.PI / 180, asp, 0.05, 130);
+  const tgt = S.follow && S.pose ? S.target : [0, 0, 0.6];
+  const el = -S.pitch, az = S.yaw;
+  const eye = [tgt[0] + S.dist * Math.cos(el) * Math.cos(az),
+               tgt[1] + S.dist * Math.cos(el) * Math.sin(az),
+               tgt[2] + S.dist * Math.sin(el)];
+  const view = lookAt(eye, tgt, [0, 0, 1]);
+  const vp = mul(proj, view);
+
+  gl.clearColor(0.012, 0.024, 0.045, 1);
+  gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+
+  // 网格
+  gl.useProgram(progL);
+  gl.disableVertexAttribArray(locP.aCol); gl.disableVertexAttribArray(locP.aPos);
+  gl.enableVertexAttribArray(locL.aPos); gl.enableVertexAttribArray(locL.aCol);
+  gl.uniformMatrix4fv(locL.uVP, false, vp);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gridPosBuf);
+  gl.vertexAttribPointer(locL.aPos, 3, gl.FLOAT, false, 0, 0);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gridColBuf);
+  gl.vertexAttribPointer(locL.aCol, 3, gl.UNSIGNED_BYTE, true, 0, 0);
+  gl.drawArrays(gl.LINES, 0, G.pos.length / 3); chk("grid");
+
+  // 狗 + 轨迹
+  if (dynPos.length >= 6) {
+    gl.bindBuffer(gl.ARRAY_BUFFER, dynPosBuf);
+    gl.vertexAttribPointer(locL.aPos, 3, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, dynColBuf);
+    gl.vertexAttribPointer(locL.aCol, 3, gl.UNSIGNED_BYTE, true, 0, 0);
+    gl.drawArrays(gl.LINES, 0, dynPos.length / 3); chk("dyn");
+  }
+
+  // 点云
+  if (nPts > 0) {
+    gl.useProgram(progP);
+    gl.enableVertexAttribArray(locP.aPos); gl.enableVertexAttribArray(locP.aCol);
+    gl.uniformMatrix4fv(locP.uVP, false, vp);
+    // 点尺寸：uScale/d 让近处略大、远处收成 1px。
+    // 原来是 170 → 7.5m 处算出 22.7 再被上限截成 7.5px，等于全屏都是大色块，
+    // 21 万点 × 44px² ≈ 9.3M px，是视口的 8 倍 → 整屏糊成一锅彩色粥，看不出结构。
+    // 改成 18：7.5m ≈ 2.4px，1m 处 4.5px，20m 处 1px，点云才读得出墙面/地面。
+    gl.uniform1f(locP.uScale, 18 * Math.min(devicePixelRatio || 1, 1.5));
+    gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
+    gl.vertexAttribPointer(locP.aPos, 3, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, colBuf);
+    gl.vertexAttribPointer(locP.aCol, 3, gl.UNSIGNED_BYTE, true, 0, 0);
+    gl.drawArrays(gl.POINTS, 0, nPts); chk("points");
+  }
+  // 实时重建网格（实心表面，覆盖点云之上）
+  if (meshNv > 0 && meshNf > 0) {
+    gl.useProgram(progM);
+    gl.enableVertexAttribArray(locM.aPos); gl.enableVertexAttribArray(locM.aNrm); gl.enableVertexAttribArray(locM.aCol);
+    gl.uniformMatrix4fv(locM.uVP, false, vp);
+    gl.uniform3f(locM.uEye, eye[0], eye[1], eye[2]);
+    gl.bindBuffer(gl.ARRAY_BUFFER, meshBuf.pos); gl.vertexAttribPointer(locM.aPos, 3, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, meshBuf.nrm); gl.vertexAttribPointer(locM.aNrm, 3, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, meshBuf.col); gl.vertexAttribPointer(locM.aCol, 3, gl.UNSIGNED_BYTE, true, 0, 0);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, meshBuf.idx);
+    gl.drawElements(gl.TRIANGLES, meshNf * 3, gl.UNSIGNED_INT, 0); chk("mesh");
+  }
+  updateDogTag(vp);
+  drawMini();
+  requestAnimationFrame(frame);
+}
+
+function updateDogTag(vp) {
+  const tag = $("dogTag");
+  if (!S.pose || !S.pose.x) { tag.style.display = "none"; return; }
+  const x = S.pose.x, y = S.pose.y, z = 0.55;
+  const cx = vp[0] * x + vp[4] * y + vp[8] * z + vp[12];
+  const cy = vp[1] * x + vp[5] * y + vp[9] * z + vp[13];
+  const cw = vp[3] * x + vp[7] * y + vp[11] * z + vp[15];
+  if (cw <= 0) { tag.style.display = "none"; return; }
+  const sx = (cx / cw * 0.5 + 0.5) * innerWidth, sy = (1 - (cy / cw * 0.5 + 0.5)) * innerHeight;
+  if (sx < -50 || sx > innerWidth + 50 || sy < -20 || sy > innerHeight + 20) { tag.style.display = "none"; return; }
+  tag.style.display = "block";
+  tag.style.left = sx + "px"; tag.style.top = (sy - 8) + "px";
+  tag.textContent = S.posture === "STANDING" ? "VBOT · 站立" : S.posture === "LYING" ? "VBOT · 趴下" : "VBOT";
+}
+
+/* ---------- 覆盖环 ---------- */
+function drawRing(pct) {
+  const w = 148, h = 148, cx = w / 2, cy = h / 2, R = 62;
+  ringCtx.clearRect(0, 0, w, h);
+  ringCtx.lineWidth = 12; ringCtx.strokeStyle = "rgba(96,168,224,.13)";
+  ringCtx.beginPath(); ringCtx.arc(cx, cy, R, 0, Math.PI * 2); ringCtx.stroke();
+  const g = ringCtx.createLinearGradient(0, 0, w, h);
+  g.addColorStop(0, "#2ee6d6"); g.addColorStop(1, "#4aa8ff");
+  ringCtx.strokeStyle = g; ringCtx.lineCap = "round";
+  ringCtx.beginPath(); ringCtx.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(1, pct / 100)); ringCtx.stroke();
+  ringCtx.fillStyle = "rgba(126,151,173,.85)"; ringCtx.font = "600 12px Consolas,monospace";
+  ringCtx.textAlign = "center"; ringCtx.fillText("12 SECTORS", cx, cy + 4);
+}
+
+/* ---------- 小地图 ---------- */
+function drawMini() {
+  const W = 222, H = 164;
+  mini.clearRect(0, 0, W, H);
+  const cx = W / 2, cy = H / 2, scale = 11;
+  mini.strokeStyle = "rgba(96,168,224,.13)"; mini.lineWidth = 1;
+  mini.beginPath();
+  for (let i = -8; i <= 8; i++) {
+    mini.moveTo(cx + i * scale, 0); mini.lineTo(cx + i * scale, H);
+    mini.moveTo(0, cy + i * scale); mini.lineTo(W, cy + i * scale);
+  }
+  mini.stroke();
+  // 点云足迹
+  mini.fillStyle = "rgba(70,200,190,.5)";
+  const step = Math.max(1, Math.floor(nPts / 1100));
+  for (let i = 0; i < nPts; i += step) {
+    const x = posArr[i * 3], y = posArr[i * 3 + 1];
+    mini.fillRect(cx + x * scale, cy - y * scale, 1.3, 1.3);
+  }
+  // 轨迹
+  const t = S.trail;
+  if (t.length > 1) {
+    mini.strokeStyle = "rgba(255,184,77,.55)"; mini.lineWidth = 1.3; mini.beginPath();
+    t.forEach((p, i) => { const X = cx + p[0] * scale, Y = cy - p[1] * scale; i ? mini.lineTo(X, Y) : mini.moveTo(X, Y); });
+    mini.stroke();
+  }
+  // 狗（三角 + 光晕）
+  if (S.pose) {
+    const X = cx + S.pose.x * scale, Y = cy - S.pose.y * scale;
+    mini.save(); mini.translate(X, Y);
+    const grd = mini.createRadialGradient(0, 0, 1, 0, 0, 16);
+    grd.addColorStop(0, "rgba(53,230,212,.5)"); grd.addColorStop(1, "rgba(53,230,212,0)");
+    mini.fillStyle = grd; mini.beginPath(); mini.arc(0, 0, 16, 0, Math.PI * 2); mini.fill();
+    mini.rotate(-(S.pose.yaw || 0));
+    mini.fillStyle = "#35e6d4"; mini.beginPath();
+    mini.moveTo(7.5, 0); mini.lineTo(-4.5, 4.6); mini.lineTo(-4.5, -4.6); mini.closePath(); mini.fill();
+    mini.restore();
+  }
+  mini.strokeStyle = "rgba(96,168,224,.4)"; mini.lineWidth = 1;
+  mini.beginPath(); mini.moveTo(W - 40, H - 14); mini.lineTo(W - 40 + 22, H - 14); mini.stroke();
+  mini.fillStyle = "rgba(126,151,173,.8)"; mini.font = "9px Consolas"; mini.textAlign = "center";
+  mini.fillText("2 m", W - 29, H - 22);
+}
+
+/* ---------- 交互 ---------- */
+let drag = null;
+canvas.addEventListener("pointerdown", (e) => { drag = { x: e.clientX, y: e.clientY }; canvas.setPointerCapture(e.pointerId); });
+canvas.addEventListener("pointermove", (e) => {
+  if (!drag) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  drag = { x: e.clientX, y: e.clientY };
+  S.yaw -= dx * 0.006;
+  S.pitch = Math.max(-1.35, Math.min(0.15, S.pitch + dy * 0.005));
+});
+canvas.addEventListener("pointerup", () => drag = null);
+canvas.addEventListener("wheel", (e) => {
+  e.preventDefault();
+  S.dist = Math.max(1.6, Math.min(30, S.dist * (1 + Math.sign(e.deltaY) * 0.12)));
+}, { passive: false });
+canvas.addEventListener("dblclick", () => { S.yaw = -0.9; S.pitch = -0.55; S.dist = 7.5; });
+
+function toast(msg) { const el = $("toast"); el.textContent = msg; el.classList.add("on"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("on"), 2200); }
+
+$("bFollow").onclick = () => { S.follow = !S.follow; $("bFollow").classList.toggle("on", S.follow); };
+$("bOrbit").onclick = () => { S.autoOrbit = !S.autoOrbit; $("bOrbit").classList.toggle("on", S.autoOrbit); };
+$("bTop").onclick = () => { S.pitch = -1.42; S.dist = 16; toast("俯视视角"); };
+$("bReset").onclick = () => { S.yaw = -0.9; S.pitch = -0.55; S.dist = 7.5; toast("视角已复位"); };
+$("bClear").onclick = async () => {
+  try { await fetch("/api/reset", { method: "POST" }); } catch (e) {}
+  nPts = 0; S.seq = 0; slotOf.clear(); goneSeq = 0; nGone = 0; uploadCloud(); toast("点云已清空");
+};
+$("bMesh").onclick = () => {
+  if (meshOn) {
+    stopMesh();
+    meshOn = true;                     // 允许再次开启
+    $("bMesh").classList.remove("on");
+    $("bMesh").textContent = "网格 关";
+    toast("已切到点云视图");
+  } else {
+    meshOn = true;
+    startMesh();
+    $("bMesh").classList.add("on");
+    $("bMesh").textContent = "网格 --";
+    toast("正在重建网格…");
+  }
+};
+$("bFull").onclick = () => { (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {}); };
+
+/* 浏览器自诊断回传（headless 校验用） */
+setInterval(() => {
+  try {
+    fetch("/api/diag", { method: "POST", body: JSON.stringify({
+      pts: nPts, seq: S.seq, glLog: (window.__glLog || []).slice(-6),
+      jsErr: window.__jsErrors || [], cloud: window.__cloudDiag,
+      title: document.title, camLoaded: $("imgL").naturalWidth,
+      depthLoaded: $("imgD").naturalWidth, progs: window.__progs,
+      shaderLog: (window.__shaderLog || []).join(" || "), fps: S.fps.toFixed(1), t: Date.now()
+    })}).catch(() => {});
+  } catch (e) {}
+}, 1500);
+/* ---------- GPT 决策 + 狗运动 实时事件流（percept/dog_brain.py :8920） ---------- */
+const GPT_BASE = "http://127.0.0.1:8920";
+let gptRunning = true;
+function gEsc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+function gHandZh(h){ return {left:"左手",right:"右手",both:"双手",unknown:"?",none:"无"}[h] || h || "?"; }
+function renderGpt(j){
+  gptRunning = !!j.running;
+  const v = j.vision || {};
+  const mode = j.mode || "walk";
+  $("gPerson").textContent = v.person ? ("有人 · 手" + (v.hand_present ? "✓" : "✗")) : "无人";
+  let ge;
+  if(v.reaching) ge = "伸向镜头 · " + gHandZh(v.hand) + " · " + Math.round((v.confidence||0)*100) + "%";
+  else if(v.hand_present) ge = "见手未伸 · " + gHandZh(v.hand);
+  else if(v.person) ge = "有人无手";
+  else ge = "待机";
+  $("gGesture").textContent = ge;
+  const it = j.interaction || {};
+  let intent = mode === "interact" ? "交互 坐下→抬爪" : (mode === "walk" ? "自主行走" : mode);
+  if(it.paw) intent += " · " + (it.paw === "left" ? "左爪" : "右爪") + (it.paw_ok ? "✓" : "…");
+  $("gIntent").textContent = intent;
+  $("gT").textContent = gptRunning ? ("大脑 tick " + (j.tick||0) + " · " + mode) : "已暂停";
+  const evs = (j.events || []).slice(-9).reverse();
+  $("gLog").innerHTML = evs.map(e => {
+    const t = new Date((e.ts || e.t || 0) * 1000).toLocaleTimeString("zh-CN", { hour12: false });
+    let s, cls = "";
+    if(e.kind === "vision"){
+      cls = "gv";
+      s = "GPT 人" + (e.person?"✓":"✗") + " 手" + ((e.hand||e.hand_present)?"✓":"✗") + " 伸" + (e.reaching?"✓":"✗") + " " + gHandZh(e.which||e.hand) + (e.note ? " · " + String(e.note).slice(0,24) : "");
+    } else if(e.kind === "move"){
+      cls = "gm";
+      s = "狗 " + (e.dir==="forward"?"前进":e.dir==="back"?"后退":(e.dir||"移动")) + " " + (e.dist||0) + "m " + (e.ok?"✓":"✗") + (e.why?" · "+e.why:"");
+    } else if(e.kind === "turn"){
+      cls = "gm";
+      s = "狗 " + (e.dir==="left"?"左转":"右转") + " " + (e.deg||e.angle||"") + (e.ok?"✓":"✗");
+    } else if(e.kind === "interact_start"){
+      cls = "gi";
+      s = "交互开始 · 坐下→抬" + (e.paw==="left"?"左":"右") + "爪";
+    } else if(e.kind === "interact_done"){
+      cls = "gi";
+      s = "交互完成 · " + (e.paw==="left"?"左":"右") + "爪 " + (e.ok?"✓":"✗") + (e.detail?" · "+String(e.detail).slice(0,22):"");
+    } else if(e.kind === "safety"){
+      cls = "gs";
+      s = "安全 " + (e.why||e.reason||"否决");
+    } else if(e.kind === "err"){
+      cls = "gs";
+      s = "错误 " + String(e.err||"").slice(0,28);
+    } else {
+      s = (e.kind||"") + " " + JSON.stringify(e).slice(0,38);
+    }
+    return "<div class='" + cls + "'><i>" + t + "</i> " + gEsc(s) + "</div>";
+  }).join("") || "<div>等待大脑事件…</div>";
+  $("gToggle").classList.toggle("on", gptRunning);
+  $("gToggle").textContent = gptRunning ? "运行中" : "已暂停";
+}
+async function pollGpt(){
+  try {
+    const r = await fetch(GPT_BASE + "/api/state", { cache: "no-store" });
+    if(!r.ok) throw new Error("http " + r.status);
+    renderGpt(await r.json());
+  } catch(e) { $("gT").textContent = "未连接"; }
+}
+$("gToggle").onclick = async () => {
+  try {
+    await fetch(GPT_BASE + (gptRunning ? "/api/stop" : "/api/start"), { method: "POST", body: "{}" });
+    toast(gptRunning ? "大脑已暂停" : "大脑已启动");
+    pollGpt();
+  } catch(e) { toast("大脑服务未连接"); }
+};
+$("gLook").onclick = async () => {
+  try { await fetch(GPT_BASE + "/api/interact", { method: "POST", body: "{}" }); toast("已触发一次交互"); pollGpt(); }
+  catch(e) { toast("大脑服务未连接"); }
+};
+setInterval(pollGpt, 1000);
+
+/* ---------- 量子算力 · Metis 卡片（percept/quantum_api.py :8911） ---------- */
+const QTM_BASE = "http://127.0.0.1:8911";
+let qtmData = null, qtmBusy = false;
+function qOrder(o){ return (o || []).map(i => String.fromCharCode(65 + i)).join("→"); }
+function drawQRoute(){
+  const cv = $("qCanvas"); if(!cv || !qtmData) return;
+  const g = cv.getContext("2d"), W = cv.width, H = cv.height;
+  g.clearRect(0, 0, W, H);
+  const pts = (qtmData.tsp && qtmData.tsp.points) || [];
+  if(pts.length < 2) return;
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const pad = 34, sx = (W - pad * 2) / Math.max(x1 - x0, 1e-6), sy = (H - pad * 2) / Math.max(y1 - y0, 1e-6);
+  const s = Math.min(sx, sy);
+  const ox = (W - (x1 - x0) * s) / 2, oy = (H - (y1 - y0) * s) / 2;
+  const P = pts.map(p => [ox + (p[0] - x0) * s, H - (oy + (p[1] - y0) * s)]);
+  const line = (order, color, dash, width) => {
+    if(!order || order.length < 2) return;
+    g.save(); g.setLineDash(dash); g.strokeStyle = color; g.lineWidth = width;
+    g.beginPath();
+    order.forEach((idx, k) => { const p = P[idx]; if(!p) return; k ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); });
+    const f = P[order[0]]; if(f) g.lineTo(f[0], f[1]);
+    g.stroke(); g.restore();
+  };
+  const nn = (qtmData.baseline && qtmData.baseline.nn) || {};
+  const q = (qtmData.tsp && qtmData.tsp.quantum) || {};
+  line(nn.order, "rgba(240,140,30,.55)", [5, 4], 1.6);
+  line(q.order, "rgba(53,230,212,.95)", [], 2.2);
+  P.forEach((p, i) => {
+    g.beginPath(); g.arc(p[0], p[1], 8, 0, 6.2832);
+    g.fillStyle = "rgba(6,14,24,.95)"; g.fill();
+    g.strokeStyle = "rgba(96,168,224,.75)"; g.lineWidth = 1.2; g.stroke();
+    g.fillStyle = "#cfe6f5"; g.font = "600 11px ui-monospace,monospace";
+    g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillText(String.fromCharCode(65 + i), p[0], p[1] + .5);
+  });
+  g.textAlign = "left"; g.font = "10px ui-monospace,monospace";
+  g.fillStyle = "rgba(53,230,212,.9)"; g.fillText("— 量子 CIM", 10, H - 10);
+  g.fillStyle = "rgba(240,140,30,.8)"; g.fillText("--- 最近邻", 96, H - 10);
+}
+function renderQtm(j){
+  qtmData = j;
+  const q = (j.tsp && j.tsp.quantum) || {}, nn = (j.baseline && j.baseline.nn) || {};
+  const ls = j.last_solve || {};
+  const quota = j.quota || {}, f = quota.fast || {}, u = quota.ultra || {};
+  $("qQuota").textContent = (f.available != null ? f.available : "--") + " / " + (u.available != null ? u.available : "--");
+  $("qRoute").textContent = qOrder(q.order) + (q.length != null ? " · " + q.length + "m" : "");
+  $("qNN").textContent = qOrder(nn.order) + (nn.length != null ? " · " + nn.length + "m" : "");
+  const gap = (q.length != null && nn.length) ? (1 - q.length / nn.length) * 100 : null;
+  $("qGap").textContent = gap != null ? gap.toFixed(2) + "%" : "--";
+  $("qTasks").textContent = (j.tasks_succeeded || 0) + "/" + (j.tasks_total || 0) + " · " + (q.n_vars || "--") + " 变量"
+    + (ls.tier ? " · " + ls.tier : "");
+  $("qT").textContent = j.live ? (j.quota_live ? "云端在线" : "已接密钥") : "离线回执";
+  const exact = (j.baseline && j.baseline.exact) || {};
+  const liveSolve = !!(q.live || ls.live);
+  $("qNote").textContent = (liveSolve ? (ls.repaired ? "云端 CIM + 量子引导修复" : "真实云端 CIM 求解")
+      : (j.live ? "密钥已接入 · 点「重算路径」发真实 CIM 任务" : "回放真实云端回执（未接密钥）"))
+    + (ls.samples ? " · 合法采样 " + (ls.valid_samples || 0) + "/" + ls.samples : "")
+    + (exact.length != null ? " · 精确最优 " + exact.length + "m" : "")
+    + " · 能量 " + (q.energy != null ? q.energy : "--");
+  drawQRoute();
+}
+async function pollQtm(){
+  if(qtmBusy) return; qtmBusy = true;
+  try {
+    const r = await fetch(QTM_BASE + "/api/summary", { cache: "no-store" });
+    if(!r.ok) throw new Error("http " + r.status);
+    renderQtm(await r.json());
+  } catch(e) { $("qT").textContent = "未连接"; }
+  finally { qtmBusy = false; }
+}
+$("qSolve").onclick = async () => {
+  const pts = (qtmData && qtmData.tsp && qtmData.tsp.points) || null;
+  $("qSolve").textContent = "求解中…";
+  try {
+    const r = await fetch(QTM_BASE + "/api/solve", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(pts ? { points: pts } : {}) });
+    const j = await r.json();
+    if(!j.ok) throw new Error(j.err || "求解失败");
+    const q = j.quantum || {};
+    if(q.valid === false){
+      toast("云端 " + (q.samples || 0) + " 个采样均不满足约束，保留上一条合法路径");
+    } else {
+      if(q.order) { qtmData.tsp.quantum = q; qtmData.last_solve = q; }
+      if(j.nn) qtmData.baseline.nn = j.nn;
+      if(j.exact) qtmData.baseline.exact = j.exact;
+      renderQtm(qtmData);
+      toast(q.live ? ("云端 CIM 求解完成 · " + q.length + "m · " + (j.elapsed_s || "?") + "s · 合法采样 "
+        + (q.valid_samples || 0) + "/" + (q.samples || 0)) : "已用真实回执 + 本地基线重算");
+    }
+  } catch(e) { toast("量子求解失败：" + e.message); }
+  finally { $("qSolve").textContent = "重算路径"; }
+};
+setInterval(pollQtm, 4000);
+pollQtm();
+
+/* ================= 融合：:8770 任务层 ================= */
+const MI = "/api/mission";
+let occTs = 0, mLogSeen = 0;
+function mEsc(v){ return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+
+let pollOccMetaBusy = false;
+async function pollOccMeta(){
+  if (pollOccMetaBusy) return; pollOccMetaBusy = true;
+  try { await pollOccMetaInner(); } finally { pollOccMetaBusy = false; }
+}
+function renderOcc(m){
+  try{
+    const stale = !!m.stale;
+    const age = m.lidar_age==null ? null : m.lidar_age;
+    $("occT").textContent = stale ? "数据过期" : "LIVE";
+    $("occMeta").innerHTML =
+      `静态 <b>${m.static_cells??0}</b> · 动态 <b>${m.dynamic_cells??0}</b> · 已淡出 <b>${m.faded_total??0}</b><br>`+
+      `已探索 <b>${m.known_cells??0}</b> 格 · 雷达龄 <b class="${(age!=null&&age>1)?'bad':''}">${age==null?'--':age.toFixed(2)+'s'}</b>`;
+    if(m.ts && m.ts!==occTs){ occTs=m.ts; refreshOcc(); }
+  }catch(e){ $("occT").textContent="离线"; }
+}
+let occBusy = false;
+function refreshOcc(){
+  if (occBusy) return;            // 上一张还没回来就不叠加请求
+  occBusy = true;
+  const im = new Image();
+  const done = ()=>{ occBusy = false; };
+  im.onload = ()=>{ $("occImg").src = im.src; done(); };
+  im.onerror = done;
+  im.src = MI+"/map?t="+Date.now();
+}
+
+const WHO = {llm:"GPT",safety:"安全",veto:"否决",result:"执行",door:"门",
+  nav:"本地导航",explorer:"换区域",system:"系统",plan:"计划",step:"步"};
+let pollMissionBusy = false;
+async function pollMission(){
+  if (pollMissionBusy) return; pollMissionBusy = true;
+  try { await pollMissionInner(); } finally { pollMissionBusy = false; }
+}
+function renderMission(j){
+  try{
+    $("mState").textContent = j.state||"idle";
+    $("mStep").textContent = j.step??0;
+    $("mDisp").textContent = j.displacement||"--";
+    const nv = j.nav||{};
+    $("mGpt").textContent = (j.gpt_calls??0)+" 次";
+    $("mGoal").textContent = nv.goal ? `[${nv.goal[0].toFixed(1)}, ${nv.goal[1].toFixed(1)}]` : "--";
+    const gp = nv.gap;
+    $("mGap").textContent = gp ? `${(gp.angle*180/Math.PI).toFixed(0)}° / ${gp.depth.toFixed(2)}m` : "--";
+    const ag = j.data_age||{};
+    const la = ag.lidar;
+    $("mAge").textContent = la==null?"--":la.toFixed(2)+"s";
+    $("mAge").className = (la!=null&&la>1)?"warn":"";
+    const log = j.log||[];
+    if(log.length!==mLogSeen){
+      mLogSeen = log.length;
+      const tail = log.slice(-40);
+      $("mLog").innerHTML = tail.map(e=>{
+        const role = e.role||"system";
+        const t = e.t? new Date(e.t*1000).toLocaleTimeString("zh-CN",{hour12:false}) : "";
+        return `<div class="ev-${role}"><span class="t">${t}</span>[${WHO[role]||role}] ${mEsc(e.content||e.why||"")}</div>`;
+      }).join("");
+      $("mLog").scrollTop = $("mLog").scrollHeight;
+    }
+  }catch(e){ $("mState").textContent="离线"; }
+}
+async function mPost(path, body){
+  try{
+    const r = await fetch(MI+path,{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(body||{})});
+    const j = await r.json().catch(()=>({}));
+    toast(j.ok===false ? ("失败："+(j.error||"")) : "已下发");
+    mLogSeen = -1;
+  }catch(e){ toast("下发失败："+e); }
+}
+$("mbDoor").onclick   = ()=>mPost("/patrol/start",{mode:"door",max_steps:30,vision:true});
+$("mbPatrol").onclick = ()=>mPost("/patrol/start",{mode:"patrol",max_steps:30,vision:true});
+$("mbStop").onclick   = ()=>mPost("/patrol/stop",{});
+$("mbWake").onclick   = ()=>mPost("/wake",{});
+$("mbClearOcc").onclick = ()=>mPost("/map/reset",{});
+document.querySelectorAll(".fold").forEach(el=>{
+  el.onclick = ()=>{
+    const p = $(el.dataset.fold);
+    p.classList.toggle("folded");
+    el.textContent = p.classList.contains("folded") ? "▸" : "▾";
+  };
+});
+// —— L2 语义大脑（笔记本 :8771），只选目标不控速 ——
+const L2_BASE = location.protocol + "//" + location.hostname + ":8771";
+let autoBusy = false, autoLastTick = -1;
+async function pollAuto(){
+  if (autoBusy) return;
+  autoBusy = true;
+  try {
+    const r = await fetch(L2_BASE + "/api/brain", {cache:"no-store"});
+    if (!r.ok) throw new Error("http " + r.status);
+    const j = await r.json();
+    const a = j.auto || {};
+    $("aState").textContent = a.auto ? (a.charging ? "充电锁" : "自主中")
+                              : (a.external ? "手动" : "停");
+    $("aState").style.color = a.auto && !a.charging ? "#4dea73" : "#ffb84d";
+    $("aL0").textContent = (a.hz_l0 != null ? a.hz_l0 + "Hz" : "--");
+    $("aL1").textContent = (a.hz_l1 != null ? a.hz_l1 + "Hz" : "--");
+    $("aL2").textContent = j.no_gpt ? "断网兜底" : (j.running ? "在线" : "停");
+    const o = a.out || [0,0];
+    $("aVx").textContent = (+o[0]).toFixed(2);
+    $("aWz").textContent = (+o[1]).toFixed(2);
+    $("aFront").textContent = a.front_nth != null ? (+a.front_nth).toFixed(2) + "m" : "--";
+    $("aCov").textContent = (a.explored_pct != null ? a.explored_pct + "%" : "--");
+    $("aCells").textContent = a.cells_visited != null ? a.cells_visited : "--";
+    $("aPath").textContent = a.path_m != null ? a.path_m + "m" : "--";
+    const b = a.block || {};
+    $("aBlock").textContent = "失联" + (b.deadman||0) + " 过期" + (b.stale||0) +
+      " 前方" + (b.front||0) + " 硬停" + (b.hard||0) + " 充电" + (b.charge||0);
+    $("aChg").textContent = a.charging ? "是·禁止移动" : "否";
+    $("aChg").style.color = a.charging ? "#f24040" : "#4dea73";
+    $("aGoal").textContent = a.goal ? a.goal.map(v=>(+v).toFixed(1)).join(",") : "--";
+    if (j.ticks !== autoLastTick) {
+      autoLastTick = j.ticks;
+      const ds = (j.decisions || []).slice(-6).reverse();
+      $("aLog").innerHTML = ds.map(d =>
+        "<div>[" + (d.src||"?") + "] " + (d.goal ? "→("+d.goal.join(",")+") " : "保持 ") +
+        (d.why||"") + "</div>").join("") || "<div>等待 L2 决策…</div>";
+    }
+    $("aNoGpt").classList.toggle("on", !!j.no_gpt);
+  } catch(e){
+    $("aState").textContent = "L2离线";
+    $("aState").style.color = "#f24040";
+  } finally { autoBusy = false; }
+}
+async function l2post(path, obj){
+  const r = await fetch(L2_BASE + path, {method:"POST",
+    headers:{"Content-Type":"application/json"}, body: JSON.stringify(obj||{})});
+  return r.json();
+}
+function toastA(msg){ const t=$("toast"); if(!t) return; t.textContent=msg;
+  t.style.opacity=1; setTimeout(()=>{t.style.opacity=0;}, 2600); }
+async function sendSay(){
+  const el = $("aSay"); const txt = (el.value||"").trim();
+  if (!txt) return;
+  el.disabled = true; $("aSend").textContent = "…";
+  try {
+    const j = await l2post("/api/say", {text: txt});
+    toastA("已下发：" + ((j.parsed||{}).kind||"?") + " · " + (j.action||""));
+    el.value = "";
+  } catch(e){ toastA("指令失败：" + e.message); }
+  finally { el.disabled = false; $("aSend").textContent = "发送"; }
+}
+$("aSend").onclick = sendSay;
+$("aSay").addEventListener("keydown", e => { if (e.key === "Enter") sendSay(); });
+$("aStart").onclick = async () => { try { await l2post("/api/brain/start"); toastA("自主已开"); } catch(e){ toastA("失败:"+e.message);} };
+$("aStopAll").onclick = async () => { try { await l2post("/api/brain/stop"); toastA("已停"); } catch(e){ toastA("失败:"+e.message);} };
+$("aNoGpt").onclick = async () => {
+  const on = !$("aNoGpt").classList.contains("on");
+  try { await l2post("/api/brain/nogpt", {on}); toastA(on?"断网模式开":"断网模式关"); } catch(e){}
+};
+$("aResetGrid").onclick = async () => {
+  try { await fetch(location.protocol+"//"+location.hostname+":8766/api/auto/reset",{method:"POST",
+    headers:{"Content-Type":"application/json"},body:"{}"}); toastA("覆盖已清空"); } catch(e){ toastA("失败:"+e.message); }
+};
+// 语音：浏览器原生 Web Speech API，没有就明说，不假装能用
+(function(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const mic = $("aMic");
+  if (!SR) { mic.style.opacity = .4; mic.title = "此浏览器不支持语音识别";
+    mic.onclick = () => toastA("此浏览器不支持语音识别，请用文字框"); return; }
+  let rec = null, on = false;
+  mic.onclick = () => {
+    if (on) { try{rec.stop();}catch(e){} return; }
+    rec = new SR(); rec.lang = "zh-CN"; rec.interimResults = false; rec.maxAlternatives = 1;
+    rec.onstart = () => { on = true; mic.classList.add("on"); toastA("请说话…"); };
+    rec.onend = () => { on = false; mic.classList.remove("on"); };
+    rec.onerror = (e) => { on = false; mic.classList.remove("on"); toastA("语音错误:" + e.error); };
+    rec.onresult = (e) => { $("aSay").value = e.results[0][0].transcript; sendSay(); };
+    try { rec.start(); } catch(e){ toastA("语音启动失败"); }
+  };
+})();
+
+let fusedBusy = false;
+async function pollFused(){
+  if (fusedBusy) return;
+  fusedBusy = true;
+  try {
+    const r = await fetch("/api/fused", {cache:"no-store"});
+    if (r.ok) {
+      const j = await r.json();
+      if (j.mapmeta && !j.mapmeta.error) renderOcc(j.mapmeta);
+      else $("occT").textContent = "离线";
+      if (j.patrol && !j.patrol.error) renderMission(j.patrol);
+      else $("mState").textContent = "离线";
+    }
+  } catch(e){ $("occT").textContent="离线"; $("mState").textContent="离线"; }
+  finally { fusedBusy = false; }
+}
+// —— 单流水线：所有轮询串行，同一时刻最多 1 个在途请求 ——
+// 之前 5 个 setInterval 各自并发，点云增量动辄 800KB，
+// 浏览器连接池/内存吃紧就报 ERR_INSUFFICIENT_RESOURCES，图裂、点云卡住。
+let pipeStopped = false;
+async function pipeline(){
+  while (!pipeStopped) {
+    const t0 = performance.now();
+    try { await pollState(); } catch(e){}
+    try { await pollCloud(); } catch(e){}
+    try { await pollGone();  } catch(e){}
+    try { await pollFused(); } catch(e){}
+    try { await pollAuto();  } catch(e){}
+    const spent = performance.now() - t0;
+    await new Promise(r => setTimeout(r, Math.max(60, 320 - spent)));
+  }
+}
+pollGpt();
+startMesh();
+window.__jsErrors = [];
+window.addEventListener("error", (e) => { window.__jsErrors.push(String(e.message)); });
+window.addEventListener("unhandledrejection", (e) => { window.__jsErrors.push("rej:" + String(e.reason)); });
+setInterval(() => {
+  $("clock").textContent = new Date().toLocaleTimeString("zh-CN", { hour12: false });
+  const glInfo = gl ? (gl.getError() === gl.NO_ERROR ? "gl:ok" : "gl:err") : "gl:none";
+  const meshInfo = (window.__progs && window.__progs.mLink === false) ? " mErr" : (meshNv ? " mesh=" + meshNv : "");
+  document.title = `VBOT巡检 | pts=${nPts} seq=${S.seq} ${glInfo} jsErr=${window.__jsErrors.length} fps=${S.fps.toFixed(0)}${meshInfo}`;
+}, 500);
+/* 把面板收进左右导轨：左=相机/占用栅格/图例，右=状态/GPT/任务/小地图/量子。
+   用 appendChild 搬移，元素本身和它的事件监听都保留。 */
+(function rails(){
+  const mk = (id, side) => {
+    const d = document.createElement("div");
+    d.className = "rail " + side; d.id = id;
+    document.body.appendChild(d); return d;
+  };
+  const L = mk("railL", "left"), R = mk("railR", "right");
+  ["cams","occ","legend"].forEach(id => {
+    const e = document.getElementById(id); if (e) L.appendChild(e);
+  });
+  ["stats","auto","gpt","mission","mini","qtm"].forEach(id => {
+    const e = document.getElementById(id); if (e) R.appendChild(e);
+  });
+  // 视口矮的时候默认折叠次要面板，保证相机和 3D 一眼可见
+  if (innerHeight < 820) {
+    ["qtm","mission","gpt"].forEach(id => {
+      const e = document.getElementById(id); if (e) e.classList.add("folded");
+    });
+  }
+})();
+bindCam(); pipeline();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

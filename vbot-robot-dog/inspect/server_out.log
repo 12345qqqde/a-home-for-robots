@@ -1,0 +1,2 @@
+[inspect] image stream on :8901
+[inspect] http://0.0.0.0:8900/  state=http://127.0.0.1:8766 stream=http://127.0.0.1:8781

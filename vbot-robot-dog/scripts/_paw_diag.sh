@@ -1,0 +1,20 @@
+#!/bin/bash
+export PATH=/opt/vita/aorta/bin:$PATH
+export ZENOH_SESSION_CONFIG_URI=/opt/vita/aorta/edu/edu_session.json5
+export RMW_IMPLEMENTATION=rmw_zenoh_cpp
+export ROS_DOMAIN_ID=178
+export ROS_LOCALHOST_ONLY=1
+echo "=== 姿态/控制状态 ==="
+curl -s -m 6 http://127.0.0.1:8766/api/state | python3 -c "import sys,json; d=json.load(sys.stdin); print('posture',d.get('locomotion',{}).get('posture')); print('pose',d.get('pose'))" 2>/dev/null
+echo "=== 先确保站立+使能 ==="
+timeout 12 aorta service call /system/power_saving/enable '{}' 2>&1 | tail -2
+timeout 12 aorta service call /locomotion/control_enable '{"enable":true}' 2>&1 | tail -2
+timeout 12 aorta service call /locomotion/set_run_mode '{"mode":0}' 2>&1 | tail -2
+sleep 2
+echo "=== 发 SHAKEHAND_L 预设，抓完整 goal 输出 ==="
+cat > /tmp/_paw.json <<'EOF'
+{"source":"robot_dog","input_type":"DagPresetRef","input":{"relative_path":"actions/SHAKEHAND_L.json"}}
+EOF
+timeout 30 aorta action send --json @/tmp/_paw.json /rcp/execute_task 2>&1 | tail -30
+echo "=== trace 最近事件 ==="
+timeout 8 aorta topic echo /rcp/trace --count 6 2>&1 | tail -40

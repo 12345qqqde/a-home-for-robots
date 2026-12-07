@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Vbot 真机监控 · 官方 aorta SDK</title>
+<style>
+  :root{--bg:#080b10;--panel:#121821;--line:#1f2733;--txt:#e2e8f2;--dim:#7f8ea3;
+        --ok:#35d08a;--warn:#f5a623;--err:#ff4d4d;--acc:#4c9aff;--ray:#3fb6ff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);overflow:hidden;
+       font:12.5px/1.5 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  header{display:flex;align-items:center;gap:8px;padding:7px 12px;background:var(--panel);
+         border-bottom:1px solid var(--line)}
+  header h1{margin:0 8px 0 0;font-size:14px;font-weight:600}
+  .chip{padding:2px 9px;border-radius:10px;font-size:11.5px;border:1px solid var(--line)}
+  .chip.ok{color:var(--ok);border-color:#1b5a40}.chip.err{color:var(--err);border-color:#6b2222}
+  .chip.acc{color:var(--acc);border-color:#1f3f6b}
+  .grow{flex:1}
+  button{background:#1f6feb;color:#fff;border:0;border-radius:5px;padding:5px 11px;
+         cursor:pointer;font-size:12px}
+  button:hover{background:#2b7bf5}
+  button.ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+  .wrap{display:grid;grid-template-columns:1.35fr 1fr 380px;gap:9px;padding:9px;
+        height:calc(100vh - 46px)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;
+        display:flex;flex-direction:column;min-height:0}
+  .card>h2{margin:0;padding:6px 10px;font-size:11.5px;font-weight:600;color:var(--dim);
+           border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center}
+  .card>h2 .r{margin-left:auto;font-weight:400;font-size:10.5px}
+  .card>.body{padding:8px 10px;overflow:auto;flex:1;min-height:0}
+  .col{display:grid;gap:9px;min-height:0}
+  .cL{grid-template-rows:1fr 1fr}
+  .cM{grid-template-rows:1fr 1fr 200px}
+  .cR{grid-template-rows:1fr 1fr}
+  .stage{position:relative;flex:1;min-height:0}
+  canvas{width:100%;height:100%;display:block;cursor:grab}
+  .hint{position:absolute;left:8px;bottom:8px;font-size:10.5px;color:var(--dim);
+        background:rgba(8,11,16,.85);border:1px solid var(--line);border-radius:5px;padding:4px 7px}
+  .cbar{position:absolute;right:8px;bottom:8px;font-size:10.5px;color:var(--dim);
+        background:rgba(8,11,16,.85);border:1px solid var(--line);border-radius:5px;padding:4px 7px}
+  .grad{height:8px;width:120px;border-radius:4px;margin:3px 0 2px;
+        background:linear-gradient(90deg,#2b6cff,#35d08a,#f5d623,#ff4d4d)}
+  img.view{width:100%;height:100%;object-fit:contain;background:#05070a;display:block}
+  .kv{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-variant-numeric:tabular-nums}
+  .kv span:nth-child(odd){color:var(--dim)}
+  pre{margin:0;font:10.5px/1.45 Consolas,monospace;color:#a9b8cc;white-space:pre-wrap;
+      word-break:break-all}
+  .pose{position:absolute;left:8px;top:8px;background:rgba(8,11,16,.88);border:1px solid var(--line);
+        border-radius:6px;padding:6px 9px;font-size:11.5px;font-variant-numeric:tabular-nums}
+  .pose b{color:#fff;font-size:14px}
+  .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:6px}
+  .err{color:var(--err);font-size:11px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Vbot 真机监控</h1>
+  <span class="chip acc">数据源：官方 aorta SDK</span>
+  <span class="chip ok" id="link">连接中…</span>
+  <span class="grow"></span>
+  <button id="mf">前进</button>
+  <button id="mb">后退</button>
+  <button id="ml">左移</button>
+  <button id="mr">右移</button>
+  <button id="emo" class="ghost">开心</button>
+  <button id="say" class="ghost">说话</button>
+</header>
+
+<div class="wrap">
+  <div class="col cL">
+    <div class="card">
+      <h2>真机 3D 激光雷达点云（/lidar_points）· 实时位姿
+        <span class="r">拖拽旋转 / 滚轮缩放</span></h2>
+      <div class="stage">
+        <canvas id="p3d"></canvas>
+        <div class="pose" id="pose">—</div>
+        <div class="hint">蓝→绿→黄→红 = 距离由近到远　|　白框 = 机器狗</div>
+        <div class="cbar"><div>距离 0 → 12 m</div><div class="grad"></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>真机双目 · 左目 / 右目（/get_jpeg_images）</h2>
+      <div class="stage" style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+        <div style="position:relative"><img class="view" id="left" alt="左目">
+          <div class="hint" style="left:6px;bottom:6px">左目</div></div>
+        <div style="position:relative"><img class="view" id="right" alt="右目">
+          <div class="hint" style="left:6px;bottom:6px">右目</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col cM">
+    <div class="card">
+      <h2>真机位姿（/odometry）</h2>
+      <div class="body"><div class="kv" id="odom"></div></div>
+    </div>
+    <div class="card">
+      <h2>运动状态（/locomotion/status）</h2>
+      <div class="body"><pre id="loco">—</pre></div>
+    </div>
+    <div class="card">
+      <h2>状态机（/system/sm_status）· 关节（/servo/status）</h2>
+      <div class="body"><pre id="sm">—</pre></div>
+    </div>
+  </div>
+
+  <div class="col cR">
+    <div class="card">
+      <h2>感知检测（/perception/detections2d）</h2>
+      <div class="body"><div class="kv" id="det"></div></div>
+    </div>
+    <div class="card">
+      <h2>采集状态 / 错误</h2>
+      <div class="body">
+        <div class="kv" id="meta"></div>
+        <div id="errs" class="err" style="margin-top:8px"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+let SC=null;
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const cam={yaw:-0.6,pitch:0.6,dist:9,focal:520,ox:0,oy:0,auto:true};
+
+function proj(x,y,z,cv){
+  const dx=x-cam.ox,dy=y-cam.oy,dz=z-cam.oz;
+  const c=Math.cos(cam.yaw),s=Math.sin(cam.yaw);
+  const x1=dx*c+dy*s,y1=-dx*s+dy*c,z1=dz;
+  const cp=Math.cos(cam.pitch),sp=Math.sin(cam.pitch);
+  const y2=y1*cp-z1*sp,z2=y1*sp+z1*cp;
+  const d=cam.dist+y2; if(d<0.15) return null;
+  const f=cam.focal/d; return [cv.width/2+x1*f, cv.height/2-z2*f, d];
+}
+function colDist(d,m){const t=Math.max(0,Math.min(1,d/m));
+  const st=[[43,108,255],[53,208,138],[245,214,35],[255,77,77]];
+  const i=Math.min(2,Math.floor(t*3)),f=t*3-i,a=st[i],b=st[i+1];
+  return `rgb(${Math.round(a[0]+(b[0]-a[0])*f)},${Math.round(a[1]+(b[1]-a[1])*f)},${Math.round(a[2]+(b[2]-a[2])*f)})`;}
+function fit(cv){const W=cv.clientWidth,H=cv.clientHeight;
+  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}}
+
+function draw3D(){
+  const cv=$('p3d'),ctx=cv.getContext('2d'); fit(cv);
+  ctx.fillStyle='#05070a'; ctx.fillRect(0,0,cv.width,cv.height);
+  if(!SC) return;
+  const p=SC.pose||{};
+  cam.ox=p.x||0; cam.oy=p.y||0; cam.oz=0;
+  ctx.strokeStyle='rgba(70,90,120,.28)';ctx.lineWidth=1;
+  for(let i=-8;i<=8;i++){
+    let a=proj(cam.ox+i,cam.oy-8,0,cv),b=proj(cam.ox+i,cam.oy+8,0,cv);
+    if(a&&b){ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();}
+    a=proj(cam.ox-8,cam.oy+i,0,cv); b=proj(cam.ox+8,cam.oy+i,0,cv);
+    if(a&&b){ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();}
+  }
+  const cl=SC.lidar||[];
+  for(let i=0;i<cl.length;i++){
+    const q=proj(cl[i][0],cl[i][1],cl[i][2],cv); if(!q) continue;
+    const sz=Math.max(1.6,7/q[2]*1.6);
+    ctx.fillStyle=colDist(cl[i][3],12);
+    ctx.globalAlpha=Math.min(1,0.5+2.4/q[2]);
+    ctx.fillRect(q[0]-sz/2,q[1]-sz/2,sz,sz);
+  }
+  ctx.globalAlpha=1;
+  const yaw=p.yaw||0,c=Math.cos(yaw),s=Math.sin(yaw);
+  const L=0.19,Wd=0.13,Hh=0.3;
+  const cor=(lx,ly,z)=>proj((p.x||0)+lx*c-ly*s,(p.y||0)+lx*s+ly*c,z,cv);
+  const P=[[L,Wd,0],[L,-Wd,0],[-L,-Wd,0],[-L,Wd,0],[L,Wd,Hh],[L,-Wd,Hh],[-L,-Wd,Hh],[-L,Wd,Hh]].map(v=>cor(v[0],v[1],v[2]));
+  ctx.strokeStyle='#fff';ctx.lineWidth=1.6;
+  [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]].forEach(([a,b])=>{
+    if(P[a]&&P[b]){ctx.beginPath();ctx.moveTo(P[a][0],P[a][1]);ctx.lineTo(P[b][0],P[b][1]);ctx.stroke();}});
+  const h1=cor(L,0,Hh),h2=cor(L+0.18,0,Hh);
+  if(h1&&h2){ctx.strokeStyle='#4c9aff';ctx.lineWidth=3;
+    ctx.beginPath();ctx.moveTo(h1[0],h1[1]);ctx.lineTo(h2[0],h2[1]);ctx.stroke();}
+  ctx.fillStyle='#7f8ea3';ctx.font='12px sans-serif';
+  ctx.fillText('点云 '+cl.length+' 点',10,18);
+}
+(function(){
+  const cv=$('p3d');let drag=false,lx=0,ly=0;
+  cv.addEventListener('mousedown',e=>{drag=true;cam.auto=false;lx=e.clientX;ly=e.clientY;});
+  window.addEventListener('mouseup',()=>drag=false);
+  window.addEventListener('mousemove',e=>{if(!drag)return;
+    cam.yaw+=(e.clientX-lx)*0.008;
+    cam.pitch=Math.max(0.05,Math.min(1.45,cam.pitch+(e.clientY-ly)*0.006));
+    lx=e.clientX;ly=e.clientY;});
+  cv.addEventListener('wheel',e=>{e.preventDefault();
+    cam.dist=Math.max(2,Math.min(30,cam.dist*(e.deltaY>0?1.1:0.9)));},{passive:false});
+})();
+
+function draw(){
+  if(!SC) return;
+  $('link').textContent='已连接真机';
+  const t=Date.now();
+  $('left').src='/api/left.jpg?t='+t;
+  $('right').src='/api/right.jpg?t='+t;
+  const p=SC.pose||{};
+  $('pose').innerHTML=`<b>x ${(p.x??0).toFixed(3)}　y ${(p.y??0).toFixed(3)}</b><br>`+
+    `z ${(p.z??0).toFixed(3)}　yaw ${((p.yaw||0)*180/Math.PI).toFixed(1)}°<br>`+
+    `frame ${esc(p.frame||'—')} → ${esc(p.child||'—')}`;
+  const rows=[['x',(p.x??0).toFixed(4)],['y',(p.y??0).toFixed(4)],['z',(p.z??0).toFixed(4)],
+    ['yaw(rad)',(p.yaw??0).toFixed(4)],['frame_id',p.frame||'—'],['child_frame',p.child||'—'],
+    ['发布节点',p.publisher||'—']];
+  $('odom').innerHTML=rows.map(r=>`<span>${r[0]}</span><span>${esc(r[1])}</span>`).join('');
+  $('loco').textContent=(SC.locomotion&&SC.locomotion.raw)||'—';
+  $('sm').textContent=((SC.sm&&SC.sm.raw)||'—')+'\n'+((SC.servo&&SC.servo.raw)||'—');
+  const d=SC.detections||[];
+  $('det').innerHTML=d.length?d.map((b,i)=>`<span>目标 ${i}</span><span>(${b[0].toFixed(1)}, ${b[1].toFixed(1)})</span>`).join('')
+    :'<span>检测框</span><span>无</span>';
+  const lm=SC.lidar_meta||{},cm=SC.cam_meta||{};
+  $('meta').innerHTML=[['点云原始点数',lm.raw_points??'—'],['保留点数',lm.kept??'—'],
+    ['point_stride',lm.stride??'—'],['雷达 frame',lm.frame||'—'],
+    ['相机 frame',cm.frame||'—'],['相机发布节点',cm.publisher||'—']]
+    .map(r=>`<span>${r[0]}</span><span>${esc(r[1])}</span>`).join('');
+  const er=SC.errors||{};
+  $('errs').innerHTML=Object.keys(er).map(k=>`${k}: ${esc(er[k])}`).join('<br>');
+  draw3D();
+}
+
+async function tick(){
+  try{const r=await fetch('/api/state',{cache:'no-store'});SC=await r.json();draw();}
+  catch(e){$('link').textContent='连接断开';$('link').className='chip err';}
+}
+const act=a=>fetch('/api/action',{method:'POST',headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({action:a,goal:{}})});
+$('mf').onclick=()=>act('base_action.MOVE_FORWARD');
+$('mb').onclick=()=>act('base_action.MOVE_BACKWARD');
+$('ml').onclick=()=>act('base_action.MOVE_LEFT');
+$('mr').onclick=()=>act('base_action.MOVE_RIGHT');
+$('emo').onclick=()=>fetch('/api/emotion',{method:'POST',headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({name:'happy',duration_ms:2000})});
+$('say').onclick=()=>fetch('/api/speak',{method:'POST',headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({text:'我在这里'})});
+
+tick(); setInterval(tick,400);
+setInterval(()=>{if(cam.auto)cam.yaw+=0.004;},50);
+</script>
+</body>
+</html>

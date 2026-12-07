@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Vbot 任务监控台 · 找门 / 巡逻</title>
+<style>
+:root{
+  --bg:#0b0f14; --panel:#121821; --line:#1f2a37; --txt:#dbe6f3; --dim:#7d8fa5;
+  --acc:#38e1b0; --warn:#ffb454; --bad:#ff5f6d; --llm:#7cc4ff; --door:#c792ea;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);
+  font:14px/1.5 "Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+header{display:flex;align-items:center;gap:14px;padding:10px 16px;
+  background:linear-gradient(90deg,#101823,#0b0f14);border-bottom:1px solid var(--line);
+  position:sticky;top:0;z-index:9;flex-wrap:wrap}
+h1{font-size:16px;margin:0;letter-spacing:.5px}
+h1 span{color:var(--acc)}
+.pill{padding:3px 10px;border:1px solid var(--line);border-radius:999px;
+  font-size:12px;color:var(--dim);background:#0e141c;white-space:nowrap}
+.pill b{color:var(--txt);font-weight:600}
+.pill.ok b{color:var(--acc)} .pill.bad b{color:var(--bad)} .pill.warn b{color:var(--warn)}
+.wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(340px,.85fr);
+  gap:12px;padding:12px 16px 24px}
+@media(max-width:1100px){.wrap{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.card>h2{margin:0;padding:8px 12px;font-size:12px;font-weight:600;color:var(--dim);
+  border-bottom:1px solid var(--line);display:flex;justify-content:space-between;
+  align-items:center;letter-spacing:.6px;text-transform:uppercase}
+.card>h2 em{font-style:normal;color:var(--acc);font-size:11px}
+.cams{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
+.cam{position:relative;background:#000;aspect-ratio:16/10}
+.cam img{width:100%;height:100%;object-fit:cover;display:block}
+.cam label{position:absolute;left:8px;top:6px;font-size:11px;padding:2px 7px;
+  background:rgba(0,0,0,.6);border-radius:4px;color:var(--acc)}
+.cam .fps{position:absolute;right:8px;top:6px;font-size:11px;color:var(--dim);
+  background:rgba(0,0,0,.6);padding:2px 7px;border-radius:4px}
+.cam .age{position:absolute;left:8px;bottom:6px;font-size:11px;color:var(--dim);
+  background:rgba(0,0,0,.55);padding:2px 7px;border-radius:4px}
+canvas{display:block;width:100%;background:#080c11}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.log{height:430px;overflow-y:auto;padding:8px 10px;font-size:13px}
+.log::-webkit-scrollbar{width:8px}.log::-webkit-scrollbar-thumb{background:#243040;border-radius:4px}
+.ev{padding:6px 8px;border-left:3px solid var(--line);margin-bottom:6px;
+  background:#0e141c;border-radius:0 6px 6px 0;word-break:break-word}
+.ev .who{font-size:11px;color:var(--dim);margin-right:6px}
+.ev.llm{border-color:var(--llm)} .ev.llm .who{color:var(--llm)}
+.ev.safety{border-color:var(--acc)} .ev.safety .who{color:var(--acc)}
+.ev.veto{border-color:var(--bad)} .ev.veto .who{color:var(--bad)}
+.ev.result{border-color:#4a5a70}
+.ev.door{border-color:var(--door)} .ev.door .who{color:var(--door)}
+.ev.explorer{border-color:#ffd479} .ev.explorer .who{color:#ffd479}
+.ev.nav{border-color:#4ade80} .ev.nav .who{color:#4ade80}
+.ev.plan{border-color:#38bdf8} .ev.plan .who{color:#38bdf8}
+.ev.system{border-color:#33404f;color:var(--dim)}
+.ev .act{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:4px;
+  background:#1b2634;color:var(--acc);font-size:11px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;padding:10px 12px}
+button{background:#182231;color:var(--txt);border:1px solid #26364a;border-radius:7px;
+  padding:8px 13px;font-size:13px;cursor:pointer;transition:.15s}
+button:hover{background:#20304a;border-color:var(--acc)}
+button.primary{background:#12463a;border-color:var(--acc);color:#c9fff0;font-weight:600}
+button.danger{background:#3d1a20;border-color:var(--bad);color:#ffd7db}
+button:disabled{opacity:.45;cursor:not-allowed}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;padding:10px 12px;font-size:13px}
+.kv dt{color:var(--dim)} .kv dd{margin:0;font-variant-numeric:tabular-nums}
+.doorbox{padding:10px 12px;font-size:13px;border-top:1px solid var(--line)}
+.doorbox .big{font-size:15px;color:var(--door);font-weight:600}
+.sect{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px 12px}
+.sect div{background:#0e141c;border:1px solid var(--line);border-radius:6px;
+  padding:5px 6px;text-align:center;font-size:12px}
+.sect div b{display:block;font-size:14px;font-variant-numeric:tabular-nums}
+.sect div.near b{color:var(--bad)} .sect div.mid b{color:var(--warn)}
+.sect div.far b{color:var(--acc)}
+.hint{padding:0 12px 10px;color:var(--dim);font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Vbot <span>任务监控台</span></h1>
+  <span class="pill" id="pLink">链路 <b>…</b></span>
+  <span class="pill" id="pMode">模式 <b>idle</b></span>
+  <span class="pill" id="pStep">步数 <b>0</b></span>
+  <span class="pill" id="pDisp">位移 <b>0.00m</b></span>
+  <span class="pill" id="pPost">姿态 <b>…</b></span>
+  <span class="pill" id="pSoc">电量 <b>…</b></span>
+  <span class="pill" id="pHz">雷达 <b>…</b></span>
+</header>
+
+<div class="wrap">
+  <div>
+    <div class="card">
+      <h2>实时双目视频 <em id="camNote">left / right</em></h2>
+      <div class="cams">
+        <div class="cam"><img id="imgL" alt="left"><label>左目 · 决策用图</label>
+          <span class="fps" id="fpsL">0 fps</span><span class="age" id="ageL">—</span></div>
+        <div class="cam"><img id="imgR" alt="right"><label>右目</label>
+          <span class="fps" id="fpsR">0 fps</span><span class="age" id="ageR">—</span></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <h2>激光雷达环境 · 俯视 <em id="lidarNote">0 点</em></h2>
+      <canvas id="lidar" width="900" height="620"></canvas>
+      <div class="hint">上=狗前方，左=狗左侧；绿点=障碍点，青线=历史轨迹，紫线=GPT 报告的门方位，
+        扇形颜色=该方向净空（红&lt;0.55m 黄&lt;0.8m 绿≥0.8m）。</div>
+      <div class="sect" id="sect"></div>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <h2>自建栅格地图 · 长期记忆 <em id="mapNote">等待建图</em></h2>
+      <div style="position:relative;background:#0b0f14;border-radius:6px;min-height:120px">
+        <img id="mapImg" alt="occupancy grid map"
+             style="width:100%;display:block;border-radius:6px;image-rendering:auto">
+        <canvas id="mapOverlay" style="position:absolute;inset:0;width:100%;height:100%;
+             pointer-events:none"></canvas>
+        <div id="mapEmpty" style="position:absolute;inset:0;display:flex;align-items:center;
+             justify-content:center;color:#5a7086;font-size:13px">尚无地图（雷达/里程计没数据或还没开始走）</div>
+      </div>
+      <div class="hint" id="mapMeta">雷达点 + 里程计 → log-odds 栅格 → /api/map（PNG）｜蓝线=规划路径，紫点=目标边界</div>
+      <div class="hint">图例：<b style="color:#ff2828">亮红</b>=当前帧实时回波(不累积，下一帧整层替换)
+        <b style="color:#19191e;background:#f5f5f5;padding:0 4px">黑</b>=静态障碍(墙/家具)
+        <b style="color:#f08c1e">橙</b>=动态障碍(人/临时物，看不到就开始变淡，约4s退净)
+        <b style="color:#f5f5f5">白</b>=空闲 <b style="color:#6e6e6e">灰</b>=未知</div>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <h2>三维点云 · 世界坐标系 <em id="cloudNote">等待数据</em></h2>
+      <canvas id="cloud" width="900" height="560"
+              style="width:100%;display:block;border-radius:6px;background:#070a0e;cursor:grab"></canvas>
+      <div class="hint" id="cloudMeta">拖动旋转 · 滚轮缩放 ｜ 只保留最近 4 秒的回波，老帧到期直接丢弃</div>
+      <div class="hint">颜色=高度（<b style="color:#4a90d9">蓝</b>低 → <b style="color:#5fd6a4">绿</b>中 → <b style="color:#ffb454">橙</b>高）；
+        透明度=帧龄，越老越淡，4 秒后消失。<b style="color:#7cc4ff">蓝三角</b>=狗当前朝向，<b style="color:#38e1b0">青线</b>=走过的轨迹。</div>
+    </div>
+  </div>
+
+  <div>
+    <div class="card">
+      <h2>任务控制 <em id="runNote">待命</em></h2>
+      <div class="btns">
+        <button class="primary" id="bDoor">▶ 找门任务</button>
+        <button id="bPatrol">▶ 自主巡逻</button>
+        <button class="danger" id="bStop">■ 停止</button>
+        <button id="bWake">唤醒站立</button>
+      </div>
+      <div class="btns" style="padding-top:0">
+        <button data-mv="forward">前进0.3</button>
+        <button data-mv="back">后退0.25</button>
+        <button data-mv="left">左移0.25</button>
+        <button data-mv="right">右移0.25</button>
+        <button data-turn="0.4">左转0.4</button>
+        <button data-turn="-0.4">右转0.4</button>
+      </div>
+      <div class="doorbox" id="doorBox">门观测：尚未报告</div>
+      <div class="doorbox" id="scanBox" style="color:var(--dim)">扫视进度：—</div>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <h2>GPT-6.1-sol 实时决策流 <em id="logNote">0 条</em></h2>
+      <div class="log" id="log"></div>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <h2>机体状态</h2>
+      <dl class="kv" id="kv"></dl>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const SECT_NAMES = ["前","左前","左","左后","后","右后","右","右前"];
+const BASE = {FORWARD:"base_action.MOVE_FORWARD",BACK:"base_action.MOVE_BACKWARD",
+              LEFT:"base_action.MOVE_LEFT",RIGHT:"base_action.MOVE_RIGHT"};
+let lastLogT = 0, pose = null, lidar = [], sectors = [], trace = [], door = null;
+let frames = {L:0,R:0}, fpsT = performance.now(), lastImg = {L:0,R:0};
+
+function pill(id, txt, cls){ const e=$(id); e.innerHTML = e.textContent.split(" ")[0]+" <b>"+txt+"</b>";
+  e.className = "pill" + (cls?" "+cls:""); }
+
+/* ---------- 视频流 ---------- */
+function stream(which, url, ms){
+  const img = $(which==="L"?"imgL":"imgR");
+  const ageId = which==="L"?"ageL":"ageR";
+  let busy = false;
+  setInterval(()=>{
+    if(busy) return;
+    busy = true;
+    const t0 = performance.now();
+    const nx = new Image();
+    nx.onload = ()=>{ img.src = nx.src; frames[which]++;
+      $(ageId).textContent = Math.round(performance.now()-t0)+"ms";
+      lastImg[which]=Date.now(); busy=false; };
+    nx.onerror = ()=>{ $(ageId).textContent="失败"; busy=false; };
+    nx.src = url + "?t=" + Date.now();
+  }, ms);
+}
+stream("L","/api/left.jpg",300);
+stream("R","/api/right.jpg",450);
+setInterval(()=>{ const dt=(performance.now()-fpsT)/1000;
+  $("fpsL").textContent=(frames.L/dt).toFixed(1)+" fps";
+  $("fpsR").textContent=(frames.R/dt).toFixed(1)+" fps";
+  frames.L=frames.R=0; fpsT=performance.now(); },2000);
+
+/* ---------- 状态轮询 ----------
+   走 /api/brief（28KB，30ms），不走 /api/state（230KB 含相机字节，2s+ 还常超时）。
+   以前一超时就 catch 掉、lidar 数组原封不动，于是点云永远停在最后一帧 —— 这就是
+   "点云不消失"的真因。现在拿不到新帧就明确置空并标过期，绝不拿旧点当现在。 */
+let lidarAge = null, stateBad = 0;
+async function pollState(){
+  try{
+    const r = await fetch("/api/live",{cache:"no-store"});
+    const s = await r.json();
+    stateBad = 0;
+    const ag = s.age_s||{};
+    lidarAge = ag.lidar!=null? ag.lidar : null;
+    const fresh = lidarAge==null || lidarAge<=1.0;
+    pose = s.pose||null;
+    lidar = fresh? (s.lidar||[]) : [];      // 过期就清空，不留残影
+    const loco = s.locomotion||{}, bms = s.bms||{};
+    const err = s.errors||{};
+    pill("pLink", Object.keys(err).length? "采集异常":(fresh?"在线":"数据过期"),
+         (Object.keys(err).length||!fresh)?"bad":"ok");
+    pill("pPost", (loco.posture||"?")+" / "+(loco.motion||"?"),
+         loco.posture==="STANDING"?"ok":"warn");
+    const soc = bms.soc ?? bms.soc_percent;
+    pill("pSoc", soc==null?"?":Math.round(soc)+"%"+(bms.charge_state==="CHARGING"?" 充电":""),
+         soc!=null&&soc<25?"bad":"");
+    pill("pHz", fresh? lidar.length+" 点" : "过期 "+(lidarAge||"?")+"s", fresh&&lidar.length?"ok":"bad");
+    $("lidarNote").textContent = (fresh? lidar.length+" 点" : "雷达过期 "+(lidarAge||"?")+"s，已清空")
+      +" · "+(s.lidar_meta&&s.lidar_meta.frame||"lidar");
+    const det = s.detections||[];
+    $("kv").innerHTML = [
+      ["位姿 x/y/yaw", pose? `${pose.x.toFixed(3)} / ${pose.y.toFixed(3)} / ${(pose.yaw||0).toFixed(3)}`:"—"],
+      ["定位来源", (pose&&pose.publisher)||"—"],
+      ["当前动作", loco.current_action||"—"],
+      ["电池", soc==null?"—":`${Math.round(soc)}% · ${bms.voltage_mv||"?"}mV · ${bms.charge_state||"?"}`],
+      ["视觉检测", det.length? det.slice(0,4).map(d=>d.label||d.name||d.cls).join(", ") : "无"],
+      ["数据年龄", `雷达 ${ag.lidar!=null?ag.lidar+"s":"—"} · 位姿 ${ag.pose!=null?ag.pose+"s":"—"}`],
+      ["采集错误", Object.keys(err).length? JSON.stringify(err):"无"],
+      ["图像延迟", `左 ${Date.now()-lastImg.L}ms · 右 ${Date.now()-lastImg.R}ms`],
+    ].map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("");
+  }catch(e){
+    stateBad++;
+    if(stateBad>=2){ lidar=[]; pose=null; lidarAge=null; }  // 连不上就不画假世界
+    pill("pLink","断开","bad");
+  }
+}
+async function pollPatrol(){
+  try{
+    const r = await fetch("/api/patrol",{cache:"no-store"});
+    const p = await r.json();
+    sectors = p.sectors||[]; trace = p.trace||[]; door = p.door||null;
+    pill("pMode", (p.mode==="door"?"找门":"巡逻")+" · "+(p.state||"idle"), p.running?"ok":"");
+    pill("pStep", p.step||0);
+    pill("pDisp", p.displacement||"0.00m");
+    $("runNote").textContent = p.running? "执行中":"待命";
+    $("bDoor").disabled = $("bPatrol").disabled = !!p.running;
+    renderSectors(); renderDoor(); renderScan(p); renderLog(p.log||[]); draw();
+  }catch(e){}
+}
+function renderSectors(){
+  $("sect").innerHTML = SECT_NAMES.map((n,i)=>{
+    const c = sectors[i];
+    const cls = c==null? "" : (c<0.55?"near":(c<0.8?"mid":"far"));
+    return `<div class="${cls}">${n}<b>${c==null?"—":c.toFixed(2)+"m"}</b></div>`;
+  }).join("");
+}
+function renderDoor(){
+  if(!door){ $("doorBox").innerHTML = "门观测：尚未报告"; }
+  else {
+    $("doorBox").innerHTML = door.seen
+      ? `<div class="big">🚪 ${door.kind||"门"}</div>
+         方位 <b>${door.bearing_deg}°</b>（左负右正） · 距离约 <b>${door.dist_m}m</b><br>
+         <span style="color:var(--dim)">${door.note||""}</span>`
+      : `<div class="big" style="color:var(--dim)">未发现门</div>正在扫视环境…`;
+  }
+}
+function renderScan(p){
+  const deg = (p.scan_accum||0)*180/Math.PI;
+  const pct = Math.min(100, deg/315*100);
+  const nv = p.nav||{};
+  const gptRate = nv.steps ? (100*(nv.gpt_calls||0)/Math.max(1,nv.steps)).toFixed(0) : "—";
+  const navLine = p.nav_mode
+    ? `<div style="margin-top:6px;padding-top:6px;border-top:1px solid #1b2634">
+         <b style="color:#4ade80">分层导航</b>：GPT 选目标 · 本地朝空地走<br>
+         目标 <b>${nv.goal?("("+nv.goal[0].toFixed(2)+", "+nv.goal[1].toFixed(2)+")"):"待选"}</b>
+         ${nv.src?("· 来源 "+nv.src):""} ${nv.dist!=null?("· 剩余 <b>"+nv.dist+"m</b>"):""}<br>
+         <span style="color:var(--dim)">GPT 调用 ${nv.gpt_calls||0} 次 / ${nv.steps||0} 步（${gptRate}%）
+         · 每 ${nv.gpt_every||6} 步复核 · 卡住计数 ${nv.no_gain||0}</span></div>`
+    : "";
+  const ag = p.data_age||{};
+  const bad = (ag.lidar!=null && ag.lidar>0.8) || (ag.pose!=null && ag.pose>1.2);
+  const ageLine = `<div style="margin-top:6px;padding-top:6px;border-top:1px solid #1b2634">
+      <b style="color:${bad?'var(--warn)':'#4ade80'}">数据新鲜度</b>
+      雷达 <b>${ag.lidar!=null?ag.lidar+"s":"—"}</b> · 位姿 <b>${ag.pose!=null?ag.pose+"s":"—"}</b>
+      <span style="color:var(--dim)">（上限 0.8 / 1.2s，超时本拍不动）</span></div>`;
+  $("scanBox").innerHTML = navLine + ageLine +
+    `扫视进度 <b style="color:${pct>=100?'var(--warn)':'var(--txt)'}">${deg.toFixed(0)}°</b>
+     / 315°（到此执行器强制换区域） · 已探索 <b>${p.visited_cells||0}</b> 格(0.5m)<br>
+     <span style="display:inline-block;height:4px;width:100%;background:#1b2634;border-radius:2px;margin-top:4px">
+     <span style="display:block;height:4px;width:${pct}%;background:${pct>=100?'var(--warn)':'var(--acc)'};border-radius:2px"></span></span>`;
+}
+function renderLog(log){
+  const box = $("log");
+  const fresh = log.filter(e=>e.t>lastLogT);
+  if(!fresh.length) return;
+  lastLogT = log[log.length-1].t;
+  const nearBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 80;
+  for(const e of fresh){
+    const d = document.createElement("div");
+    let cls = e.role, who = e.role;
+    if(e.role==="safety" && e.veto){ cls="veto"; who="安全否决"; }
+    else if(e.role==="safety") who="安全监督";
+    else if(e.role==="llm") who="GPT";
+    else if(e.role==="result") who="执行";
+    else if(e.role==="door") who="门观测";
+    else if(e.role==="explorer") who="换区域";
+    else if(e.role==="nav") who="本地导航";
+    else if(e.role==="plan") who="计划续步";
+    else if(e.role==="system") who="系统";
+    d.className = "ev "+cls;
+    const ts = new Date(e.t*1000).toLocaleTimeString("zh-CN",{hour12:false});
+    let body = e.content||"";
+    if((e.role==="llm"||e.role==="nav") && e.action) body += `<span class="act">${e.action} ${JSON.stringify(e.args||{})}</span>`;
+    if(e.role==="result") body = `${e.tool||""} → <b style="color:${e.ok?'var(--acc)':'var(--bad)'}">${e.status||"ERR"}</b>
+      · 位移 ${e.moved!=null?e.moved+"m":"—"} · ${e.secs!=null?e.secs+"s":""}`;
+    d.innerHTML = `<span class="who">${who} ${ts}</span>${body}`;
+    box.appendChild(d);
+  }
+  while(box.children.length>200) box.removeChild(box.firstChild);
+  $("logNote").textContent = box.children.length+" 条";
+  if(nearBottom) box.scrollTop = box.scrollHeight;
+}
+
+/* ---------- 雷达绘制 ---------- */
+function draw(){
+  const cv = $("lidar"), ctx = cv.getContext("2d");
+  const W = cv.width, H = cv.height, cx = W/2, cy = H*0.62;
+  let maxR = 3;
+  for(const p of lidar){ const d=Math.hypot(p[0],p[1]); if(d>maxR&&d<12) maxR=d; }
+  maxR = Math.min(8, Math.max(2.5, maxR*1.05));
+  const sc = Math.min(W*0.46, H*0.56)/maxR;
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle="#080c11"; ctx.fillRect(0,0,W,H);
+  const X = (f,l)=>[cx - l*sc, cy - f*sc];   // f=前 l=左
+  // 距离环
+  ctx.strokeStyle="#18222e"; ctx.fillStyle="#4d5f74"; ctx.font="11px sans-serif";
+  for(let r=1;r<=Math.ceil(maxR);r++){
+    ctx.beginPath(); ctx.arc(cx,cy,r*sc,0,7); ctx.stroke();
+    ctx.fillText(r+"m", cx+4, cy-r*sc-3);
+  }
+  // 扇区净空
+  for(let i=0;i<8;i++){
+    const c = sectors[i]; if(c==null) continue;
+    const a0 = (i*45-22.5)*Math.PI/180, a1=(i*45+22.5)*Math.PI/180;
+    const col = c<0.55?"255,95,109":(c<0.8?"255,180,84":"56,225,176");
+    ctx.beginPath(); ctx.moveTo(cx,cy);
+    for(let a=a0;a<=a1;a+=0.05){ const [x,y]=X(Math.cos(a)*c, Math.sin(a)*c); ctx.lineTo(x,y); }
+    ctx.closePath(); ctx.fillStyle=`rgba(${col},0.13)`; ctx.fill();
+    ctx.strokeStyle=`rgba(${col},0.5)`; ctx.stroke();
+  }
+  // 轨迹（世界坐标 → 机体坐标）
+  if(pose && trace.length>1){
+    const cy_=Math.cos(pose.yaw||0), sy_=Math.sin(pose.yaw||0);
+    ctx.beginPath(); ctx.strokeStyle="#38e1b0"; ctx.lineWidth=2;
+    trace.forEach((t,i)=>{
+      const dx=t.x-pose.x, dy=t.y-pose.y;
+      const f=dx*cy_+dy*sy_, l=-dx*sy_+dy*cy_;
+      const [x,y]=X(f,l); i?ctx.lineTo(x,y):ctx.moveTo(x,y);
+    });
+    ctx.stroke(); ctx.lineWidth=1;
+    const s=trace[0], dx=s.x-pose.x, dy=s.y-pose.y;
+    const [sx,sy]=X(dx*cy_+dy*sy_, -dx*sy_+dy*cy_);
+    ctx.fillStyle="#38e1b0"; ctx.beginPath(); ctx.arc(sx,sy,4,0,7); ctx.fill();
+    ctx.fillText("起点", sx+6, sy);
+  }
+  // 雷达点（只画当前帧；0.45m 内是狗自己的壳/腿，不是环境）
+  ctx.fillStyle="#5fd6a4";
+  for(const p of lidar){
+    const d=Math.hypot(p[0],p[1]); if(d>maxR||d<0.45) continue;
+    const [x,y]=X(p[0],p[1]);
+    ctx.fillRect(x-1,y-1,2.4,2.4);
+  }
+  if(!lidar.length){
+    ctx.fillStyle="#ff5f6d"; ctx.font="14px sans-serif";
+    ctx.fillText(lidarAge!=null? ("雷达数据过期 "+lidarAge+"s — 已清空，不显示旧点")
+                               : "没有雷达数据", cx-140, 28);
+  }
+  // 门方位
+  if(door && door.seen && door.bearing_deg!=null){
+    const th = -door.bearing_deg*Math.PI/180;
+    const len = Math.min(maxR, door.dist_m||2);
+    const [x,y]=X(Math.cos(th)*len, Math.sin(th)*len);
+    ctx.strokeStyle="#c792ea"; ctx.lineWidth=2; ctx.setLineDash([6,4]);
+    ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(x,y); ctx.stroke();
+    ctx.setLineDash([]); ctx.lineWidth=1;
+    ctx.fillStyle="#c792ea"; ctx.beginPath(); ctx.arc(x,y,6,0,7); ctx.fill();
+    ctx.fillText("门 "+(door.kind||"")+" "+(door.dist_m||"?")+"m", x+9, y);
+  }
+  // 机体
+  ctx.fillStyle="#7cc4ff"; ctx.beginPath();
+  ctx.moveTo(cx,cy-13); ctx.lineTo(cx-9,cy+9); ctx.lineTo(cx+9,cy+9); ctx.closePath(); ctx.fill();
+  ctx.fillStyle="#dbe6f3"; ctx.font="12px sans-serif";
+  ctx.fillText("Vbot", cx+13, cy+5);
+}
+
+/* ---------- 三维点云（世界坐标系，按帧龄淡出） ---------- */
+let cloudFrames = [], camYaw = -0.65, camPitch = 0.62, camZoom = 1.0, cloudN = 0;
+let dragging = false, dragX = 0, dragY = 0;
+(function(){
+  const cv = $("cloud");
+  cv.addEventListener("mousedown", e=>{ dragging=true; dragX=e.clientX; dragY=e.clientY; cv.style.cursor="grabbing"; });
+  window.addEventListener("mouseup", ()=>{ dragging=false; cv.style.cursor="grab"; });
+  window.addEventListener("mousemove", e=>{
+    if(!dragging) return;
+    camYaw   += (e.clientX-dragX)*0.008;
+    camPitch = Math.max(0.05, Math.min(1.45, camPitch + (e.clientY-dragY)*0.006));
+    dragX=e.clientX; dragY=e.clientY;
+  });
+  cv.addEventListener("wheel", e=>{ e.preventDefault(); camZoom=Math.max(0.35,Math.min(4,camZoom*(e.deltaY<0?1.12:0.89))); }, {passive:false});
+})();
+async function pollCloud(){
+  try{
+    const r = await fetch("/api/cloud?t="+Date.now(), {cache:"no-store"});
+    const j = await r.json();
+    cloudFrames = j.frames||[]; cloudN = j.n||0;
+  }catch(e){ cloudFrames = []; cloudN = 0; }
+}
+function zColor(z){
+  // -0.3m 蓝 → 0.4m 绿 → 1.2m 橙
+  const t = Math.max(0, Math.min(1, (z+0.3)/1.5));
+  if(t<0.5){ const k=t/0.5; return [Math.round(74+(95-74)*k), Math.round(144+(214-144)*k), Math.round(217+(164-217)*k)]; }
+  const k=(t-0.5)/0.5; return [Math.round(95+(255-95)*k), Math.round(214+(180-214)*k), Math.round(164+(84-164)*k)];
+}
+function drawCloud(){
+  const cv=$("cloud"), ctx=cv.getContext("2d");
+  const W=cv.width, H=cv.height, cx=W/2, cy=H*0.60;
+  ctx.clearRect(0,0,W,H); ctx.fillStyle="#070a0e"; ctx.fillRect(0,0,W,H);
+  let maxR=3;
+  for(const f of cloudFrames) for(const p of f.p){ const d=Math.hypot(p[0],p[1])/100; if(d>maxR&&d<14) maxR=d; }
+  maxR=Math.min(9,Math.max(2.5,maxR*1.05));
+  const sc=Math.min(W*0.44,H*0.52)/maxR*camZoom;
+  const ca=Math.cos(camYaw), sa=Math.sin(camYaw), cp=Math.cos(camPitch), sp=Math.sin(camPitch);
+  const P=(x,y,z)=>{ const u=x*ca-y*sa, v=x*sa+y*ca;
+    return [cx+u*sc, cy-(v*cp+z*sp)*sc, v]; };
+  // 地面网格 + 坐标轴
+  ctx.strokeStyle="#16202b"; ctx.lineWidth=1;
+  const g=Math.ceil(maxR);
+  for(let i=-g;i<=g;i++){
+    let a=P(i,-g,0), b=P(i,g,0); ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke();
+    a=P(-g,i,0); b=P(g,i,0); ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke();
+  }
+  ctx.font="12px sans-serif";
+  const ax=[[g,0,0,"#ff5f6d","+X 东"],[0,g,0,"#5fd6a4","+Y 北"],[0,0,1.5,"#7cc4ff","+Z 上"]];
+  for(const [x,y,z,col,lab] of ax){
+    const o=P(0,0,0), e=P(x,y,z);
+    ctx.strokeStyle=col; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(o[0],o[1]); ctx.lineTo(e[0],e[1]); ctx.stroke();
+    ctx.fillStyle=col; ctx.fillText(lab, e[0]+5, e[1]);
+  }
+  ctx.lineWidth=1;
+  // 点云：老帧先画（在后面），新帧后画压在上面
+  for(let i=cloudFrames.length-1;i>=0;i--){
+    const f=cloudFrames[i];
+    const al=Math.max(0.07, 1-f.age/4.0);
+    for(const p of f.p){
+      const x=p[0]/100, y=p[1]/100, z=p[2]/100;
+      if(Math.hypot(x,y)>maxR) continue;
+      const [sx,sy]=P(x,y,z);
+      const c=zColor(z);
+      ctx.fillStyle=`rgba(${c[0]},${c[1]},${c[2]},${al.toFixed(2)})`;
+      const s=i===0?2.6:1.8;
+      ctx.fillRect(sx-s/2, sy-s/2, s, s);
+    }
+  }
+  // 轨迹
+  if(pose && trace.length>1){
+    ctx.strokeStyle="#38e1b0"; ctx.lineWidth=2; ctx.beginPath();
+    trace.forEach((t,i)=>{ const q=P(t.x,t.y,0); i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]); });
+    ctx.stroke(); ctx.lineWidth=1;
+  }
+  // 狗：朝向三角 + 铅垂线
+  if(pose){
+    const yaw=pose.yaw||0, L=0.35;
+    const nose=P(pose.x+Math.cos(yaw)*L, pose.y+Math.sin(yaw)*L, 0.15);
+    const l=P(pose.x+Math.cos(yaw+2.4)*L*0.7, pose.y+Math.sin(yaw+2.4)*L*0.7, 0.15);
+    const r=P(pose.x+Math.cos(yaw-2.4)*L*0.7, pose.y+Math.sin(yaw-2.4)*L*0.7, 0.15);
+    ctx.fillStyle="#7cc4ff"; ctx.beginPath(); ctx.moveTo(nose[0],nose[1]); ctx.lineTo(l[0],l[1]); ctx.lineTo(r[0],r[1]); ctx.closePath(); ctx.fill();
+    const top=P(pose.x,pose.y,0.9), bot=P(pose.x,pose.y,0);
+    ctx.strokeStyle="rgba(124,196,255,0.5)"; ctx.beginPath(); ctx.moveTo(bot[0],bot[1]); ctx.lineTo(top[0],top[1]); ctx.stroke();
+    ctx.fillStyle="#dbe6f3"; ctx.fillText("Vbot", nose[0]+8, nose[1]);
+  }
+  $("cloudNote").textContent = cloudN? (cloudN+" 点 · "+cloudFrames.length+" 帧") : "无数据";
+  $("cloudMeta").textContent = `拖动旋转 · 滚轮缩放 ｜ 视角 ${(camYaw*57.3).toFixed(0)}° / 俯角 ${(camPitch*57.3).toFixed(0)}° ｜ `
+    + (cloudN? `最老一帧 ${cloudFrames.length?cloudFrames[cloudFrames.length-1].age:0}s（4s 到期丢弃）` : "等待雷达");
+}
+
+/* ---------- 控制 ---------- */
+async function post(path, body){
+  const r = await fetch(path,{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify(body||{})});
+  return r.json().catch(()=>({}));
+}
+function moveGoal(dir, d){
+  return {source:"robot_dog", input_type:"DagPresetRef",
+    input:{relative_path:"atom/move_param.json", template_args:[
+      {name:"task_id", value_json:JSON.stringify("m_"+Date.now())},
+      {name:"base_action_task", value_json:JSON.stringify(BASE[dir.toUpperCase()])},
+      {name:"distance_m", value_json:JSON.stringify(d)},
+      {name:"tts", value_json:JSON.stringify("confirm")}]}};
+}
+function turnGoal(a){
+  return {source:"robot_dog", input_type:"DagPresetRef",
+    input:{relative_path:"atom/rotate_param.json", template_args:[
+      {name:"task_id", value_json:JSON.stringify("t_"+Date.now())},
+      {name:"angle_rad", value_json:JSON.stringify(a)},
+      {name:"tts", value_json:JSON.stringify("confirm")}]}};
+}
+$("bDoor").onclick = ()=>post("/api/patrol/start",{mode:"door",max_steps:24,vision:true});
+$("bPatrol").onclick = ()=>post("/api/patrol/start",{mode:"patrol",max_steps:12,vision:true});
+$("bStop").onclick = async ()=>{ await post("/api/patrol/stop",{}); await post("/api/stop",{}); };
+$("bWake").onclick = ()=>post("/api/wake",{});
+document.querySelectorAll("[data-mv]").forEach(b=>b.onclick=()=>
+  post("/api/action",{goal:moveGoal(b.dataset.mv, b.dataset.mv==="forward"?0.3:0.25)}));
+document.querySelectorAll("[data-turn]").forEach(b=>b.onclick=()=>
+  post("/api/action",{goal:turnGoal(parseFloat(b.dataset.turn))}));
+
+/* ---------- 自建栅格地图（本地建图）+ 规划路径叠加 ---------- */
+let mapSig = "", mapBusy = false;
+/* 地图每拍都换一帧：动态障碍是连续变淡的，只在计数变化时才刷新会看起来像冻住 */
+function refreshMapImage(){
+  if(mapBusy) return;
+  mapBusy = true;
+  const im = new Image();
+  im.onload = ()=>{ $("mapImg").src = im.src; mapBusy = false; };
+  im.onerror = ()=>{ mapBusy = false; };
+  im.src = "/api/map?t=" + Date.now();
+}
+async function pollMap(){
+  try{
+    const r = await fetch("/api/mapmeta?t="+Date.now());
+    if(r.status !== 200){ return; }
+    const m = await r.json();
+    const known = m.known_cells||0;
+    if(!known){
+      $("mapNote").textContent = "等待建图";
+      $("mapEmpty").style.display = "flex";
+      $("mapMeta").textContent = m.lidar_pts ? `雷达点 ${m.lidar_pts} 个/帧` : "雷达/里程计还没数据";
+      return;
+    }
+    $("mapEmpty").style.display = "none";
+    refreshMapImage();
+    const sig = [known, m.occ_cells, (m.plan_path||[]).length, Math.round(m.ts||0)].join("|");
+    if(sig !== mapSig){
+      mapSig = sig;
+      $("mapNote").textContent = `已知 ${known} 格` + (m.stale ? " · 数据过期" : "");
+      const fr = (m.frontiers||[]).length;
+      $("mapMeta").textContent =
+        `已知 ${known} 格 · 空闲 ${m.free_cells||0} · 静态障碍 ${m.static_cells||0} · ` +
+        `动态障碍 ${m.dynamic_cells||0}（约5s自动淡出，累计淡掉 ${m.faded_total||0}）· ` +
+        `到过 ${m.visited_cells||0} · 未探索边界 ${fr} 处` +
+        (m.plan_target ? ` · 目标 (${m.plan_target[0]}, ${m.plan_target[1]})` : "");
+      drawPlan(m);
+    }
+  }catch(e){}
+}
+function drawPlan(m){
+  const img = $("mapImg"), cv = $("mapOverlay");
+  if(!img || !cv) return;
+  const w = img.clientWidth, h = img.clientHeight;
+  if(!w || !h) return;
+  cv.width = w; cv.height = h;
+  const ctx = cv.getContext("2d");
+  ctx.clearRect(0,0,w,h);
+  // 地图覆盖 [-size/2, size/2] 米，分辨率 res；图像 y 轴向下
+  const res = m.res || 0.05, size = m.size_m || 26;
+  const toPx = (wx, wy) => [
+    (wx/size + 0.5) * w,
+    (0.5 - wy/size) * h
+  ];
+  const path = m.plan_path || [];
+  if(path.length > 1){
+    ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2; ctx.beginPath();
+    path.forEach((p,i) => { const [x,y]=toPx(p[0],p[1]); i?ctx.lineTo(x,y):ctx.moveTo(x,y); });
+    ctx.stroke();
+  }
+  if(m.plan_target){
+    const [tx,ty] = toPx(m.plan_target[0], m.plan_target[1]);
+    ctx.fillStyle = "#c084fc"; ctx.beginPath(); ctx.arc(tx,ty,5,0,6.2832); ctx.fill();
+    ctx.strokeStyle = "#c084fc"; ctx.lineWidth = 1.5; ctx.beginPath();
+    ctx.arc(tx,ty,10,0,6.2832); ctx.stroke();
+  }
+}
+setInterval(pollMap, 700); pollMap();
+
+pollState(); pollPatrol();
+setInterval(pollState, 250);
+setInterval(draw, 200);          // 点云独立重绘，不再等巡逻轮询带它
+setInterval(pollCloud, 500); pollCloud();
+setInterval(drawCloud, 100);
+setInterval(pollPatrol, 1000);
+</script>
+</body>
+</html>

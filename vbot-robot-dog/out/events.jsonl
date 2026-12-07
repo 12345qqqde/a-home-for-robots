@@ -1,0 +1,7 @@
+{"kind": "watch_start", "t": 1796566360.2945702}
+{"kind": "state", "t": 1796566361.7109752, "posture": "LYING", "motion": "IDLE", "action": "SAFE_LAYDOWN_SEQUENCE", "charge": "CHARGING", "soc": 17}
+{"kind": "state", "t": 1796566516.2267492, "posture": "LYING", "motion": "IDLE", "action": "SAFE_LAYDOWN_SEQUENCE", "charge": "CHARGING", "soc": 18}
+{"kind": "state", "t": 1796566736.3097968, "posture": "LYING", "motion": "IDLE", "action": "SAFE_LAYDOWN_SEQUENCE", "charge": "CHARGING", "soc": 19}
+{"kind": "state", "t": 1796566958.7599905, "posture": "LYING", "motion": "IDLE", "action": "SAFE_LAYDOWN_SEQUENCE", "charge": "CHARGING", "soc": 20}
+{"kind": "state", "t": 1796567025.8386858, "posture": "LYING", "motion": "IDLE", "action": "SAFE_LAYDOWN_SEQUENCE", "charge": "IDLE", "soc": 20}
+{"kind": "state", "t": 1796567032.3368938, "posture": "LYING", "motion": "IDLE", "action": "QUIET_PASSIVE", "charge": "IDLE", "soc": 20}

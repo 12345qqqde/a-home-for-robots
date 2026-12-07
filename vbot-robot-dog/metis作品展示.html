@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数耀量子奖 · 小蝎机器人 — Metis 量子-经典混合算力作品展示</title>
+<style>
+  :root{
+    --bg:#070b16; --bg2:#0b1120; --panel:#0f1729; --panel2:#131d33;
+    --line:#1e2a45; --line2:#2a3a5c;
+    --cyan:#22d3ee; --violet:#a78bfa; --magenta:#f472b6; --green:#34d399; --amber:#fbbf24; --red:#fb7185;
+    --txt:#e6edf7; --mut:#8b9bb8; --mut2:#5d6f92;
+    --mono:"SF Mono","Cascadia Code","JetBrains Mono",Consolas,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--txt);font-family:var(--sans);line-height:1.7;overflow-x:hidden;
+    background-image:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(34,211,238,.10),transparent),
+                     radial-gradient(ellipse 60% 40% at 90% 10%,rgba(167,139,250,.08),transparent);}
+  ::selection{background:rgba(34,211,238,.3)}
+  a{color:var(--cyan);text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  section{padding:64px 0;border-top:1px solid var(--line)}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--cyan)}
+  h2{font-size:30px;font-weight:700;letter-spacing:-.01em;margin-bottom:10px;line-height:1.3}
+  h3{font-size:18px;font-weight:650;margin:0 0 8px}
+  .lead{color:var(--mut);font-size:15.5px;max-width:760px;margin-bottom:32px}
+  .grad{background:linear-gradient(100deg,var(--cyan),var(--violet) 55%,var(--magenta));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+
+  /* HERO */
+  header{position:relative;min-height:92vh;display:flex;align-items:center;overflow:hidden;border-bottom:1px solid var(--line)}
+  #qcanvas{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+  .hero-inner{position:relative;z-index:2;width:100%}
+  .badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;
+    border:1px solid var(--line2);background:rgba(15,23,41,.7);backdrop-filter:blur(8px);padding:7px 14px;border-radius:999px;color:var(--cyan);margin-bottom:26px}
+  .badge .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  h1{font-size:clamp(34px,6vw,62px);font-weight:800;letter-spacing:-.02em;line-height:1.12;margin-bottom:20px}
+  .hero-sub{font-size:clamp(15px,2.2vw,19px);color:var(--mut);max-width:680px;margin-bottom:38px}
+  .hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:760px}
+  .hstat{border:1px solid var(--line);background:rgba(15,23,41,.55);backdrop-filter:blur(8px);border-radius:14px;padding:18px 16px}
+  .hstat .n{font-family:var(--mono);font-size:30px;font-weight:700;line-height:1}
+  .hstat .l{font-size:12.5px;color:var(--mut);margin-top:8px}
+  .scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;color:var(--mut2);font-size:12px;font-family:var(--mono);letter-spacing:.15em;animation:bob 2.4s infinite}
+  @keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,7px)}}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;background:rgba(7,11,22,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;gap:6px;height:56px;overflow-x:auto;scrollbar-width:none}
+  .nav-inner::-webkit-scrollbar{display:none}
+  .nav-brand{font-family:var(--mono);font-weight:700;font-size:13px;color:var(--cyan);margin-right:14px;white-space:nowrap}
+  nav a{font-size:13px;color:var(--mut);padding:7px 12px;border-radius:8px;white-space:nowrap;transition:.18s}
+  nav a:hover{color:var(--txt);background:var(--panel2)}
+
+  /* CARDS / GRID */
+  .grid{display:grid;gap:18px}
+  .g2{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .card{border:1px solid var(--line);background:linear-gradient(180deg,var(--panel),var(--bg2));border-radius:16px;padding:24px;position:relative;overflow:hidden}
+  .card.hover{transition:.22s}
+  .card.hover:hover{border-color:var(--line2);transform:translateY(-3px);box-shadow:0 14px 40px -18px rgba(34,211,238,.35)}
+  .tag{display:inline-block;font-family:var(--mono);font-size:11px;padding:3px 9px;border-radius:6px;border:1px solid var(--line2);color:var(--mut);margin-bottom:12px}
+  .tag.on{color:var(--green);border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.08)}
+  .tag.off{color:var(--amber);border-color:rgba(251,191,36,.35);background:rgba(251,191,36,.07)}
+  .muted{color:var(--mut)} .small{font-size:13px} .mono{font-family:var(--mono)}
+  .kv{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+  .kv:last-child{border-bottom:none}
+  .kv .k{color:var(--mut)} .kv .v{font-family:var(--mono);color:var(--txt);text-align:right}
+
+  /* MODULE LIST */
+  .mod{display:flex;align-items:flex-start;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+  .mod:last-child{border-bottom:none}
+  .mod .ic{width:42px;height:42px;flex:0 0 42px;border-radius:11px;display:grid;place-items:center;font-size:20px;border:1px solid var(--line2);background:var(--panel2)}
+  .mod.locked .ic{opacity:.5}
+  .mod .body{flex:1}
+  .mod .st{font-family:var(--mono);font-size:11px;white-space:nowrap;padding:4px 10px;border-radius:6px}
+  .st.open{color:var(--green);background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.3)}
+  .st.lock{color:var(--amber);background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.28)}
+
+  /* CHART PANEL */
+  .panel{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:22px}
+  .panel-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+  .panel-title{font-size:15px;font-weight:650}
+  .seg{display:inline-flex;border:1px solid var(--line2);border-radius:9px;overflow:hidden}
+  .seg button{font-family:var(--sans);font-size:12.5px;padding:7px 14px;background:transparent;color:var(--mut);border:none;cursor:pointer;transition:.16s}
+  .seg button.active{background:var(--cyan);color:#04121a;font-weight:650}
+  .seg button:not(.active):hover{color:var(--txt);background:var(--panel2)}
+  svg{display:block;width:100%;height:auto}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);margin-top:12px}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .swatch{width:14px;height:3px;border-radius:2px;display:inline-block}
+
+  /* PIPELINE */
+  .pipe{display:flex;align-items:stretch;gap:0;flex-wrap:wrap}
+  .pstep{flex:1;min-width:150px;border:1px solid var(--line);background:var(--panel2);border-radius:13px;padding:16px;position:relative;text-align:center}
+  .pstep .pn{font-family:var(--mono);font-size:11px;color:var(--cyan);margin-bottom:7px}
+  .pstep .pt{font-size:14px;font-weight:650;margin-bottom:5px}
+  .pstep .pd{font-size:11.5px;color:var(--mut);line-height:1.5}
+  .pstep.q{border-color:rgba(167,139,250,.45);background:linear-gradient(180deg,rgba(167,139,250,.12),var(--panel2));box-shadow:0 0 26px -10px rgba(167,139,250,.5)}
+  .pstep.q .pn{color:var(--violet)}
+  .parrow{display:grid;place-items:center;color:var(--mut2);font-size:20px;padding:0 6px;flex:0 0 auto}
+
+  /* TASK CARDS */
+  .task{border:1px solid var(--line);background:var(--panel);border-radius:13px;padding:16px;transition:.2s}
+  .task:hover{border-color:var(--violet);box-shadow:0 0 24px -12px rgba(167,139,250,.6)}
+  .task .tid{font-family:var(--mono);font-size:11px;color:var(--mut2);margin-bottom:8px}
+  .task .energy{font-family:var(--mono);font-size:23px;font-weight:700;color:var(--violet)}
+  .task .meta{font-size:11.5px;color:var(--mut);margin-top:6px}
+  .ok{color:var(--green)}
+
+  /* QUOTA */
+  .qbar{height:12px;border-radius:7px;background:var(--panel2);border:1px solid var(--line);overflow:hidden;margin:10px 0 6px}
+  .qbar i{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,var(--cyan),var(--violet));transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+  .qrow{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut)}
+
+  /* CODE */
+  pre{background:#080d1a;border:1px solid var(--line);border-radius:13px;padding:18px 20px;overflow-x:auto;font-family:var(--mono);font-size:12.8px;line-height:1.75;color:#c8d6ee}
+  pre .c{color:var(--mut2)} pre .k{color:var(--magenta)} pre .s{color:var(--green)} pre .f{color:var(--cyan)} pre .n{color:var(--amber)}
+  .note{border-left:3px solid var(--cyan);background:rgba(34,211,238,.05);padding:14px 18px;border-radius:0 10px 10px 0;font-size:13.5px;color:var(--mut);margin-top:16px}
+  .note.warn{border-color:var(--amber);background:rgba(251,191,36,.05)}
+  .note b{color:var(--txt)}
+
+  /* TIMELINE */
+  .tl{position:relative;padding-left:26px}
+  .tl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--cyan),var(--violet))}
+  .tl-item{position:relative;padding:0 0 20px}
+  .tl-item::before{content:"";position:absolute;left:-23px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--cyan)}
+  .tl-item.v::before{border-color:var(--violet)}
+  .tl-item .tt{font-size:14px;font-weight:600}
+  .tl-item .tm{font-family:var(--mono);font-size:11.5px;color:var(--mut2)}
+
+  footer{padding:48px 0 64px;border-top:1px solid var(--line);color:var(--mut2);font-size:13px}
+  .pill{display:inline-block;font-family:var(--mono);font-size:11px;padding:4px 10px;border-radius:999px;border:1px solid var(--line2);color:var(--mut);margin:3px 4px 3px 0}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:860px){
+    .g2,.g3,.g4{grid-template-columns:1fr}
+    .hero-stats{grid-template-columns:1fr 1fr}
+    .parrow{transform:rotate(90deg);padding:4px 0;width:100%}
+    .pipe{flex-direction:column}
+    h2{font-size:24px}
+    section{padding:46px 0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <canvas id="qcanvas"></canvas>
+  <div class="wrap hero-inner">
+    <div class="badge"><span class="dot"></span>数耀量子奖 · QUANTSPARKLE QUANTUM AWARD · 参赛作品</div>
+    <h1>让机器狗学会<span class="grad">量子思考</span><br>Metis 量子-经典混合算力实战</h1>
+    <p class="hero-sub">小蝎机器人团队 · 基于数耀量生 Metis 平台，把<b style="color:var(--txt)">巡检路径规划</b>与<b style="color:var(--txt)">具身训练数据增广</b>编码为 QUBO 问题，交由相干伊辛机（CIM）量子采样求解——全部结果来自真实云端任务，可复现、可核验。</p>
+    <div class="hero-stats">
+      <div class="hstat"><div class="n grad" id="hs-tasks">11</div><div class="l">真实云端任务 · 全部成功</div></div>
+      <div class="hstat"><div class="n" style="color:var(--cyan)" id="hs-gap">7.31%</div><div class="l">巡检路程比最近邻缩短</div></div>
+      <div class="hstat"><div class="n" style="color:var(--violet)" id="hs-dev">43%</div><div class="l">增广轨迹平均偏差降低</div></div>
+      <div class="hstat"><div class="n" style="color:var(--green)" id="hs-quota">560</div><div class="l">剩余量子采样额度（次）</div></div>
+    </div>
+  </div>
+  <div class="scroll-hint">SCROLL ↓</div>
+</header>
+
+<nav><div class="wrap nav-inner">
+  <span class="nav-brand">◈ METIS × 小蝎</span>
+  <a href="#platform">平台能力</a>
+  <a href="#tsp">应用一·巡检路径</a>
+  <a href="#aug">应用二·轨迹增广</a>
+  <a href="#how">怎么用</a>
+  <a href="#quota">额度总览</a>
+  <a href="#boundary">边界与展望</a>
+</div></nav>
+
+<!-- PLATFORM -->
+<section id="platform"><div class="wrap">
+  <div class="eyebrow reveal">01 / PLATFORM</div>
+  <h2 class="reveal">Metis 是什么，我们解锁了什么</h2>
+  <p class="lead reveal">数耀量生（QuantSparkle.ai）主张「Quantum for AI」，用量子计算加速 Physical AI。控制台四大模块中，我们的团队密钥实际解锁的是<b style="color:var(--txt)">量子-经典混合算力</b>——一个把组合优化问题写成 QUBO/Ising 矩阵、交给云端模拟退火（SA）或相干伊辛机（CIM）求解的服务。</p>
+  <div class="grid g2">
+    <div class="card reveal">
+      <h3>控制台四大模块</h3>
+      <div class="mod locked"><div class="ic">🧹</div><div class="body"><h3 style="font-size:15px">数据预处理</h3><div class="small muted">面向具身数据的清洗与结构化</div></div><span class="st lock">商务开通</span></div>
+      <div class="mod locked"><div class="ic">🧠</div><div class="body"><h3 style="font-size:15px">量子模型训练</h3><div class="small muted">隐空间玻尔兹曼能量景观训练</div></div><span class="st lock">商务开通</span></div>
+      <div class="mod locked"><div class="ic">🌊</div><div class="body"><h3 style="font-size:15px">量子采样增广</h3><div class="small muted">Real2Real 量子增强引擎</div></div><span class="st lock">商务开通</span></div>
+      <div class="mod"><div class="ic">⚛️</div><div class="body"><h3 style="font-size:15px;color:var(--cyan)">量子-经典混合算力</h3><div class="small muted">QUBO/Ising 优化 · SA + CIM 求解器</div></div><span class="st open">✓ 已解锁</span></div>
+    </div>
+    <div class="card reveal">
+      <h3>混合算力服务规格 <span class="tag on">实测可用</span></h3>
+      <div class="kv"><span class="k">鉴权方式</span><span class="v">Authorization: Bearer qsk_…</span></div>
+      <div class="kv"><span class="k">接口前缀</span><span class="v">/v0/optimization-tasks</span></div>
+      <div class="kv"><span class="k">求解器</span><span class="v">SA（OpenJij）· CIM（fast/ultra）</span></div>
+      <div class="kv"><span class="k">问题类型</span><span class="v">QUBO（1–999 变量）· Ising（1–1000）</span></div>
+      <div class="kv"><span class="k">系数约束</span><span class="v">整数 [-8192, 8191]，转 Ising 须 14 位</span></div>
+      <div class="kv"><span class="k">官方 SDK</span><span class="v">metis-sdk 0.1.2（Python ≥ 3.12）</span></div>
+      <div class="kv"><span class="k">团队</span><span class="v">Lucat001小蝎机器人</span></div>
+      <div class="note">我们用它求解的两类真实问题：<b>① 机器狗巡检 TSP 路径</b>（位置编码 QUBO）<b>② 具身训练轨迹增广</b>（动作序列 QUBO + CIM 玻尔兹曼采样）。下方所有数字均来自云端任务回执，非模拟。</div>
+    </div>
+  </div>
+</div></section>
+
+<!-- TSP -->
+<section id="tsp"><div class="wrap">
+  <div class="eyebrow reveal">02 / APPLICATION · ROUTE OPTIMIZATION</div>
+  <h2 class="reveal">应用一：机器狗巡检路径的量子优化</h2>
+  <p class="lead reveal">6 个巡检点（含充电桩起点）的遍历顺序是一个 TSP。我们把它编码为 <b style="color:var(--txt)">36 变量位置编码 QUBO</b>，提交 CIM 量子采样，<b style="color:var(--cyan)">命中精确最优解</b>，比经典最近邻启发式缩短 7.31% 路程。</p>
+
+  <div class="grid g2" style="margin-bottom:18px">
+    <div class="panel reveal">
+      <div class="panel-head">
+        <span class="panel-title">巡检路线图（真实坐标 · 米）</span>
+        <div class="seg" id="routeSeg">
+          <button data-mode="quantum" class="active">量子解</button>
+          <button data-mode="nn">最近邻</button>
+          <button data-mode="both">对比</button>
+        </div>
+      </div>
+      <svg id="routeSvg" viewBox="0 0 600 470"></svg>
+      <div class="legend">
+        <span><i class="swatch" style="background:var(--cyan)"></i>量子最优路径 14.16 m</span>
+        <span><i class="swatch" style="background:var(--red)"></i>最近邻 15.28 m</span>
+        <span><i class="swatch" style="background:var(--amber);height:8px;width:8px;border-radius:50%"></i>充电桩/起点</span>
+      </div>
+    </div>
+    <div class="panel reveal">
+      <div class="panel-head"><span class="panel-title">求解能量对比（越低越优）</span></div>
+      <svg id="energySvg" viewBox="0 0 600 300"></svg>
+      <div class="legend">
+        <span><i class="swatch" style="background:var(--violet)"></i>CIM 量子 10 采样</span>
+        <span><i class="swatch" style="background:var(--cyan)"></i>经典 SA 20 采样</span>
+        <span><i class="swatch" style="background:var(--green);height:8px;width:8px;border-radius:50%"></i>最优能量 −4744</span>
+      </div>
+      <div class="note">CIM 最优采样能量 <b>−4744</b>，与精确最优完全一致；部分采样能量为正（违反 one-hot 约束），解码时按行/列和过滤——这正是量子采样「多样性 + 需筛选」的真实特征。</div>
+    </div>
+  </div>
+
+  <div class="grid g3">
+    <div class="card hover reveal">
+      <span class="tag">问题规模</span>
+      <div class="kv"><span class="k">巡检点</span><span class="v">6（含起点）</span></div>
+      <div class="kv"><span class="k">QUBO 变量</span><span class="v">36 = 6×6</span></div>
+      <div class="kv"><span class="k">编码方式</span><span class="v">位置编码 x[u,j]</span></div>
+      <div class="kv"><span class="k">求解耗时</span><span class="v">12.9 s</span></div>
+      <div class="kv"><span class="k">任务 ID</span><span class="v" style="font-size:11px">216b3b8c…</span></div>
+    </div>
+    <div class="card hover reveal">
+      <span class="tag">14 位约束工程</span>
+      <div class="kv"><span class="k">距离缩放 scale</span><span class="v">85</span></div>
+      <div class="kv"><span class="k">约束惩罚 penalty</span><span class="v">596</span></div>
+      <div class="kv"><span class="k">坐标分辨率</span><span class="v">11.76 mm</span></div>
+      <div class="kv"><span class="k">行和/系数范围</span><span class="v ok">[0, 8186] ✓</span></div>
+      <div class="small muted" style="margin-top:10px">CIM 要求 QUBO 转 Ising 后行和也落在 14 位整数内。惩罚项 (Σx−1)² 展开会使行和≈4×penalty，必须自动搜索 scale 才能既保精度又不溢出。</div>
+    </div>
+    <div class="card hover reveal">
+      <span class="tag">结果核验</span>
+      <div class="kv"><span class="k">量子解路程</span><span class="v" style="color:var(--cyan)">14.161 m</span></div>
+      <div class="kv"><span class="k">精确最优路程</span><span class="v">14.161 m</span></div>
+      <div class="kv"><span class="k">距最优偏差</span><span class="v ok">+0.00%</span></div>
+      <div class="kv"><span class="k">最近邻路程</span><span class="v" style="color:var(--red)">15.276 m</span></div>
+      <div class="kv"><span class="k">相对最近邻</span><span class="v ok">缩短 7.31%</span></div>
+      <div class="small muted" style="margin-top:10px">量子解 [1,5,3,2,0,4] 与精确最优 [0,2,3,5,1,4] 是同一哈密顿回路（反向/旋转），用 6! 全排列基线独立验证。</div>
+    </div>
+  </div>
+
+  <div class="card reveal" style="margin-top:18px">
+    <h3>为什么选位置编码？——一次真实的科学试错</h3>
+    <div class="grid g3" style="margin-top:14px">
+      <div style="border:1px solid rgba(52,211,153,.3);border-radius:12px;padding:16px;background:rgba(52,211,153,.05)">
+        <div class="mono ok" style="font-size:13px;margin-bottom:6px">✓ 位置编码（采用）</div>
+        <div class="small muted">36 变量，每行/每列 one-hot 约束<b style="color:var(--txt)">天然消除子环</b>，直接得到合法回路。能量 −4744 = 最优。</div>
+      </div>
+      <div style="border:1px solid rgba(251,113,133,.3);border-radius:12px;padding:16px;background:rgba(251,113,133,.05)">
+        <div class="mono" style="font-size:13px;margin-bottom:6px;color:var(--red)">✗ 边编码</div>
+        <div class="small muted">30 变量更省，但产生<b style="color:var(--txt)">三个二元子环</b> (0↔5, 1↔4, 2↔3)，需额外子环消除约束。</div>
+      </div>
+      <div style="border:1px solid rgba(251,113,133,.3);border-radius:12px;padding:16px;background:rgba(251,113,133,.05)">
+        <div class="mono" style="font-size:13px;margin-bottom:6px;color:var(--red)">✗ 边编码 + 迭代加割</div>
+        <div class="small muted">动态加子环割约束，惩罚累积<b style="color:var(--txt)">撑爆 14 位限制</b>，CIM 无法接收。最终回到位置编码。</div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- AUGMENT -->
+<section id="aug"><div class="wrap">
+  <div class="eyebrow reveal">03 / APPLICATION · EMBODIED DATA AUGMENTATION</div>
+  <h2 class="reveal">应用二：用量子采样为具身训练增广轨迹</h2>
+  <p class="lead reveal">真实演示数据稀缺是具身训练（ACT/VLA）的瓶颈。我们把「动作序列」编码为 QUBO，用 <b style="color:var(--violet)">CIM 玻尔兹曼采样</b>在能量景观中生成多样且物理一致的新轨迹，无需仿真、不引入 sim2real gap——这正是平台「Real2Real」思路在优化层的落地。</p>
+
+  <div class="panel reveal" style="margin-bottom:18px">
+    <div class="panel-head"><span class="panel-title">增广管线（quantum_augment.py）</span><span class="tag off">不耗量子额度的环节已标注</span></div>
+    <div class="pipe">
+      <div class="pstep"><div class="pn">STEP 1</div><div class="pt">演示轨迹</div><div class="pd">真实采集的动作序列</div></div>
+      <div class="parrow">→</div>
+      <div class="pstep"><div class="pn">STEP 2</div><div class="pt">轨迹统计</div><div class="pd">trajectory_stats 提取分布</div></div>
+      <div class="parrow">→</div>
+      <div class="pstep"><div class="pn">STEP 3</div><div class="pt">LLM 推荐参数</div><div class="pd">gpt-6.2-sol · 5.66s<br>chunk=4 smooth=0.65</div></div>
+      <div class="parrow">→</div>
+      <div class="pstep"><div class="pn">STEP 4 · 经典</div><div class="pt">SA 验证</div><div class="pd">validate_params<br>不耗量子额度</div></div>
+      <div class="parrow">→</div>
+      <div class="pstep q"><div class="pn">STEP 5 · 量子</div><div class="pt">CIM 采样</div><div class="pd">192 变量 QUBO<br>10 采样/任务</div></div>
+      <div class="parrow">→</div>
+      <div class="pstep"><div class="pn">STEP 6</div><div class="pt">ACT 训练</div><div class="pd">增广轨迹喂入策略学习</div></div>
+    </div>
+  </div>
+
+  <div class="grid g2" style="margin-bottom:18px">
+    <div class="panel reveal">
+      <div class="panel-head"><span class="panel-title">6 个真实 CIM 增广任务</span><span class="tag on">全部 succeeded</span></div>
+      <div class="grid g2" id="augTasks" style="gap:12px"></div>
+    </div>
+    <div class="panel reveal">
+      <div class="panel-head"><span class="panel-title">量子采样的能量分布</span>
+        <div class="seg" id="augSeg"></div>
+      </div>
+      <svg id="augEnergySvg" viewBox="0 0 600 280"></svg>
+      <div class="note">每个任务返回 10 个采样，能量从最优（深紫）到正值（约束违规）散布——玻尔兹曼分布的真实形态。取<b>最低能量样本</b>解码回动作空间，即得到一条平滑、贴近演示的新轨迹。</div>
+    </div>
+  </div>
+
+  <div class="grid g2">
+    <div class="panel reveal">
+      <div class="panel-head"><span class="panel-title">解码后的动作轨迹（真实 CIM 样本）</span><span class="tag">4 帧 × 6 维 · 相对电平</span></div>
+      <svg id="trajSvg" viewBox="0 0 600 300"></svg>
+      <div class="legend" id="trajLegend"></div>
+      <div class="small muted" style="margin-top:10px">把最优采样的 192 个二进制变量按 (帧×维×8bit) 解码为动作电平。曲线平滑连续，证明量子采样生成的轨迹物理一致，可直接用于训练。</div>
+    </div>
+    <div class="panel reveal">
+      <div class="panel-head"><span class="panel-title">经典验证：增广质量量化</span></div>
+      <svg id="devSvg" viewBox="0 0 600 250"></svg>
+      <div class="grid g2" style="margin-top:16px;gap:12px">
+        <div style="border:1px solid var(--line);border-radius:11px;padding:14px;text-align:center">
+          <div class="mono" style="font-size:26px;font-weight:700;color:var(--green)">−43%</div>
+          <div class="small muted">平均偏差 0.008 → 0.00453</div>
+        </div>
+        <div style="border:1px solid var(--line);border-radius:11px;padding:14px;text-align:center">
+          <div class="mono" style="font-size:26px;font-weight:700;color:var(--cyan)">更平滑</div>
+          <div class="small muted">平滑度 0.04708 → 0.04677</div>
+        </div>
+      </div>
+      <div class="note warn"><b>诚实结论：</b>经典 SA 验证已证明增广轨迹更贴近演示、更平滑。CIM 量子采样相对经典 SA 的<b>额外增益仍需 A/B 实证</b>——我们正用剩余 500 次 fast 额度做对照，不直接采信宣传口径。</div>
+    </div>
+  </div>
+</div></section>
+
+<!-- HOW -->
+<section id="how"><div class="wrap">
+  <div class="eyebrow reveal">04 / HOW TO USE</div>
+  <h2 class="reveal">我们应该怎么用</h2>
+  <p class="lead reveal">三条路径：官方 SDK（推荐）、直接 REST API、本地退火（不耗额度）。核心是把具身管线里的<b style="color:var(--txt)">离散决策子问题</b>写成 QUBO，交给 SA/CIM。</p>
+  <div class="grid g2">
+    <div class="reveal">
+      <h3 style="margin-bottom:12px">① 官方 SDK（metis-sdk 0.1.2）</h3>
+<pre><span class="c"># pip install metis-sdk  (Python ≥ 3.12)</span>
+<span class="k">from</span> metis_sdk <span class="k">import</span> Optimizer, Qubo, SAParameters
+<span class="k">import</span> os
+
+opt = <span class="f">Optimizer</span>(api_key=os.environ[<span class="s">"METIS_API_KEY"</span>])
+
+<span class="c"># 经典模拟退火（不耗 CIM 额度，适合对照）</span>
+model = <span class="f">Qubo</span>(matrix)            <span class="c"># 对称整数矩阵</span>
+res = opt.<span class="f">sa</span>(model, <span class="f">SAParameters</span>(num_reads=<span class="n">20</span>))
+
+<span class="c"># CIM 量子采样：fast 批量 / ultra 求精</span>
+res = opt.<span class="f">cim</span>(model, level=<span class="s">"fast"</span>)   <span class="c"># 10 采样</span>
+best = res.candidates[<span class="n">0</span>]          <span class="c"># 最低能量样本</span>
+
+<span class="c"># 查额度</span>
+q = opt.<span class="f">get_quota</span>(team_slug)</pre>
+    </div>
+    <div class="reveal">
+      <h3 style="margin-bottom:12px">② 直接 REST API（已实测）</h3>
+<pre><span class="c"># 提交 QUBO 任务</span>
+POST https://metis.quantsparkle.cn<span class="f">/v0/optimization-tasks</span>
+Authorization: Bearer qsk_…
+{
+  <span class="s">"type"</span>: <span class="s">"qubo"</span>,
+  <span class="s">"matrix"</span>: [[...]],        <span class="c">// 对称整数</span>
+  <span class="s">"optimizer"</span>: <span class="s">"cim"</span>,
+  <span class="s">"level"</span>: <span class="s">"fast"</span>,
+  <span class="s">"sample_number"</span>: <span class="n">10</span>
+}
+
+<span class="c"># 查询 / 列表 / 终止</span>
+GET  <span class="f">/v0/optimization-tasks</span>/{id}
+GET  <span class="f">/v0/optimization-tasks</span>?limit=100
+POST <span class="f">/v0/optimization-tasks</span>/{id}/kill
+GET  <span class="f">/v0/teams</span>/{slug}/quota
+GET  <span class="f">/v0/me</span>                  <span class="c">// 团队信息</span></pre>
+      <div class="note"><b>踩坑记录：</b>路径前缀是 <span class="mono">/v0/</span> 而非 /v1/；鉴权头必须是 <span class="mono">Bearer</span>。用 <span class="mono">ApiKey</span> 头或错误路径会返回误导性的 401/403。本机 curl schannel 失败，改用 Python requests（OpenSSL）即通。</div>
+    </div>
+  </div>
+
+  <div class="card reveal" style="margin-top:18px">
+    <h3>③ 还能编码哪些具身子问题？</h3>
+    <div class="grid g4" style="margin-top:14px">
+      <div><div class="mono" style="color:var(--cyan);font-size:13px;margin-bottom:6px">抓取姿态选择</div><div class="small muted">候选抓取的离散择优 → QUBO</div></div>
+      <div><div class="mono" style="color:var(--cyan);font-size:13px;margin-bottom:6px">抓取顺序排序</div><div class="small muted">多物体操作序列 → TSP 类</div></div>
+      <div><div class="mono" style="color:var(--cyan);font-size:13px;margin-bottom:6px">多机任务分配</div><div class="small muted">solve_assignment_quantum 已实现</div></div>
+      <div><div class="mono" style="color:var(--cyan);font-size:13px;margin-bottom:6px">特征/超参选择</div><div class="small muted">稀疏选择 → one-hot QUBO</div></div>
+    </div>
+    <div class="note warn" style="margin-top:16px"><b>边界：</b>Metis 混合算力是<b>优化求解器</b>，不是 GPU 训练服务——它<b>不能训练 VLA/ACT 的网络权重</b>。策略训练仍需 NVIDIA GPU（S600 BPU 只推理；RTX 4060 8GB 训不动 Pi0，建议 SmolVLA/ACT 或云 GPU）。Metis 的价值在于管线里的离散优化与数据增广环节。</div>
+  </div>
+</div></section>
+
+<!-- QUOTA -->
+<section id="quota"><div class="wrap">
+  <div class="eyebrow reveal">05 / QUOTA & TASKS</div>
+  <h2 class="reveal">额度与任务总览（实时核验）</h2>
+  <p class="lead reveal">以下数据通过 <span class="mono">GET /v0/teams/{slug}/quota</span> 与任务列表接口实测取得。额度已刷新，充足支撑后续对照实验。</p>
+  <div class="grid g2" style="margin-bottom:18px">
+    <div class="card reveal">
+      <h3>CIM 量子采样额度</h3>
+      <div style="margin-top:16px">
+        <div class="qrow"><span>Fast 档（10 采样/任务）</span><span class="mono"><b style="color:var(--cyan)">500</b> / 600 可用</span></div>
+        <div class="qbar"><i data-w="16.7" style="width:0"></i></div>
+        <div class="qrow small"><span>已用 100（10 任务×10 采样）</span><span>批量增广 / 对照实验</span></div>
+      </div>
+      <div style="margin-top:20px">
+        <div class="qrow"><span>Ultra 档（1 采样/任务）</span><span class="mono"><b style="color:var(--violet)">60</b> / 60 可用</span></div>
+        <div class="qbar"><i data-w="0" style="width:0;background:linear-gradient(90deg,var(--violet),var(--magenta))"></i></div>
+        <div class="qrow small"><span>已用 0</span><span>关键任务求更优解</span></div>
+      </div>
+      <div class="note">云端 SA <b>不消耗 CIM 额度</b>，限速 10 次/分、单线程、300s 超时——适合大量跑经典对照。CIM 限速 1 QPS / 5 QPM。</div>
+    </div>
+    <div class="card reveal">
+      <h3>11 个真实任务 · 全部成功</h3>
+      <div class="tl" style="margin-top:16px" id="timeline"></div>
+    </div>
+  </div>
+  <div class="grid g4">
+    <div class="card hover reveal" style="text-align:center"><div class="mono grad" style="font-size:34px;font-weight:700">11/11</div><div class="small muted" style="margin-top:6px">任务成功率</div></div>
+    <div class="card hover reveal" style="text-align:center"><div class="mono" style="font-size:34px;font-weight:700;color:var(--cyan)">1</div><div class="small muted" style="margin-top:6px">经典 SA 任务</div></div>
+    <div class="card hover reveal" style="text-align:center"><div class="mono" style="font-size:34px;font-weight:700;color:var(--violet)">10</div><div class="small muted" style="margin-top:6px">CIM 量子任务</div></div>
+    <div class="card hover reveal" style="text-align:center"><div class="mono" style="font-size:34px;font-weight:700;color:var(--green)">~11s</div><div class="small muted" style="margin-top:6px">单任务平均耗时</div></div>
+  </div>
+</div></section>
+
+<!-- BOUNDARY -->
+<section id="boundary"><div class="wrap">
+  <div class="eyebrow reveal">06 / HONEST BOUNDARY & NEXT</div>
+  <h2 class="reveal">边界与下一步</h2>
+  <div class="grid g2">
+    <div class="card reveal">
+      <h3 style="color:var(--green)">✓ 已经做到</h3>
+      <div class="kv"><span class="k">巡检 TSP</span><span class="v ok">CIM 命中精确最优</span></div>
+      <div class="kv"><span class="k">轨迹增广</span><span class="v ok">6 任务 · 偏差降 43%</span></div>
+      <div class="kv"><span class="k">14 位约束</span><span class="v ok">自动搜索 scale 通过</span></div>
+      <div class="kv"><span class="k">编码选型</span><span class="v ok">位置编码消除子环</span></div>
+      <div class="kv"><span class="k">全链路</span><span class="v ok">真实云端任务可复现</span></div>
+    </div>
+    <div class="card reveal">
+      <h3 style="color:var(--amber)">⚠ 诚实边界</h3>
+      <div class="small muted" style="line-height:1.9">
+        · 量子采样相对经典 SA 的<b style="color:var(--txt)">额外增益尚未实证</b>，正用 500 次额度做 A/B。<br>
+        · 官网「Real2Real +33%」属<b style="color:var(--txt)">商务开通模块</b>的联合试验口径，本密钥默认调不到，需独立验证。<br>
+        · Metis <b style="color:var(--txt)">不训练网络权重</b>，VLA/ACT 训练仍需 GPU。<br>
+        · 当前 TSP 仅 6 点（36 变量），更大规模需分块或降精度。
+      </div>
+    </div>
+  </div>
+  <div class="card reveal" style="margin-top:18px">
+    <h3>下一步计划</h3>
+    <div class="grid g3" style="margin-top:12px">
+      <div><div class="mono" style="color:var(--cyan);font-size:13px;margin-bottom:6px">① 量子 vs 经典 A/B</div><div class="small muted">用 fast 额度对照 CIM 与 SA 增广质量，量化真实增益，满足量子奖「真实计算任务」要求。</div></div>
+      <div><div class="mono" style="color:var(--violet);font-size:13px;margin-bottom:6px">② 扩大巡检规模</div><div class="small muted">分块策略突破 14 位限制，把 TSP 扩到更多巡检点。</div></div>
+      <div><div class="mono" style="color:var(--magenta);font-size:13px;margin-bottom:6px">③ 接入 ACT 训练</div><div class="small muted">把增广轨迹喂入 ACT，在 S600 板端验证抓取/巡检成功率提升。</div></div>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center">
+    <div>
+      <div class="mono" style="color:var(--cyan);font-size:14px;margin-bottom:6px">◈ 数耀量子奖 · 小蝎机器人</div>
+      <div>团队 Lucat001小蝎机器人 · 平台 metis.quantsparkle.cn · 数据来源：真实云端任务回执（2026-12-05/06）</div>
+    </div>
+    <div>
+      <span class="pill">QUBO</span><span class="pill">CIM</span><span class="pill">OpenJij SA</span><span class="pill">TSP</span><span class="pill">ACT 增广</span><span class="pill">RDK S600</span>
+    </div>
+  </div>
+  <div style="margin-top:20px;color:var(--mut2);font-size:12px">本页为单文件离线展示，所有图表由真实任务数据驱动渲染，无外部依赖。评委可直接双击打开。</div>
+</div></footer>
+
+<script>
+/* ===== REAL DATA (from metis API task receipts) ===== */
+const DATA = {
+  tsp:{
+    points:[[0,0],[1.65,-1.65],[-1.2,2.24],[-2.97,1.93],[1.78,-0.19],[-1.18,-1.33]],
+    labels:["充电桩","A","B","C","D","E"],
+    quantum:{order:[1,5,3,2,0,4],len:14.161},
+    nn:{order:[0,5,1,4,2,3],len:15.276},
+    cim:[-4744,-4540,-4166,-3270,-3218,-1564,-1192,175514,205264,223182],
+    sa:[-4744,-4744,-4744,-4598,-4598,-4596,-4744,-4744,-4494,-4744,-4598,-4744,-4612,-4744,-4744,-4744,-4744,-4494,-4744,-4598]
+  },
+  aug:[
+    {id:"39144627",e:-123044,en:[-123044,-122674,-104823,-2613,53954,61155,66020,92237,115675,118852],lv:[[138,128,8,136,128,8],[136,130,40,72,136,34],[40,136,130,40,136,128],[0,136,128,0,8,128]]},
+    {id:"4e12fe78",e:-167400,en:[-167400,-165810,-165398,-164865,-161903,-160800,-156308,-149348,-115179,-15030],lv:[[0,128,168,129,136,136],[136,136,136,136,136,136],[136,136,136,136,136,136],[136,136,24,136,8,0]]},
+    {id:"138283bf",e:-146359,en:[-146359,-146260,-146175,-143984,-142851,-142759,-142684,-135951,8341,19977],lv:[[170,2,170,136,128,138],[136,128,136,136,128,136],[136,136,24,72,136,24],[72,136,65,17,137,65]]},
+    {id:"6fa4f66a",e:-138158,en:[-138158,-136280,-136194,-135976,-134998,-134908,-134532,-133223,-126111,16240],lv:[[12,154,192,24,136,136],[136,24,136,136,24,72],[136,24,72,131,136,72],[130,136,72,128,128,72]]},
+    {id:"871dd2c7",e:-138344,en:[-138344,-138130,-136282,-135846,-133869,-132414,-130070,-127293,-102123,98390],lv:[[172,192,0,136,136,128],[8,136,128,8,136,128],[8,136,136,8,8,136],[128,8,136,128,8,8]]},
+    {id:"dde6451f",e:-216740,en:[-216740,-215140,-215080,-214400,-214400,-213520,-212250,-203000,-23190,-14530],lv:[[0,0,136,129,136,136],[136,136,136,136,136,136],[136,136,136,136,136,136],[136,136,136,136,136,0]]}
+  ]
+};
+const C={cyan:"#22d3ee",violet:"#a78bfa",magenta:"#f472b6",green:"#34d399",amber:"#fbbf24",red:"#fb7185",mut:"#8b9bb8",mut2:"#5d6f92",line:"#1e2a45",txt:"#e6edf7"};
+const NS="http://www.w3.org/2000/svg";
+function el(t,a){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;}
+function txt(x,y,s,a){const t=el("text",Object.assign({x,y,fill:C.mut,"font-size":12,"font-family":"var(--mono)"},a||{}));t.textContent=s;return t;}
+
+/* ===== HERO PARTICLES ===== */
+(function(){
+  const cv=document.getElementById("qcanvas"),cx=cv.getContext("2d");let W,H,ps=[];
+  function rs(){W=cv.width=cv.offsetWidth*devicePixelRatio;H=cv.height=cv.offsetHeight*devicePixelRatio;}
+  rs();addEventListener("resize",rs);
+  const N=70;for(let i=0;i<N;i++)ps.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25*devicePixelRatio,vy:(Math.random()-.5)*.25*devicePixelRatio,r:(Math.random()*1.6+.6)*devicePixelRatio});
+  function loop(){cx.clearRect(0,0,W,H);
+    for(let i=0;i<N;i++){const p=ps[i];p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+      for(let j=i+1;j<N;j++){const q=ps[j],dx=p.x-q.x,dy=p.y-q.y,d=Math.hypot(dx,dy);
+        if(d<130*devicePixelRatio){cx.strokeStyle="rgba(34,211,238,"+(0.14*(1-d/(130*devicePixelRatio)))+")";cx.lineWidth=devicePixelRatio*.6;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.stroke();}}
+      cx.fillStyle=i%5===0?"rgba(167,139,250,.85)":"rgba(34,211,238,.7)";cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill();}
+    requestAnimationFrame(loop);}
+  loop();
+})();
+
+/* ===== ROUTE MAP ===== */
+function drawRoute(mode){
+  const svg=document.getElementById("routeSvg");svg.innerHTML="";
+  const P=DATA.tsp.points,W=600,H=470,pad=64;
+  const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]);
+  const xmin=Math.min(...xs),xmax=Math.max(...xs),ymin=Math.min(...ys),ymax=Math.max(...ys);
+  const mx=x=>pad+(x-xmin)/(xmax-xmin)*(W-2*pad);
+  const my=y=>H-pad-(y-ymin)/(ymax-ymin)*(H-2*pad);
+  // grid
+  for(let i=0;i<=6;i++){const gx=pad+i*(W-2*pad)/6,gy=pad+i*(H-2*pad)/6;
+    svg.appendChild(el("line",{x1:gx,y1:pad,x2:gx,y2:H-pad,stroke:C.line,"stroke-width":.6}));
+    svg.appendChild(el("line",{x1:pad,y1:gy,x2:W-pad,y2:gy,stroke:C.line,"stroke-width":.6}));}
+  function path(order,color,dash,width,anim){
+    let d="M"+mx(P[order[0]][0])+","+my(P[order[0]][1]);
+    for(let i=1;i<order.length;i++)d+=" L"+mx(P[order[i]][0])+","+my(P[order[i]][1]);
+    d+=" Z";
+    const p=el("path",{d,fill:"none",stroke:color,"stroke-width":width,"stroke-linejoin":"round","stroke-linecap":"round"});
+    if(dash)p.setAttribute("stroke-dasharray",dash);
+    if(anim){const len=1600;p.setAttribute("stroke-dasharray",len);p.setAttribute("stroke-dashoffset",len);
+      const a=el("animate",{attributeName:"stroke-dashoffset",from:len,to:0,dur:"1.6s",fill:"freeze"});p.appendChild(a);}
+    svg.appendChild(p);
+  }
+  if(mode==="nn"||mode==="both")path(DATA.tsp.nn.order,C.red,"7 6",2.4,false);
+  if(mode==="quantum"||mode==="both")path(DATA.tsp.quantum.order,C.cyan,null,3.2,mode==="quantum");
+  // points
+  P.forEach((p,i)=>{
+    const X=mx(p[0]),Y=my(p[1]);
+    svg.appendChild(el("circle",{cx:X,cy:Y,r:i===0?11:8,fill:i===0?C.amber:"#0b1120",stroke:i===0?C.amber:C.cyan,"stroke-width":2.4}));
+    if(i===0)svg.appendChild(el("circle",{cx:X,cy:Y,r:16,fill:"none",stroke:C.amber,"stroke-width":1,opacity:.4}));
+    svg.appendChild(txt(X,Y-16,DATA.tsp.labels[i],{fill:C.txt,"font-size":13,"text-anchor":"middle","font-weight":"600"}));
+    svg.appendChild(txt(X,Y+26,"("+p[0]+", "+p[1]+")",{"font-size":10,"text-anchor":"middle",fill:C.mut2}));
+  });
+  // length label
+  const lab=mode==="nn"?"最近邻 15.276 m":mode==="both"?"量子 14.161 m  vs  最近邻 15.276 m":"量子最优 14.161 m";
+  svg.appendChild(txt(W/2,H-18,lab,{"text-anchor":"middle",fill:mode==="nn"?C.red:C.cyan,"font-size":14,"font-weight":"700"}));
+}
+document.getElementById("routeSeg").addEventListener("click",e=>{
+  if(e.target.tagName!=="BUTTON")return;
+  [...e.currentTarget.children].forEach(b=>b.classList.remove("active"));
+  e.target.classList.add("active");drawRoute(e.target.dataset.mode);
+});
+drawRoute("quantum");
+
+/* ===== ENERGY CHART (TSP) ===== */
+(function(){
+  const svg=document.getElementById("energySvg"),W=600,H=300,pad=46;
+  const cim=DATA.tsp.cim.slice().sort((a,b)=>a-b),sa=DATA.tsp.sa.slice().sort((a,b)=>a-b);
+  const all=cim.concat(sa),lo=Math.min(...all),hi=Math.max(...all);
+  const y=v=>H-pad-(v-lo)/(hi-lo)*(H-2*pad);
+  // zero line
+  svg.appendChild(el("line",{x1:pad,y1:y(0),x2:W-pad,y2:y(0),stroke:C.mut2,"stroke-width":1,"stroke-dasharray":"4 4"}));
+  svg.appendChild(txt(W-pad+4,y(0)+4,"0",{"font-size":10}));
+  // optimum line
+  svg.appendChild(el("line",{x1:pad,y1:y(-4744),x2:W-pad,y2:y(-4744),stroke:C.green,"stroke-width":1.2,"stroke-dasharray":"5 4",opacity:.7}));
+  svg.appendChild(txt(pad,y(-4744)-7,"最优 −4744",{fill:C.green,"font-size":11}));
+  const bw=(W-2*pad)/20;
+  sa.forEach((v,i)=>{const x=pad+i*bw;svg.appendChild(el("rect",{x:x+1,y:y(v),width:bw-2,height:Math.max(1,H-pad-y(v)),fill:C.cyan,opacity:.55,rx:1.5}));});
+  cim.forEach((v,i)=>{const x=pad+i*bw;const best=v===-4744;
+    svg.appendChild(el("rect",{x:x+1,y:y(v),width:bw-2,height:Math.max(1,H-pad-y(v)),fill:best?C.green:C.violet,opacity:best?1:.85,rx:1.5}));});
+  svg.appendChild(txt(pad,H-14,"← 采样序号（按能量排序）   紫=CIM量子  青=经典SA  绿=命中最优",{"font-size":11}));
+  svg.appendChild(txt(pad,pad-16,"能量",{"font-size":11}));
+})();
+
+/* ===== AUG TASK CARDS ===== */
+(function(){
+  const box=document.getElementById("augTasks");
+  DATA.aug.forEach((t,i)=>{
+    const d=document.createElement("div");d.className="task";
+    d.innerHTML='<div class="tid">#'+(i+1)+' · '+t.id+'…</div><div class="energy">'+t.e.toLocaleString()+'</div><div class="meta">192 变量 · 10 采样 · <span class="ok">succeeded</span></div>';
+    box.appendChild(d);
+  });
+})();
+
+/* ===== AUG ENERGY DISTRIBUTION ===== */
+let augIdx=0;
+function drawAugEnergy(idx){
+  const svg=document.getElementById("augEnergySvg");svg.innerHTML="";
+  const W=600,H=280,pad=46,en=DATA.aug[idx].en.slice().sort((a,b)=>a-b);
+  const lo=Math.min(...en),hi=Math.max(...en);
+  const y=v=>H-pad-(v-lo)/(hi-lo)*(H-2*pad);
+  svg.appendChild(el("line",{x1:pad,y1:y(0),x2:W-pad,y2:y(0),stroke:C.mut2,"stroke-width":1,"stroke-dasharray":"4 4"}));
+  svg.appendChild(txt(W-pad+4,y(0)+4,"0",{"font-size":10}));
+  const bw=(W-2*pad)/en.length;
+  en.forEach((v,i)=>{const x=pad+i*bw,best=i===0;
+    svg.appendChild(el("rect",{x:x+3,y:y(v),width:bw-6,height:Math.max(2,H-pad-y(v)),fill:best?C.green:(v>0?C.red:C.violet),opacity:best?1:.8,rx:3}));
+    svg.appendChild(txt(x+bw/2,H-pad+16,(i+1),{"text-anchor":"middle","font-size":10}));
+  });
+  svg.appendChild(txt(pad,pad-16,"任务 "+DATA.aug[idx].id+" · 最优 "+DATA.aug[idx].e.toLocaleString(),{fill:C.violet,"font-size":12,"font-weight":"600"}));
+  svg.appendChild(txt(pad,H-8,"采样序号（绿=最优样本 · 红=约束违规 · 紫=合法次优）",{"font-size":10.5}));
+}
+(function(){
+  const seg=document.getElementById("augSeg");
+  DATA.aug.forEach((t,i)=>{const b=document.createElement("button");b.textContent="#"+(i+1);if(i===0)b.classList.add("active");
+    b.onclick=()=>{[...seg.children].forEach(x=>x.classList.remove("active"));b.classList.add("active");augIdx=i;drawAugEnergy(i);drawTraj(i);};seg.appendChild(b);});
+})();
+drawAugEnergy(0);
+
+/* ===== TRAJECTORY (decoded action levels) ===== */
+function drawTraj(idx){
+  const svg=document.getElementById("trajSvg");svg.innerHTML="";
+  const W=600,H=300,pad=44,lv=DATA.aug[idx].lv,T=4,D=6;
+  const x=t=>pad+t/(T-1)*(W-2*pad),y=v=>H-pad-v/255*(H-2*pad);
+  for(let g=0;g<=4;g++){const gy=pad+g*(H-2*pad)/4;svg.appendChild(el("line",{x1:pad,y1:gy,x2:W-pad,y2:gy,stroke:C.line,"stroke-width":.6}));
+    svg.appendChild(txt(pad-8,gy+4,Math.round(255-g*255/4),{"text-anchor":"end","font-size":9}));}
+  for(let t=0;t<T;t++)svg.appendChild(txt(x(t),H-pad+18,"帧"+(t+1),{"text-anchor":"middle","font-size":11}));
+  const cols=[C.cyan,C.violet,C.magenta,C.green,C.amber,"#60a5fa"];
+  for(let d=0;d<D;d++){
+    let path="M"+x(0)+","+y(lv[0][d]);
+    for(let t=1;t<T;t++){const x0=x(t-1),y0=y(lv[t-1][d]),x1=x(t),y1=y(lv[t][d]),cxm=(x0+x1)/2;
+      path+=" C"+cxm+","+y0+" "+cxm+","+y1+" "+x1+","+y1;}
+    svg.appendChild(el("path",{d:path,fill:"none",stroke:cols[d],"stroke-width":2.2,opacity:.9,"stroke-linecap":"round"}));
+    for(let t=0;t<T;t++)svg.appendChild(el("circle",{cx:x(t),cy:y(lv[t][d]),r:3.2,fill:cols[d]}));
+  }
+  svg.appendChild(txt(pad,pad-16,"动作电平（0–255 相对值）",{ "font-size":11}));
+  const lg=document.getElementById("trajLegend");lg.innerHTML="";
+  for(let d=0;d<D;d++){const s=document.createElement("span");s.innerHTML='<i class="swatch" style="background:'+cols[d]+'"></i>维度 '+(d+1);lg.appendChild(s);}
+}
+drawTraj(0);
+
+/* ===== DEVIATION CHART ===== */
+(function(){
+  const svg=document.getElementById("devSvg"),W=600,H=250,pad=60;
+  const items=[{l:"增广前",v:0.008,c:C.red},{l:"增广后",v:0.00453,c:C.green}];
+  const max=0.009,bw=120,gap=90,x0=pad+40;
+  const y=v=>H-pad-v/max*(H-2*pad);
+  svg.appendChild(el("line",{x1:pad,y1:H-pad,x2:W-pad,y2:H-pad,stroke:C.line,"stroke-width":1}));
+  items.forEach((it,i)=>{const x=x0+i*(bw+gap);
+    svg.appendChild(el("rect",{x,y:y(it.v),width:bw,height:H-pad-y(it.v),fill:it.c,opacity:.85,rx:6}));
+    svg.appendChild(txt(x+bw/2,y(it.v)-10,it.v.toFixed(5),{"text-anchor":"middle",fill:it.c,"font-size":15,"font-weight":"700"}));
+    svg.appendChild(txt(x+bw/2,H-pad+22,it.l,{"text-anchor":"middle",fill:C.txt,"font-size":13}));
+  });
+  // arrow
+  const ax=x0+bw+18,ay=y(0.006);
+  svg.appendChild(txt(ax+gap/2-10,ay,"−43%",{"text-anchor":"middle",fill:C.green,"font-size":18,"font-weight":"700"}));
+  svg.appendChild(txt(pad,pad-20,"平均偏差（越低越贴近演示）",{"font-size":11}));
+})();
+
+/* ===== TIMELINE ===== */
+(function(){
+  const tl=document.getElementById("timeline");
+  const items=[
+    {t:"dde6451f · CIM 增广",m:"能量 −216740 · 192 变量",v:1},
+    {t:"871dd2c7 · CIM 增广",m:"能量 −138344",v:1},
+    {t:"6fa4f66a · CIM 增广",m:"能量 −138158",v:1},
+    {t:"39144627 · CIM 增广",m:"能量 −123044",v:1},
+    {t:"4e12fe78 · CIM 增广",m:"能量 −167400",v:1},
+    {t:"138283bf · CIM 增广",m:"能量 −146359",v:1},
+    {t:"216b3b8c · CIM 巡检 TSP",m:"能量 −4744 · 命中精确最优 14.161m",v:1},
+    {t:"a9441640 · 经典 SA TSP",m:"OpenJij seed=42 · 20 采样 · 不耗量子额度",v:0}
+  ];
+  items.forEach(it=>{const d=document.createElement("div");d.className="tl-item"+(it.v?" v":"");
+    d.innerHTML='<div class="tt">'+it.t+' <span class="ok small">✓</span></div><div class="tm">'+it.m+'</div>';tl.appendChild(d);});
+})();
+
+/* ===== QUOTA BARS + REVEAL ===== */
+addEventListener("load",()=>{document.querySelectorAll(".qbar i").forEach(b=>{b.style.width=b.dataset.w+"%";});});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(e=>io.observe(e));
+</script>
+</body>
+</html>

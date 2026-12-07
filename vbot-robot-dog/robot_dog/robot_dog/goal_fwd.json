@@ -1,0 +1,1 @@
+{"source":"robot_dog","input_type":"DagPresetRef","input":{"relative_path":"atom/move_param.json","template_args":[{"name":"task_id","value_json":"\"patrol_fwd_1\""},{"name":"base_action_task","value_json":"\"base_action.MOVE_FORWARD\""},{"name":"distance_m","value_json":"0.3"},{"name":"tts","value_json":"\"confirm\""}]}}

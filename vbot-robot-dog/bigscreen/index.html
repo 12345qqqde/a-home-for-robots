@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Vbot 大监控大屏 · 全实时</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #06090f; color: #cfe3f5;
+    font-family: "Cascadia Mono", "Consolas", "Microsoft YaHei", monospace; overflow: hidden; }
+  #app { display: grid; height: 100vh;
+    grid-template-rows: 54px 1fr 30px; grid-template-columns: 380px 1fr 430px; gap: 8px; padding: 8px; }
+  header { grid-column: 1 / -1; display: flex; align-items: center; gap: 18px;
+    border: 1px solid #17324d; background: linear-gradient(90deg,#0a1522,#0b1a2b 60%,#0a1522);
+    border-radius: 6px; padding: 0 16px; }
+  h1 { font-size: 19px; font-weight: 600; letter-spacing: 2px; color: #7fd8ff; white-space: nowrap; }
+  h1 em { color: #3a6a8a; font-style: normal; font-size: 12px; letter-spacing: 0; margin-left: 10px; }
+  .pills { display: flex; gap: 8px; flex: 1; flex-wrap: nowrap; overflow: hidden; }
+  .pill { font-size: 12px; padding: 3px 10px; border-radius: 20px; border: 1px solid #1e3d5c;
+    background: #0b1a2b; color: #9fc3dd; white-space: nowrap; }
+  .pill b { color: #e8f4ff; font-weight: 600; }
+  .pill.ok { border-color: #1d6b3f; color: #7fe0a4; }
+  .pill.warn { border-color: #7a5a12; color: #f0c76a; }
+  .pill.bad { border-color: #7a1d1d; color: #ff8f8f; }
+  #clock { font-size: 20px; color: #d8ecff; letter-spacing: 1px; }
+  .card { border: 1px solid #17324d; background: #081120; border-radius: 6px;
+    display: flex; flex-direction: column; overflow: hidden; position: relative; }
+  .card > h2 { font-size: 12px; font-weight: 500; color: #5f8fb4; padding: 7px 10px 5px;
+    letter-spacing: 1px; border-bottom: 1px solid #102538; display: flex; justify-content: space-between; }
+  .card > h2 span.sub { color: #2f5a7a; font-size: 11px; }
+  .col { display: grid; gap: 8px; grid-template-rows: 1fr 1fr; min-height: 0; }
+  .col.c1 { grid-template-rows: 1fr 1fr 0.72fr; }
+  .col.c2 { grid-template-rows: 1fr; }
+  .col.c3 { grid-template-rows: 1fr 1fr 1.15fr; }
+  .view { width: 100%; height: 100%; object-fit: contain; display: block; background: #050a12; }
+  canvas { width: 100%; height: 100%; display: block; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; height: 100%; }
+  .imgwrap { position: relative; min-height: 0; background: #050a12; }
+  .imgwrap .tag { position: absolute; left: 6px; top: 4px; font-size: 10px; color: #59d7a0;
+    text-shadow: 0 0 4px #000; letter-spacing: 1px; }
+  .kv { padding: 6px 10px; font-size: 12px; line-height: 1.75; color: #a8c8e2; }
+  .kv b { color: #e9f6ff; font-weight: 600; }
+  .kv .k { color: #4d7a9c; display: inline-block; min-width: 74px; }
+  #log { padding: 6px 10px; font-size: 12px; line-height: 1.6; overflow-y: auto; flex: 1; min-height: 0; }
+  #log .row { margin-bottom: 5px; border-left: 2px solid #1d3a55; padding-left: 7px; }
+  #log .row.llm { border-left-color: #c9a227; }
+  #log .row.sys { border-left-color: #2e6a94; color: #7ea6c4; }
+  #log .row.act { border-left-color: #2f8f5b; }
+  #log .row.safe { border-left-color: #b34242; color: #ff9f9f; }
+  #log .t { color: #35617f; font-size: 10.5px; margin-right: 6px; }
+  #log .r { color: #8fb8d6; font-size: 10.5px; margin-right: 6px; text-transform: uppercase; }
+  footer { grid-column: 1 / -1; display: flex; align-items: center; gap: 22px; padding: 0 14px;
+    border: 1px solid #17324d; border-radius: 6px; background: #081120; font-size: 12px; color: #86a9c4; }
+  footer b { color: #dff1ff; }
+  .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #2f8f5b;
+    margin-right: 5px; box-shadow: 0 0 6px #2f8f5b; }
+  .dot.off { background: #8a3d3d; box-shadow: 0 0 6px #8a3d3d; }
+  .dash { flex: 1; }
+  .cut { position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
+    background: rgba(6,9,15,.78); color: #ff9f9f; font-size: 14px; letter-spacing: 1px;
+    text-align: center; padding: 18px; line-height: 1.8; z-index: 5; }
+  .cut.show { display: flex; }
+  .cut b { color: #ffd166; font-size: 18px; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>VBOT 大监控大屏<em>真机实时 · 无模拟</em></h1>
+    <div class="pills">
+      <span class="pill" id="pDog"><span class="dot off"></span>狗采集 <b>—</b></span>
+      <span class="pill" id="pPatrol">巡逻 <b>—</b></span>
+      <span class="pill" id="pVision">视觉建模 <b>—</b></span>
+      <span class="pill" id="pBat">电池 <b>—</b></span>
+      <span class="pill" id="pPose">位姿 <b>—</b></span>
+      <span class="pill" id="pErr">错误 <b>0</b></span>
+    </div>
+    <div id="clock">--:--:--</div>
+  </header>
+
+  <div class="col c1">
+    <div class="card"><div class="cut" id="cutCam"></div><h2>双目实况 <span class="sub" id="camMeta">官方 /get_jpeg_images</span></h2>
+      <div class="two">
+        <div class="imgwrap"><img class="view" id="imgL" alt="左目"><span class="tag">左目</span></div>
+        <div class="imgwrap"><img class="view" id="imgR" alt="右目"><span class="tag" style="color:#59a7ff">右目</span></div>
+      </div>
+    </div>
+    <div class="card"><div class="cut" id="cutDep"></div><h2>双目深度（SGBM 实时计算） <span class="sub" id="depMeta"></span></h2>
+      <div class="imgwrap" style="height:100%"><img class="view" id="imgD" alt="深度">
+        <span class="tag">Z = fx·B/d  B=0.0695m</span></div>
+    </div>
+    <div class="card"><h2>本体状态 <span class="sub" id="stMeta"></span></h2>
+      <div class="kv" id="kv"></div>
+    </div>
+  </div>
+
+  <div class="col c2">
+    <div class="card"><div class="cut" id="cut3d"></div><h2>环境实景 · 3D（雷达 + 视觉点云 + 轨迹） <span class="sub" id="sceneMeta"></span></h2>
+      <canvas id="c3d"></canvas>
+    </div>
+  </div>
+
+  <div class="col c3">
+    <div class="card"><div class="cut" id="cutOcc"></div><h2>视觉环境建模 · 占据栅格 <span class="sub" id="occMeta"></span></h2>
+      <canvas id="occ"></canvas>
+    </div>
+    <div class="card"><div class="cut" id="cutSec"></div><h2>雷达 8 扇区净空 <span class="sub" id="secMeta"></span></h2>
+      <canvas id="sec"></canvas>
+    </div>
+    <div class="card"><h2>GPT-6.1-sol 决策日志 <span class="sub" id="logMeta"></span></h2>
+      <div id="log"></div>
+    </div>
+  </div>
+
+  <footer>
+    <span><b id="fLidar">0</b> 雷达点</span>
+    <span><b id="fVis">0</b> 视觉点</span>
+    <span>深度有效 <b id="fValid">0%</b></span>
+    <span>雷达对齐误差 <b id="fAlign">—</b></span>
+    <span>视觉 FPS <b id="fFps">0</b></span>
+    <span class="dash"></span>
+    <span>狗数据龄 <b id="fAgeDog">—</b></span>
+    <span>巡逻数据龄 <b id="fAgePatrol">—</b></span>
+    <span>视觉数据龄 <b id="fAgeVis">—</b></span>
+    <span>页面渲染 <b id="fRender">0</b> fps</span>
+  </footer>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+let ST = null;
+let lastT = 0, renderFps = 0, frames = 0;
+
+// ---------------- 3D 场景 ----------------
+function draw3D() {
+  const cv = $('c3d'), ctx = cv.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+  const w = cv.clientWidth, h = cv.clientHeight;
+  if (cv.width !== w * dpr || cv.height !== h * dpr) { cv.width = w * dpr; cv.height = h * dpr; }
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+  const bg = ctx.createLinearGradient(0, 0, 0, h);
+  bg.addColorStop(0, '#060c16'); bg.addColorStop(1, '#04070d');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+
+  const dog = ST && ST.dog || {};
+  const pose = dog.pose || {};
+  const lidar = dog.lidar || [];
+  const vis = (ST && ST.vision && ST.vision.pts3d) || [];
+  const traj = (ST && ST.traj) || [];
+  // 有位姿才画地图系；没位姿就把点云画在机体系（狗=原点朝 +x）并明确标注，绝不冒充地图系。
+  const hasPose = pose.x != null && pose.y != null;
+  const px = hasPose ? pose.x : 0, py = hasPose ? pose.y : 0, yaw = hasPose ? (pose.yaw || 0) : 0;
+  let span = 0;
+  for (const q of vis) span = Math.max(span, Math.hypot(q[0] - px, q[1] - py));
+  for (const q of lidar) span = Math.max(span, Math.hypot(q[0] - px, q[1] - py));
+  const dist = Math.min(9, Math.max(1.8, span * 1.7));
+  const az = yaw + 0.55, el = 0.62;
+  const cx = w / 2, cy = h * 0.56, f = Math.min(w, h) * 1.15;
+  const ca = Math.cos(az), sa = Math.sin(az), ce = Math.cos(el), se = Math.sin(el);
+
+  function proj(wx, wy, wz) {
+    const dx = wx - px, dy = wy - py, dz = wz;
+    const x1 = ca * dx - sa * dy;
+    const y1 = sa * dx + ca * dy;
+    const y2 = ce * y1 - se * dz;
+    const z2 = se * y1 + ce * dz;
+    const dep = y2 + dist;
+    if (dep < 0.5) return null;
+    return [cx + f * x1 / dep, cy - f * z2 / dep, dep];
+  }
+
+  // 地面网格
+  ctx.strokeStyle = 'rgba(30,70,110,.35)'; ctx.lineWidth = 1;
+  for (let g = -6; g <= 6; g += 1) {
+    const a = proj(px + g, py - 6, 0), b = proj(px + g, py + 6, 0);
+    if (a && b) { ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
+    const c = proj(px - 6, py + g, 0), e = proj(px + 6, py + g, 0);
+    if (c && e) { ctx.beginPath(); ctx.moveTo(c[0], c[1]); ctx.lineTo(e[0], e[1]); ctx.stroke(); }
+  }
+
+  if (!hasPose) {
+    ctx.fillStyle = '#ffb26b'; ctx.font = '13px monospace';
+    ctx.fillText('机体系：缺 /odometry 位姿，未建世界系地图', 16, h - 14);
+  }
+
+  // 轨迹
+  if (traj.length > 1) {
+    ctx.strokeStyle = 'rgba(255,190,70,.75)'; ctx.lineWidth = 1.6; ctx.beginPath();
+    let started = false;
+    for (const p of traj) {
+      const q = proj(p[0], p[1], 0);
+      if (!q) continue;
+      if (!started) { ctx.moveTo(q[0], q[1]); started = true; } else ctx.lineTo(q[0], q[1]);
+    }
+    ctx.stroke();
+  }
+
+  // 雷达点（机体系 x 前 y 左 → 世界）
+  const cyw = Math.cos(yaw), syw = Math.sin(yaw);
+  for (const p of lidar) {
+    const wx = px + cyw * p[0] - syw * p[1];
+    const wy = py + syw * p[0] + cyw * p[1];
+    const q = proj(wx, wy, p[2] || 0);
+    if (!q) continue;
+    const s = Math.max(0.7, Math.min(2.4, 2.6 / Math.sqrt(q[2])));
+    ctx.fillStyle = 'rgba(90,230,150,.92)';
+    ctx.fillRect(q[0] - s / 2, q[1] - s / 2, s, s);
+  }
+  // 视觉点（世界）
+  for (const p of vis) {
+    const q = proj(p[0], p[1], p[2] || 0);
+    if (!q) continue;
+    const s = Math.max(0.7, Math.min(2.6, 2.8 / Math.sqrt(q[2])));
+    ctx.fillStyle = 'rgba(90,200,255,.88)';
+    ctx.fillRect(q[0] - s / 2, q[1] - s / 2, s, s);
+  }
+
+  // 狗本体 + 朝向
+  const base = proj(px, py, 0);
+  const head = proj(px + Math.cos(yaw) * 0.55, py + Math.sin(yaw) * 0.55, 0.12);
+  if (base) {
+    ctx.fillStyle = '#ffd166';
+    ctx.beginPath(); ctx.arc(base[0], base[1], 5, 0, 7); ctx.fill();
+    if (head) {
+      ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.moveTo(base[0], base[1]); ctx.lineTo(head[0], head[1]); ctx.stroke();
+    }
+    ctx.fillStyle = 'rgba(200,230,255,.75)'; ctx.font = '11px monospace';
+    ctx.fillText(`(${px.toFixed(2)}, ${py.toFixed(2)}) 雷达 ${lidar.length} · 视觉 ${vis.length * 25}`, base[0] + 10, base[1] + 4);
+  }
+  // 图例
+  ctx.font = '11px monospace';
+  ctx.fillStyle = 'rgba(90,230,150,.9)'; ctx.fillRect(12, 12, 8, 8);
+  ctx.fillStyle = '#9fc3dd'; ctx.fillText('雷达 /lidar_points', 26, 20);
+  ctx.fillStyle = 'rgba(90,200,255,.9)'; ctx.fillRect(12, 28, 8, 8);
+  ctx.fillStyle = '#9fc3dd'; ctx.fillText('视觉 双目深度的世界点', 26, 36);
+  ctx.fillStyle = '#ffd166'; ctx.fillRect(12, 44, 8, 8);
+  ctx.fillStyle = '#9fc3dd'; ctx.fillText('本体位姿 / 轨迹', 26, 52);
+}
+
+// ---------------- 视觉占据栅格 ----------------
+function drawOcc() {
+  const cv = $('occ'), ctx = cv.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+  const w = cv.clientWidth, h = cv.clientHeight;
+  if (cv.width !== w * dpr || cv.height !== h * dpr) { cv.width = w * dpr; cv.height = h * dpr; }
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.fillStyle = '#04080f'; ctx.fillRect(0, 0, w, h);
+  const v = ST && ST.vision || {};
+  const cells = v.cells || [];
+  const pose = (ST && ST.dog && ST.dog.pose) || {};
+  const px = pose.x || 0, py = pose.y || 0, yaw = pose.yaw || 0;
+
+  // 世界坐标 → 画面：以狗为中心，狗朝上
+  const span = 12, s = Math.min(w, h) / span * 0.92;
+  const cx = w / 2, cy = h * 0.58;
+  const cyw = Math.cos(-yaw - Math.PI / 2), syw = Math.sin(-yaw - Math.PI / 2);
+  function toScreen(wx, wy) {
+    const dx = (wx - px) * s, dy = (wy - py) * s;
+    return [cx + cyw * dx - syw * dy, cy - (syw * dx + cyw * dy)];
+  }
+  // 网格底
+  ctx.strokeStyle = 'rgba(24,52,80,.5)'; ctx.lineWidth = 1;
+  for (let r = 0; r <= span; r += 1) {
+    const a = toScreen(px - 6 + r, py - 6), b = toScreen(px - 6 + r, py + 6);
+    ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+  }
+  const res = v.ix0 !== undefined ? 0.15 : 0.15;
+  for (const c of cells) {
+    const wx = (v.ix0 + c[0]) * res + res / 2;
+    const wy = (v.iy0 + c[1]) * res + res / 2;
+    const q = toScreen(wx, wy);
+    const a = Math.min(0.95, 0.18 + c[2] * 0.16);
+    ctx.fillStyle = `rgba(60,170,255,${a})`;
+    const sz = Math.max(1.6, s * res * 0.96);
+    ctx.fillRect(q[0] - sz / 2, q[1] - sz / 2, sz, sz);
+  }
+  // 狗
+  ctx.fillStyle = '#ffd166';
+  ctx.beginPath(); ctx.arc(cx, cy, 4, 0, 7); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,209,102,.8)'; ctx.beginPath();
+  ctx.moveTo(cx, cy - 5); ctx.lineTo(cx, cy - 20); ctx.stroke();
+  ctx.font = '11px monospace'; ctx.fillStyle = '#8fb8d6';
+  ctx.fillText(`视野点云 → 世界栅格 ${v.grid_cells || 0} 格`, 12, 18);
+  ctx.fillStyle = '#41627e';
+  ctx.fillText(`(狗为原点，正上方为狗头方向，范围 ±6m)`, 12, h - 10);
+}
+
+// ---------------- 8 扇区 ----------------
+function drawSec() {
+  const cv = $('sec'), ctx = cv.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+  const w = cv.clientWidth, h = cv.clientHeight;
+  if (cv.width !== w * dpr || cv.height !== h * dpr) { cv.width = w * dpr; cv.height = h * dpr; }
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.fillStyle = '#04080f'; ctx.fillRect(0, 0, w, h);
+  const p = ST && ST.patrol || {};
+  const sec = p.sectors || [];
+  const names = ['正前', '左前', '左', '左后', '正后', '右后', '右', '右前'];
+  const cx = w / 2, cy = h * 0.62, R = Math.min(w, h) * 0.34;
+  const maxR = 4.0;
+  ctx.strokeStyle = 'rgba(28,60,88,.7)';
+  for (const rr of [0.25, 0.5, 0.75, 1]) { ctx.beginPath(); ctx.arc(cx, cy, R * rr, 0, 7); ctx.stroke(); }
+  for (let i = 0; i < 8; i++) {
+    const a0 = -Math.PI / 2 + (i - 0.5) * Math.PI / 4;
+    const a1 = -Math.PI / 2 + (i + 0.5) * Math.PI / 4;
+    const val = sec[i];
+    const ok = typeof val === 'number' && isFinite(val);
+    const col = !ok ? 'rgba(90,30,30,.55)' : val < 0.4 ? 'rgba(190,40,40,.6)'
+      : val < 0.8 ? 'rgba(170,140,30,.55)' : 'rgba(30,120,70,.5)';
+    if (ok) {
+      const rr = Math.max(0.12, Math.min(1, val / maxR)) * R;
+      ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, rr, a0, a1); ctx.closePath(); ctx.fill();
+    } else {
+      ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, R * 0.5, a0, a1); ctx.closePath(); ctx.fill();
+    }
+    const am = (a0 + a1) / 2;
+    ctx.fillStyle = '#8fb8d6'; ctx.font = '10px monospace';
+    ctx.fillText(names[i] + (ok ? ' ' + val.toFixed(2) : ' —'), cx + Math.cos(am) * (R + 4) - 16, cy + Math.sin(am) * (R + 4) + 4);
+  }
+  ctx.fillStyle = '#ffd166'; ctx.beginPath(); ctx.arc(cx, cy, 3, 0, 7); ctx.fill();
+  ctx.fillStyle = '#41627e'; ctx.font = '11px monospace';
+  ctx.fillText('1 圈 = 4m，红<0.4 黄<0.8 绿≥0.8（米）', 10, h - 8);
+}
+
+// ---------------- 状态表 ----------------
+function renderState() {
+  const d = ST && ST.dog || {};
+  const p = ST && ST.patrol || {};
+  const v = ST && ST.vision || {};
+  const pose = d.pose || {};
+  const bms = d.bms || {};
+  const loco = d.locomotion || {};
+  const age = ST && ST.age || {};
+
+  $('clock').textContent = new Date().toLocaleTimeString('zh-CN', { hour12: false });
+
+  // 断流遮罩：age 是「最后一次成功」到现在，超过 3s 一律挂断流，不拿旧数据当实时
+  const staleOf = k => (ST && ST.stale && ST.stale[k]) || age[k] === undefined || age[k] > 3;
+  const lastOf = k => (ST && ST.last_ok && ST.last_ok[k]) || "—";
+  function cut(id, bad, what, key) {
+    const el = $(id); if (!el) return;
+    if (bad) {
+      el.className = "cut show";
+      el.innerHTML = `⚠ ${what} 断流<br><b>${(age[key] ?? 0).toFixed(1)}s</b><br>最后成功 ${lastOf(key)}`;
+    } else el.className = "cut";
+  }
+  const dogBad = staleOf("dog"), imgBad = staleOf("left") || staleOf("right");
+  cut("cutCam", imgBad, "双目图", "left");
+  cut("cutDep", imgBad || staleOf("vision"), "视觉深度", "vision");
+  cut("cut3d", dogBad, "雷达/位姿", "dog");
+  cut("cutOcc", imgBad || staleOf("vision"), "视觉占据", "vision");
+  cut("cutSec", staleOf("patrol"), "巡逻", "patrol");
+
+  const dogOk = age.dog !== undefined && age.dog < 5;
+  const pOk = age.patrol !== undefined && age.patrol < 5;
+  const vOk = age.vision !== undefined && age.vision < 5;
+  $('pDog').className = 'pill ' + (dogOk ? 'ok' : 'bad');
+  $('pDog').innerHTML = `<span class="dot ${dogOk ? '' : 'off'}"></span>狗采集 <b>${dogOk ? age.dog.toFixed(1) + 's' : '断'}</b>`;
+  $('pPatrol').className = 'pill ' + (pOk ? 'ok' : 'bad');
+  $('pPatrol').innerHTML = `巡逻 <b>${p.state || '—'}</b>`;
+  $('pVision').className = 'pill ' + (vOk ? 'ok' : 'bad');
+  $('pVision').innerHTML = `视觉建模 <b>${vOk ? (v.valid_pct || 0) + '% / ' + (v.fps || 0) + 'fps' : '无'}</b>`;
+  $('pBat').className = 'pill ' + ((bms.soc || 0) > 20 ? 'ok' : 'warn');
+  $('pBat').innerHTML = `电池 <b>${bms.soc ?? '—'}%</b>`;
+  $('pPose').className = 'pill';
+  $('pPose').innerHTML = `位姿 <b>${pose.x !== undefined ? pose.x.toFixed(2) + ', ' + pose.y.toFixed(2) : '—'}</b>`;
+  const ne = Object.keys(ST && ST.err || {}).length;
+  $('pErr').className = 'pill ' + (ne ? 'bad' : 'ok');
+  $('pErr').innerHTML = `错误 <b>${ne}</b>`;
+
+  const dogStaleNote = dogBad ? `<span style="color:#ff9f9f">⚠ 采集器断流，以下为最后成功值（${lastOf("dog")}）</span><br>` : "";
+  $('kv').innerHTML = dogStaleNote + [
+    `<span class="k">位姿</span> x <b>${pose.x == null ? '—' : pose.x.toFixed(3)}</b> y <b>${pose.y == null ? '—' : pose.y.toFixed(3)}</b> yaw <b>${pose.yaw == null ? '—' : pose.yaw.toFixed(2)}</b> rad`,
+    `<span class="k">姿态</span> <b>${loco.posture ?? '—'}</b> / 运动 <b>${loco.motion ?? '—'}</b> / 动作 <b>${loco.current_action ?? '—'}</b>`,
+    `<span class="k">电池</span> <b>${bms.soc ?? '—'}%</b> ${bms.voltage_mv ? (bms.voltage_mv / 1000).toFixed(1) + 'V' : ''} ${bms.charging ? '充电中' : ''} 电流 ${bms.current_ma ?? '—'}mA`,
+    `<span class="k">雷达</span> 保留 <b>${d.lidar_meta && d.lidar_meta.kept != null ? d.lidar_meta.kept : '—'}</b> / 原始 <b>${d.lidar_meta && d.lidar_meta.raw_points != null ? d.lidar_meta.raw_points : '—'}</b>`,
+    `<span class="k">感知</span> detections2d <b>${d.detections ? (d.detections || []).length : '—'}</b> 个`,
+    `<span class="k">巡逻</span> <b>${p.state ?? '—'}</b> 步 <b>${p.step ?? 0}</b> 目标 <b>${(p.goal || '—').slice(0, 34)}</b>`,
+    `<span class="k">安全</span> ${(p.last_safety || '—')}`,
+    `<span class="k">视觉</span> 深度 <b>${v.depth_p50 ?? '—'}</b>m / 点 <b>${v.points ?? 0}</b> / 栅格 <b>${v.grid_cells ?? 0}</b>`,
+  ].join('<br>');
+
+  $('fLidar').textContent = (d.lidar || []).length;
+  $('fVis').textContent = v.points || 0;
+  $('fValid').textContent = (v.valid_pct ?? 0) + '%';
+  $('fAlign').textContent = v.align_err_m === null || v.align_err_m === undefined ? '—' : v.align_err_m + 'm';
+  $('fFps').textContent = v.fps || 0;
+  $('fAgeDog').textContent = age.dog === undefined ? '—' : age.dog.toFixed(1) + 's';
+  $('fAgePatrol').textContent = age.patrol === undefined ? '—' : age.patrol.toFixed(1) + 's';
+  $('fAgeVis').textContent = age.vision === undefined ? '—' : age.vision.toFixed(1) + 's';
+  $('fRender').textContent = renderFps;
+
+  $('depMeta').textContent = `有效 ${v.valid_pct ?? 0}% · 中位 ${v.depth_p50 ?? '—'}m · ${v.fps ?? 0}fps` + (v.frame === 'body' ? ' · 机体系' : '');
+  $('occMeta').textContent = v.frame === 'body' ? '缺 /odometry 位姿 · 不做世界系累积' : `${v.grid_cells ?? 0} 格累积`;
+  $('secMeta').textContent = p.state ? `${p.state} · 位移 ${p.displacement || '—'}` : '';
+  $('sceneMeta').textContent = `对齐误差 ${v.align_err_m ?? '—'}m`;
+  const logLast = (p.log || []).slice(-1)[0];
+  const logAge = logLast && logLast.t ? (Date.now() / 1000 - logLast.t) : null;
+  $('logMeta').textContent = `${(p.log || []).length} 条` +
+    (logAge === null ? '' : logAge > 120 ? ` · 最后一条 ${logAge > 3600 ? (logAge/3600).toFixed(1)+'h' : Math.round(logAge/60)+'min'} 前（任务已结束，不是实时决策流）` : ` · 最后 ${logAge.toFixed(0)}s 前`);
+
+  // 日志
+  const log = p.log || [];
+  const el = $('log');
+  el.innerHTML = log.map(m => {
+    const t = new Date((m.t || 0) * 1000).toLocaleTimeString('zh-CN', { hour12: false });
+    const role = m.role || 'sys';
+    const cls = role === 'llm' ? 'llm' : role === 'system' ? 'sys' : role === 'action' ? 'act' : role === 'safety' ? 'safe' : 'sys';
+    return `<div class="row ${cls}"><span class="t">${t}</span><span class="r">${role}</span>${escapeHtml(m.content || '')}</div>`;
+  }).join('');
+  el.scrollTop = el.scrollHeight;
+
+  if (ne) {
+    const e = Object.entries(ST.err).slice(0, 3);
+    el.innerHTML += `<div class="row safe">错误: ${escapeHtml(e.map(x => x[0] + ':' + x[1]).join(' | '))}</div>`;
+  }
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+}
+
+async function tick() {
+  try {
+    const r = await fetch('/api/state', { cache: 'no-store' });
+    ST = await r.json();
+  } catch (e) { }
+  renderState();
+  draw3D(); drawOcc(); drawSec();
+}
+
+async function loop() {
+  await tick();
+  setTimeout(loop, 700);
+}
+
+// 双目按 30fps 刷新（后端 stereo_receiver 已是 30fps，本机回环毫秒级）；
+// 深度图是 SGBM 现算的（2~3fps），单独降低节奏，别让它拖慢双目。
+let imgSeq = 0;
+function imgTick() {
+  const t = Date.now();
+  $('imgL').src = '/api/left.jpg?t=' + t;
+  $('imgR').src = '/api/right.jpg?t=' + t;
+}
+function depthTick() {
+  $('imgD').src = '/api/depth.jpg?t=' + Date.now();
+}
+
+let last = performance.now();
+function raf() {
+  frames++;
+  const now = performance.now();
+  if (now - last > 1000) { renderFps = Math.round(frames * 1000 / (now - last)); frames = 0; last = now; }
+  requestAnimationFrame(raf);
+}
+
+loop(); raf(); imgTick(); depthTick();
+setInterval(imgTick, 33);      // 30fps 双目
+setInterval(depthTick, 700);   // 深度图跟 SGBM 节奏
+window.addEventListener('resize', () => { draw3D(); drawOcc(); drawSec(); });
+</script>
+</body>
+</html>

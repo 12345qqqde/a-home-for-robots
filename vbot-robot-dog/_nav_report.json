@@ -1,0 +1,238 @@
+[
+  {
+    "scenario": "empty",
+    "start": [
+      -2.0,
+      -2.0
+    ],
+    "goal": [
+      2.0,
+      2.0
+    ],
+    "reached": true,
+    "error_m": 0.045,
+    "error_to_snapped_m": 0.045,
+    "attempts": 2,
+    "waypoints": 7,
+    "straight_m": 5.657,
+    "planned_m": 0.646,
+    "actual_m": 5.867,
+    "efficiency": 0.964,
+    "wall_s": 7.17,
+    "map_free": 5184,
+    "map_occ": 592,
+    "map_unknown": 624,
+    "motion_mode": "kinematic",
+    "reason": null,
+    "stats": {
+      "moves": 53,
+      "blocked": 0,
+      "validated": 2,
+      "rejected": 0
+    },
+    "gt_min_clearance_m": 0.807,
+    "gt_penetrations": 0,
+    "map_png": "/tmp/nav_bench/map_empty.png",
+    "scene_png": "/tmp/nav_bench/scene_empty.png",
+    "gif": "/tmp/nav_bench/nav_empty.gif"
+  },
+  {
+    "scenario": "room",
+    "start": [
+      -2.5,
+      -2.2
+    ],
+    "goal": [
+      2.4,
+      2.1
+    ],
+    "reached": true,
+    "error_m": 0.019,
+    "error_to_snapped_m": 0.019,
+    "attempts": 1,
+    "waypoints": 69,
+    "straight_m": 6.519,
+    "planned_m": 7.097,
+    "actual_m": 6.982,
+    "efficiency": 0.934,
+    "wall_s": 8.7,
+    "map_free": 4988,
+    "map_occ": 739,
+    "map_unknown": 673,
+    "motion_mode": "kinematic",
+    "reason": null,
+    "stats": {
+      "moves": 67,
+      "blocked": 0,
+      "validated": 1,
+      "rejected": 0
+    },
+    "gt_min_clearance_m": 0.307,
+    "gt_penetrations": 0,
+    "map_png": "/tmp/nav_bench/map_room.png",
+    "scene_png": "/tmp/nav_bench/scene_room.png",
+    "gif": "/tmp/nav_bench/nav_room.gif"
+  },
+  {
+    "scenario": "corridor",
+    "start": [
+      -3.0,
+      0.0
+    ],
+    "goal": [
+      3.0,
+      -0.2
+    ],
+    "reached": true,
+    "error_m": 0.045,
+    "error_to_snapped_m": 0.045,
+    "attempts": 2,
+    "waypoints": 12,
+    "straight_m": 6.003,
+    "planned_m": 0.88,
+    "actual_m": 6.18,
+    "efficiency": 0.971,
+    "wall_s": 9.69,
+    "map_free": 2342,
+    "map_occ": 594,
+    "map_unknown": 5528,
+    "motion_mode": "kinematic",
+    "reason": null,
+    "stats": {
+      "moves": 76,
+      "blocked": 0,
+      "validated": 2,
+      "rejected": 0
+    },
+    "gt_min_clearance_m": 0.307,
+    "gt_penetrations": 0,
+    "map_png": "/tmp/nav_bench/map_corridor.png",
+    "scene_png": "/tmp/nav_bench/scene_corridor.png",
+    "gif": "/tmp/nav_bench/nav_corridor.gif"
+  },
+  {
+    "scenario": "clutter",
+    "start": [
+      -2.5,
+      -2.3
+    ],
+    "goal": [
+      2.5,
+      2.3
+    ],
+    "reached": true,
+    "error_m": 0.02,
+    "error_to_snapped_m": 0.02,
+    "attempts": 1,
+    "waypoints": 66,
+    "straight_m": 6.794,
+    "planned_m": 7.089,
+    "actual_m": 7.059,
+    "efficiency": 0.962,
+    "wall_s": 8.5,
+    "map_free": 5065,
+    "map_occ": 691,
+    "map_unknown": 644,
+    "motion_mode": "kinematic",
+    "reason": null,
+    "stats": {
+      "moves": 65,
+      "blocked": 0,
+      "validated": 1,
+      "rejected": 0
+    },
+    "gt_min_clearance_m": 0.218,
+    "gt_penetrations": 0,
+    "map_png": "/tmp/nav_bench/map_clutter.png",
+    "scene_png": "/tmp/nav_bench/scene_clutter.png",
+    "gif": "/tmp/nav_bench/nav_clutter.gif"
+  },
+  {
+    "scenario": "slalom",
+    "start": [
+      -3.0,
+      0.0
+    ],
+    "goal": [
+      3.0,
+      0.0
+    ],
+    "reached": true,
+    "error_m": 0.02,
+    "error_to_snapped_m": 0.02,
+    "attempts": 4,
+    "waypoints": 8,
+    "straight_m": 6.0,
+    "planned_m": 0.659,
+    "actual_m": 8.666,
+    "efficiency": 0.692,
+    "wall_s": 12.89,
+    "map_free": 3764,
+    "map_occ": 863,
+    "map_unknown": 3837,
+    "motion_mode": "kinematic",
+    "reason": null,
+    "stats": {
+      "moves": 100,
+      "blocked": 0,
+      "validated": 4,
+      "rejected": 3,
+      "last_reject": {
+        "min_clear": 0.0,
+        "at": 33,
+        "inflate": 0.44,
+        "len": 57,
+        "free_only": false
+      }
+    },
+    "gt_min_clearance_m": 0.307,
+    "gt_penetrations": 0,
+    "map_png": "/tmp/nav_bench/map_slalom.png",
+    "scene_png": "/tmp/nav_bench/scene_slalom.png",
+    "gif": "/tmp/nav_bench/nav_slalom.gif"
+  },
+  {
+    "scenario": "maze",
+    "start": [
+      -2.3,
+      2.3
+    ],
+    "goal": [
+      2.3,
+      -2.3
+    ],
+    "reached": true,
+    "error_m": 0.064,
+    "error_to_snapped_m": 0.064,
+    "attempts": 2,
+    "waypoints": 87,
+    "straight_m": 6.505,
+    "planned_m": 7.808,
+    "actual_m": 12.295,
+    "efficiency": 0.529,
+    "wall_s": 16.77,
+    "map_free": 4883,
+    "map_occ": 893,
+    "map_unknown": 624,
+    "motion_mode": "kinematic",
+    "reason": null,
+    "stats": {
+      "moves": 136,
+      "blocked": 0,
+      "validated": 2,
+      "rejected": 3,
+      "last_reject": {
+        "min_clear": 0.0,
+        "at": 65,
+        "inflate": 0.54,
+        "len": 90,
+        "free_only": false
+      }
+    },
+    "gt_min_clearance_m": 0.241,
+    "gt_penetrations": 0,
+    "map_png": "/tmp/nav_bench/map_maze.png",
+    "scene_png": "/tmp/nav_bench/scene_maze.png",
+    "gif": "/tmp/nav_bench/nav_maze.gif"
+  }
+]

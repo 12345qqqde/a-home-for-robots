@@ -1,0 +1,68 @@
+# All tunables live here. Nodes read them once at startup.
+# Thresholds are starting points, not truths: tune on your own lighting.
+
+camera:
+  color_width: 640
+  color_height: 480
+  color_fps: 30
+  depth_width: 640
+  depth_height: 480
+  depth_fps: 30
+  # Lock exposure after calibration so colour does not drift with ambient light.
+  lock_exposure: true
+  exposure_us: 8000
+  gain: 64.0
+
+depth:
+  # Native depth vs learned depth: per-pixel relative disagreement above this
+  # means we trust the learned reconstruction instead of the raw sensor.
+  consistency_threshold: 0.02
+  temporal_alpha: 0.30          # IIR weight of the new frame
+  temporal_persistence: 3       # frames to keep a value in a hole
+  outlier_std_ratio: 2.0
+  voxel_size: 0.002
+
+block_detector:
+  model: "models/block_yolov8n.onnx"
+  conf_threshold: 0.60
+  nms_threshold: 0.45
+  input_size: 640
+
+block_pose:
+  plane_ransac_threshold: 0.004
+  plane_ransac_iterations: 200
+  cluster_tolerance: 0.015
+  cluster_min_points: 80
+  min_visibility: 0.60          # below this the block is considered occluded
+
+face_gate:
+  detector_model: "models/face_yunet.onnx"
+  recognizer_model: "models/face_sface.onnx"
+  liveness_model: "models/liveness_minifasnet.onnx"
+  similarity_threshold: 0.45
+  liveness_threshold: 0.50
+  min_face_size: 80             # px
+  min_sharpness: 60.0           # Laplacian variance
+  brightness_min: 40.0
+  brightness_max: 220.0
+  vote_window: 5
+  vote_agree: 3
+
+grasp:
+  gripper_max_width: 0.080
+  width_margin: 0.002
+  approach_height: 0.080        # pre-grasp standoff along the approach axis
+  lift_height: 0.100
+  max_candidates: 3
+  reach_limit: 0.600            # m, filter grasps the arm cannot reach
+
+cascade:
+  execute: 0.70
+  retry_capture: 0.50
+  change_view: 0.30
+  abort_after_retries: 3
+
+supervisor:
+  heartbeat_hz: 10.0
+  stale_after: 1.0              # s, a module is stale past this
+  low_confidence_hold: 0.40

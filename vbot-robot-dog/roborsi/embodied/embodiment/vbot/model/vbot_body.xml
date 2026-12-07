@@ -1,0 +1,105 @@
+    <body name="base" pos="0 0 0.4">
+      <freejoint name="base_free"/>
+      <inertial pos="0.00118 0.000376 0.001739" mass="7.85824" fullinertia="0.037035 0.082568 0.09626 -2.2e-05 -0.002161 0.000111"/>
+      <geom name="base_c0" group="2" rgba="0.20 0.22 0.26 1" contype="1" conaffinity="0" pos="0 0 0.004583" euler="0 0 0" type="box" size="0.133329 0.101205 0.068913"/>
+      <geom name="base_c1" group="2" rgba="0.20 0.22 0.26 1" contype="1" conaffinity="0" pos="0.247938 0 0.006492" euler="0 0 0" type="box" size="0.0058255 0.029011 0.029011"/>
+      <geom name="base_c2" group="2" rgba="0.20 0.22 0.26 1" contype="1" conaffinity="0" pos="-0.249278 0 0.006492" euler="0 0 0" type="box" size="0.0058255 0.029011 0.023818"/>
+      <geom name="base_c3" group="2" rgba="0.20 0.22 0.26 1" contype="1" conaffinity="0" pos="0.0832 0.041 -0.0978" euler="0 0 0" type="box" size="0.008 0.008 0.0065"/>
+      <geom name="base_c4" group="2" rgba="0.20 0.22 0.26 1" contype="1" conaffinity="0" pos="0.0832 -0.041 -0.0978" euler="0 0 0" type="box" size="0.008 0.008 0.0065"/>
+      <geom name="base_c5" group="2" rgba="0.20 0.22 0.26 1" contype="1" conaffinity="0" pos="-0.1078 0.041 -0.0978" euler="0 0 0" type="box" size="0.008 0.008 0.0065"/>
+      <geom name="base_c6" group="2" rgba="0.20 0.22 0.26 1" contype="1" conaffinity="0" pos="-0.1078 -0.041 -0.0978" euler="0 0 0" type="box" size="0.008 0.008 0.0065"/>
+      <body name="FR_hip" pos="0.18091 -0.051 0" euler="0 0 0">
+        <joint name="FR_hip_joint" type="hinge" axis="1 0 0" range="-0.73304 0.73304" actuatorfrcrange="-17 17"/>
+        <inertial pos="-0.026879 0.012587 0" mass="0.091104" fullinertia="1.7e-05 5.4e-05 5.6e-05 -1e-05 0 0"/>
+        <geom size="0.001" rgba="0 0 0 0" contype="0" conaffinity="0"/>
+        <body name="FR_thigh" pos="0 -0.0985 0" euler="0 0 0">
+          <joint name="FR_thigh_joint" type="hinge" axis="0 1 0" range="-1.559 3.1298" actuatorfrcrange="-17 17"/>
+          <inertial pos="-0.000395 0.039515 -0.020793" mass="1.45664" fullinertia="0.005831 0.004141 0.002735 -6.5e-05 -0.000184 -0.001293"/>
+          <geom name="FR_thigh_c0" group="2" rgba="0.09 0.09 0.11 1" contype="1" conaffinity="0" pos="-0.029488 -0.000724 -0.10287" euler="0 -0.086216 0" type="box" size="0.0129095 0.013 0.06282"/>
+          <geom name="FR_thigh_c1" group="2" rgba="0.09 0.09 0.11 1" contype="1" conaffinity="0" pos="0 0.02351 -0.000177" euler="4.71239 -0 0" type="cylinder" size="0.044 0.038455"/>
+          <body name="FR_calf" pos="0 0 -0.1985" euler="0 0 0">
+            <joint name="FR_calf_joint" type="hinge" axis="0 1 0" range="-2.6387 -0.7854" actuatorfrcrange="-34 34"/>
+            <inertial pos="0.003589 0 -0.094879" mass="0.1116" fullinertia="0.00065 0.000663 2.1e-05 0 5.5e-05 0"/>
+            <geom name="FR_calf_c0" group="2" rgba="0.15 0.16 0.19 1" contype="1" conaffinity="0" pos="0.00376 0 -0.099894" euler="0 -0.206277 0" type="box" size="0.01 0.009 0.06"/>
+            <geom name="FR_calf_c1" group="2" rgba="0.15 0.16 0.19 1" contype="1" conaffinity="0" pos="-0.005451 0 -0.017378" euler="0 0.013223 0" type="box" size="0.014 0.007644 0.02"/>
+            <body name="FR_foot" pos="0 0 -0.214" euler="0 0 0">
+              <inertial pos="-0.001276 0 -0.002092" mass="0.046" fullinertia="1e-05 9e-06 1.1e-05 0 1e-06 0"/>
+              <geom name="FR_foot_c0" group="2" rgba="0.95 0.55 0.15 1" contype="1" conaffinity="0" pos="0 -0 0" euler="0 0 0" type="sphere" size="0.0225"/>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="FL_hip" pos="0.18091 0.051 0" euler="0 0 0">
+        <joint name="FL_hip_joint" type="hinge" axis="1 0 0" range="-0.73304 0.73304" actuatorfrcrange="-17 17"/>
+        <inertial pos="-0.026879 -0.012587 0" mass="0.091104" fullinertia="1.7e-05 5.4e-05 5.6e-05 1e-05 0 0"/>
+        <geom size="0.001" rgba="0 0 0 0" contype="0" conaffinity="0"/>
+        <body name="FL_thigh" pos="0 0.0985 0" euler="0 0 0">
+          <joint name="FL_thigh_joint" type="hinge" axis="0 1 0" range="-1.559 3.1298" actuatorfrcrange="-17 17"/>
+          <inertial pos="-0.000395 -0.039515 -0.020793" mass="1.45664" fullinertia="0.005831 0.004141 0.002735 6.5e-05 -0.000184 0.001293"/>
+          <geom name="FL_thigh_c0" group="2" rgba="0.09 0.09 0.11 1" contype="1" conaffinity="0" pos="-0.029488 0.000724 -0.10287" euler="0 -0.086216 0" type="box" size="0.0129095 0.013 0.06282"/>
+          <geom name="FL_thigh_c1" group="2" rgba="0.09 0.09 0.11 1" contype="1" conaffinity="0" pos="0 -0.02351 -0.000177" euler="4.71239 -0 0" type="cylinder" size="0.044 0.038455"/>
+          <body name="FL_calf" pos="0 0 -0.1985" euler="0 0 0">
+            <joint name="FL_calf_joint" type="hinge" axis="0 1 0" range="-2.6387 -0.7854" actuatorfrcrange="-34 34"/>
+            <inertial pos="0.003589 0 -0.094879" mass="0.1116" fullinertia="0.00065 0.000663 2.1e-05 0 5.5e-05 0"/>
+            <geom name="FL_calf_c0" group="2" rgba="0.15 0.16 0.19 1" contype="1" conaffinity="0" pos="0.00376 -0 -0.099894" euler="0 -0.206277 0" type="box" size="0.01 0.009 0.06"/>
+            <geom name="FL_calf_c1" group="2" rgba="0.15 0.16 0.19 1" contype="1" conaffinity="0" pos="-0.005451 -0 -0.017378" euler="0 0.013223 0" type="box" size="0.014 0.007644 0.02"/>
+            <body name="FL_foot" pos="0 0 -0.214" euler="0 0 0">
+              <inertial pos="-0.001276 0 -0.002092" mass="0.046" fullinertia="1e-05 9e-06 1.1e-05 0 1e-06 0"/>
+              <geom name="FL_foot_c0" group="2" rgba="0.95 0.55 0.15 1" contype="1" conaffinity="0" pos="0 -0 0" euler="0 0 0" type="sphere" size="0.0225"/>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="RR_hip" pos="-0.18104 -0.051 0" euler="0 0 0">
+        <joint name="RR_hip_joint" type="hinge" axis="1 0 0" range="-0.73304 0.73304" actuatorfrcrange="-17 17"/>
+        <inertial pos="0.026879 0.012587 0" mass="0.091104" fullinertia="1.7e-05 5.4e-05 5.6e-05 1e-05 0 0"/>
+        <geom size="0.001" rgba="0 0 0 0" contype="0" conaffinity="0"/>
+        <body name="RR_thigh" pos="0 -0.0985 0" euler="0 0 0">
+          <joint name="RR_thigh_joint" type="hinge" axis="0 1 0" range="-0.51181 4.177" actuatorfrcrange="-17 17"/>
+          <inertial pos="-0.000395 0.039515 -0.020793" mass="1.45664" fullinertia="0.005831 0.004141 0.002735 -6.5e-05 -0.000184 -0.001293"/>
+          <geom name="RR_thigh_c0" group="2" rgba="0.09 0.09 0.11 1" contype="1" conaffinity="0" pos="-0.029488 -0.000724 -0.10287" euler="0 -0.086216 0" type="box" size="0.0129095 0.013 0.06282"/>
+          <geom name="RR_thigh_c1" group="2" rgba="0.09 0.09 0.11 1" contype="1" conaffinity="0" pos="0 0.02351 -0.000177" euler="4.71239 -0 0" type="cylinder" size="0.044 0.038455"/>
+          <body name="RR_calf" pos="0 0 -0.1985" euler="0 0 0">
+            <joint name="RR_calf_joint" type="hinge" axis="0 1 0" range="-2.6387 -0.7854" actuatorfrcrange="-34 34"/>
+            <inertial pos="0.003589 0 -0.094879" mass="0.1116" fullinertia="0.00065 0.000663 2.1e-05 0 5.5e-05 0"/>
+            <geom name="RR_calf_c0" group="2" rgba="0.15 0.16 0.19 1" contype="1" conaffinity="0" pos="0.00376 0 -0.099894" euler="0 -0.206277 0" type="box" size="0.01 0.009 0.06"/>
+            <geom name="RR_calf_c1" group="2" rgba="0.15 0.16 0.19 1" contype="1" conaffinity="0" pos="-0.005451 0 -0.017378" euler="0 0.013223 0" type="box" size="0.014 0.007644 0.02"/>
+            <body name="RR_foot" pos="0 0 -0.214" euler="0 0 0">
+              <inertial pos="-0.001276 0 -0.002092" mass="0.046" fullinertia="1e-05 9e-06 1.1e-05 0 1e-06 0"/>
+              <geom name="RR_foot_c0" group="2" rgba="0.95 0.55 0.15 1" contype="1" conaffinity="0" pos="0 -0 0" euler="0 0 0" type="sphere" size="0.0225"/>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="RL_hip" pos="-0.18104 0.051 0" euler="0 0 0">
+        <joint name="RL_hip_joint" type="hinge" axis="1 0 0" range="-0.73304 0.73304" actuatorfrcrange="-17 17"/>
+        <inertial pos="0.026879 -0.012587 0" mass="0.091104" fullinertia="1.7e-05 5.4e-05 5.6e-05 -1e-05 0 0"/>
+        <geom size="0.001" rgba="0 0 0 0" contype="0" conaffinity="0"/>
+        <body name="RL_thigh" pos="0 0.0985 0" euler="0 0 0">
+          <joint name="RL_thigh_joint" type="hinge" axis="0 1 0" range="-0.51181 4.177" actuatorfrcrange="-17 17"/>
+          <inertial pos="-0.000395 -0.039515 -0.020793" mass="1.45664" fullinertia="0.005831 0.004141 0.002735 6.5e-05 -0.000184 0.001293"/>
+          <geom name="RL_thigh_c0" group="2" rgba="0.09 0.09 0.11 1" contype="1" conaffinity="0" pos="-0.029488 0.000724 -0.10287" euler="0 -0.086216 0" type="box" size="0.0129095 0.013 0.06282"/>
+          <geom name="RL_thigh_c1" group="2" rgba="0.09 0.09 0.11 1" contype="1" conaffinity="0" pos="0 -0.02351 -0.000177" euler="4.71239 -0 0" type="cylinder" size="0.044 0.038455"/>
+          <body name="RL_calf" pos="0 0 -0.1985" euler="0 0 0">
+            <joint name="RL_calf_joint" type="hinge" axis="0 1 0" range="-2.6387 -0.7854" actuatorfrcrange="-34 34"/>
+            <inertial pos="0.003589 0 -0.094879" mass="0.1116" fullinertia="0.00065 0.000663 2.1e-05 0 5.5e-05 0"/>
+            <geom name="RL_calf_c0" group="2" rgba="0.15 0.16 0.19 1" contype="1" conaffinity="0" pos="0.00376 -0 -0.099894" euler="0 -0.206277 0" type="box" size="0.01 0.009 0.06"/>
+            <geom name="RL_calf_c1" group="2" rgba="0.15 0.16 0.19 1" contype="1" conaffinity="0" pos="-0.005451 -0 -0.017378" euler="0 0.013223 0" type="box" size="0.014 0.007644 0.02"/>
+            <body name="RL_foot" pos="0 0 -0.214" euler="0 0 0">
+              <inertial pos="-0.001276 0 -0.002092" mass="0.046" fullinertia="1e-05 9e-06 1.1e-05 0 1e-06 0"/>
+              <geom name="RL_foot_c0" group="2" rgba="0.95 0.55 0.15 1" contype="1" conaffinity="0" pos="-0 -0 0" euler="0 0 0" type="sphere" size="0.0225"/>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="head_yaw" pos="0.17287 0 0.12752" euler="0 0 0">
+        <joint name="head_yaw_joint" type="hinge" axis="0 0 1" range="-0.69813 0.69813" actuatorfrcrange="-2.94 2.94"/>
+        <inertial pos="0.000463 0.000913 -0.022053" mass="0.081066" fullinertia="8.3e-05 7.4e-05 2.7e-05 0 0 0"/>
+        <geom size="0.001" rgba="0 0 0 0" contype="0" conaffinity="0"/>
+        <body name="head_pitch" pos="0 0 0.028" euler="0 0 0">
+          <joint name="head_pitch_joint" type="hinge" axis="0 1 0" range="-0.5236 0.20944" actuatorfrcrange="-2.94 2.94"/>
+          <inertial pos="0.014588 0.000575 0.014123" mass="1.25639" fullinertia="0.002536 0.003283 0.003909 3.5e-05 7.9e-05 1.2e-05"/>
+          <geom name="head_pitch_c0" group="2" rgba="0.25 0.29 0.36 1" contype="1" conaffinity="0" pos="0 0 0" euler="0 -0 0" type="box" size="0.084602 0.045024 0.041873"/>
+        </body>
+      </body>
+    </body>

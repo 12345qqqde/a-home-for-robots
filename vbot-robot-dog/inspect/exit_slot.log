@@ -1,0 +1,82 @@
+[23:14:21] === exit_slot start ===
+[23:14:21] start yaw=-16.0 tgt=16.0
+[23:14:52] align timeout
+[23:16:28] === exit_slot start ===
+[23:16:28] start yaw=-78.4 tgt=-46.4
+[23:16:28] align yaw=-78.0 err=31.7
+[23:16:29] align yaw=-74.3 err=28.0
+[23:16:30] align yaw=-66.0 err=19.6
+[23:16:30] align yaw=-49.4 err=3.0
+[23:16:31] aligned err=3.0 moved=29.0
+[23:16:31] trav=0.26 fm=1.15 slot=0.77 center=-0.21 yaw=-23.3
+[23:16:32] trav=0.69 fm=1.56 slot=1.75 center=+0.04 yaw=-18.3
+[23:16:33] trav=0.72 fm=0.18 slot=9.90 center=+0.00 yaw=-18.7
+[23:16:34] front stop fm=0.18
+[23:18:20] === exit_slot v2 start ===
+[23:18:26] slot world=128.0 w=9.9 cen=0.0 dep=1.0 yaw=13.023330683323612
+[23:18:27] align yaw=12.9 err=115.1
+[23:18:28] align yaw=13.4 err=114.6
+[23:18:31] align yaw=20.4 err=107.6
+[23:18:33] align yaw=36.6 err=91.4
+[23:18:34] align yaw=38.2 err=89.8
+[23:18:35] align yaw=44.5 err=83.5
+[23:18:35] align yaw=56.5 err=71.5
+[23:18:36] align yaw=70.9 err=57.1
+[23:18:36] align yaw=82.0 err=46.0
+[23:18:37] align yaw=83.0 err=45.0
+[23:18:38] align yaw=82.9 err=45.1
+[23:18:38] align yaw=82.9 err=45.1
+[23:18:39] align yaw=82.8 err=45.2
+[23:18:39] align yaw=82.8 err=45.2
+[23:18:40] align yaw=82.8 err=45.2
+[23:18:40] align yaw=82.9 err=45.1
+[23:18:41] align yaw=82.9 err=45.1
+[23:18:41] align yaw=82.8 err=45.2
+[23:18:42] align yaw=82.9 err=45.1
+[23:18:43] align yaw=82.9 err=45.1
+[23:18:44] align yaw=82.9 err=45.1
+[23:18:44] align yaw=82.4 err=45.6
+[23:18:45] align yaw=82.4 err=45.6
+[23:18:45] align yaw=82.3 err=45.7
+[23:18:46] align yaw=81.8 err=46.2
+[23:18:46] align yaw=81.6 err=46.4
+[23:18:47] align yaw=81.5 err=46.5
+[23:18:48] align yaw=81.4 err=46.6
+[23:18:49] align yaw=81.5 err=46.5
+[23:18:49] align yaw=81.6 err=46.4
+[23:18:50] align yaw=81.7 err=46.3
+[23:18:51] align yaw=81.8 err=46.2
+[23:18:51] align yaw=82.0 err=46.0
+[23:18:52] align yaw=82.3 err=45.7
+[23:18:53] align yaw=82.1 err=45.9
+[23:18:53] align yaw=82.2 err=45.8
+[23:18:54] align yaw=82.3 err=45.7
+[23:18:54] align yaw=82.3 err=45.7
+[23:18:55] align yaw=82.0 err=46.0
+[23:18:56] align yaw=81.8 err=46.2
+[23:18:56] align yaw=81.7 err=46.3
+[23:18:58] align yaw=81.7 err=46.3
+[23:18:59] align yaw=81.6 err=46.4
+[23:18:59] align yaw=81.9 err=46.1
+[23:19:00] align yaw=81.8 err=46.2
+[23:19:00] align yaw=81.9 err=46.1
+[23:19:01] align yaw=82.0 err=46.0
+[23:19:02] align yaw=81.9 err=46.1
+[23:19:02] align yaw=81.7 err=46.3
+[23:19:03] align yaw=82.1 err=45.9
+[23:19:03] align yaw=82.1 err=45.9
+[23:19:04] align yaw=82.2 err=45.8
+[23:19:05] align yaw=82.1 err=45.9
+[23:19:05] align yaw=82.5 err=45.5
+[23:19:07] align yaw=82.2 err=45.8
+[23:19:09] align yaw=81.9 err=46.1
+[23:19:09] align yaw=82.0 err=46.0
+[23:19:10] align yaw=82.1 err=45.9
+[23:19:11] align yaw=82.2 err=45.8
+[23:19:11] align yaw=81.7 err=46.3
+[23:19:12] align yaw=81.7 err=46.3
+[23:19:13] align yaw=81.9 err=46.1
+[23:19:14] align yaw=82.2 err=45.8
+[23:19:15] align yaw=82.1 err=45.9
+[23:19:16] align yaw=81.7 err=46.3
+[23:19:17] align timeout

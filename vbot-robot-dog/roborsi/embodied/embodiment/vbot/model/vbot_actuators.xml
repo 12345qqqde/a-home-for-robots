@@ -1,0 +1,16 @@
+  <actuator>
+    <position name="act_FR_hip_joint" joint="FR_hip_joint" kp="40" kv="2" forcerange="-17 17"/>
+    <position name="act_FR_thigh_joint" joint="FR_thigh_joint" kp="40" kv="2" forcerange="-17 17"/>
+    <position name="act_FR_calf_joint" joint="FR_calf_joint" kp="40" kv="2" forcerange="-34 34"/>
+    <position name="act_FL_hip_joint" joint="FL_hip_joint" kp="40" kv="2" forcerange="-17 17"/>
+    <position name="act_FL_thigh_joint" joint="FL_thigh_joint" kp="40" kv="2" forcerange="-17 17"/>
+    <position name="act_FL_calf_joint" joint="FL_calf_joint" kp="40" kv="2" forcerange="-34 34"/>
+    <position name="act_RR_hip_joint" joint="RR_hip_joint" kp="40" kv="2" forcerange="-17 17"/>
+    <position name="act_RR_thigh_joint" joint="RR_thigh_joint" kp="40" kv="2" forcerange="-17 17"/>
+    <position name="act_RR_calf_joint" joint="RR_calf_joint" kp="40" kv="2" forcerange="-34 34"/>
+    <position name="act_RL_hip_joint" joint="RL_hip_joint" kp="40" kv="2" forcerange="-17 17"/>
+    <position name="act_RL_thigh_joint" joint="RL_thigh_joint" kp="40" kv="2" forcerange="-17 17"/>
+    <position name="act_RL_calf_joint" joint="RL_calf_joint" kp="40" kv="2" forcerange="-34 34"/>
+    <position name="act_head_yaw_joint" joint="head_yaw_joint" kp="40" kv="2" forcerange="-2.94 2.94"/>
+    <position name="act_head_pitch_joint" joint="head_pitch_joint" kp="40" kv="2" forcerange="-2.94 2.94"/>
+  </actuator>

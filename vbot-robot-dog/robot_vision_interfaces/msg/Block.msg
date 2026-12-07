@@ -1,0 +1,11 @@
+std_msgs/Header header
+string id
+int32 class_id
+string class_name
+float32[4] bbox
+float32 confidence
+geometry_msgs/Point centroid
+geometry_msgs/Vector3 size
+float32 yaw
+bool graspable
+float32 visibility
