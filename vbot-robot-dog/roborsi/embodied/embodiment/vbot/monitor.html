@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Vbot 控制面板 · 机器狗本体 / 3D 点云 / 双目 / GPT-6.1-sol / 感知 / 急停</title>
+<style>
+  :root { --bg:#080b10; --panel:#121821; --line:#1f2733; --txt:#e2e8f2; --dim:#7f8ea3;
+          --ok:#35d08a; --warn:#f5a623; --err:#ff4d4d; --acc:#4c9aff; --ray:#3fb6ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--txt); overflow:hidden;
+         font:12.5px/1.5 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; }
+  header { display:flex; align-items:center; gap:8px; padding:7px 12px;
+           background:var(--panel); border-bottom:1px solid var(--line); }
+  header h1 { margin:0 8px 0 0; font-size:14px; font-weight:600; }
+  .chip { padding:2px 9px; border-radius:10px; font-size:11.5px; border:1px solid var(--line); }
+  .chip.ok{color:var(--ok);border-color:#1b5a40} .chip.warn{color:var(--warn);border-color:#6b4a12}
+  .chip.err{color:var(--err);border-color:#6b2222;background:#2a0f0f} .chip.acc{color:var(--acc);border-color:#1f3f6b}
+  .grow{flex:1}
+  button { background:#1f6feb; color:#fff; border:0; border-radius:5px; padding:5px 11px;
+           cursor:pointer; font-size:12px; }
+  button:hover{background:#2b7bf5}
+  button.ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+  #estop { background:#d92b2b; font-weight:700; padding:6px 16px; font-size:13px;
+           box-shadow:0 0 0 2px #5a1515 inset; }
+  #estop:hover{background:#f03838}
+  #estop.on { background:#ff0000; animation:blink .7s infinite; }
+  @keyframes blink { 50% { opacity:.55 } }
+  select,input { background:#0c1118; color:var(--txt); border:1px solid var(--line);
+                 border-radius:5px; padding:4px 7px; font-size:12px; }
+  .wrap { display:grid; grid-template-columns: 1.45fr 1fr 380px; gap:9px; padding:9px;
+          height:calc(100vh - 46px); }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:8px;
+          overflow:hidden; display:flex; flex-direction:column; min-height:0; }
+  .card>h2 { margin:0; padding:6px 10px; font-size:11.5px; font-weight:600; color:var(--dim);
+             border-bottom:1px solid var(--line); display:flex; align-items:center; gap:6px; }
+  .card>h2 .r{margin-left:auto;font-weight:400;font-size:10.5px}
+  .card>.body { padding:8px 10px; overflow:auto; flex:1; min-height:0; }
+  .col { display:grid; gap:9px; min-height:0; }
+  .cL { grid-template-rows: 1.25fr 1fr; }
+  .cM { grid-template-rows: 1fr 1fr 200px 170px 150px; }
+  .cR { grid-template-rows: 1fr 240px; }
+  .stage { position:relative; flex:1; min-height:0; }
+  canvas { width:100%; height:100%; display:block; cursor:grab; }
+  canvas:active{cursor:grabbing}
+  .hint { position:absolute; left:8px; bottom:8px; font-size:10.5px; color:var(--dim);
+          background:rgba(8,11,16,.85); border:1px solid var(--line); border-radius:5px; padding:4px 7px; }
+  .cbar { position:absolute; right:8px; bottom:8px; font-size:10.5px; color:var(--dim);
+          background:rgba(8,11,16,.85); border:1px solid var(--line); border-radius:5px; padding:4px 7px; }
+  .grad { height:8px; width:120px; border-radius:4px; margin:3px 0 2px;
+          background:linear-gradient(90deg,#2b6cff,#35d08a,#f5d623,#ff4d4d); }
+  img.view { width:100%; height:100%; object-fit:contain; background:#05070a; display:block; }
+  .kv { display:grid; grid-template-columns:1fr auto; gap:2px 10px; font-variant-numeric:tabular-nums; }
+  .kv span:nth-child(odd){color:var(--dim)}
+  .sector { display:grid; grid-template-columns:48px 1fr 44px; gap:6px; align-items:center; margin:2px 0; }
+  .bar { height:9px; background:#0c1118; border-radius:5px; overflow:hidden; }
+  .bar>i { display:block; height:100%; background:var(--ray); }
+  .chat { display:flex; flex-direction:column; gap:8px; }
+  .msg { max-width:92%; padding:6px 9px; border-radius:9px; line-height:1.5; }
+  .msg .who { font-size:10.5px; color:var(--dim); margin-bottom:2px; }
+  .msg.you { align-self:flex-end; background:#16325c; border:1px solid #244a82; }
+  .msg.gpt { align-self:flex-start; background:#141d2b; border:1px solid #24344c; }
+  .msg.tool { align-self:flex-start; background:#0f1c17; border:1px solid #1d3a2c; font-size:11.5px; }
+  .msg.tool.bad { background:#211111; border-color:#4a1d1d; }
+  .msg.sys { align-self:center; background:#1c1a10; border:1px solid #4a3d12; font-size:11.5px; color:#f5d68a; }
+  .msg pre { margin:3px 0 0; font:10.5px/1.4 Consolas,monospace; color:#a9b8cc;
+             white-space:pre-wrap; word-break:break-all; }
+  .wp { display:flex; gap:5px; align-items:center; margin:3px 0; }
+  .wp b { color:#b98cff; min-width:46px; }
+  .tag { padding:1px 6px; border-radius:8px; background:#0c1118; border:1px solid var(--line); font-size:10.5px; }
+  .pose { position:absolute; left:8px; top:8px; background:rgba(8,11,16,.88);
+          border:1px solid var(--line); border-radius:6px; padding:6px 9px; font-size:11.5px;
+          font-variant-numeric:tabular-nums; }
+  .pose b { color:#fff; font-size:14px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Vbot 控制面板</h1>
+  <span class="chip acc" id="phase">阶段 —</span>
+  <span class="chip" id="llm">GPT-6.1-sol —</span>
+  <span class="chip" id="estopchip">急停 正常</span>
+  <span class="grow"></span>
+  <select id="scn"></select>
+  <input id="gx" size="4" placeholder="x"><input id="gy" size="4" placeholder="y">
+  <button id="go">导航</button>
+  <input id="wpname" size="5" placeholder="名字">
+  <button id="savewp" class="ghost">记住此处</button>
+  <button id="act_emo" class="ghost">开心</button>
+  <button id="act_say" class="ghost">说话</button>
+  <button id="splatbtn" class="ghost">点云：高斯光斑</button>
+  <button id="estop">🛑 急停</button>
+</header>
+
+<div class="wrap">
+  <!-- 左：机器狗本体（主） + 3D 点云 -->
+  <div class="col cL">
+    <div class="card">
+      <h2>机器狗本体 · 物理仿真（贴身跟拍，看腿和姿态怎么动）</h2>
+      <div class="stage">
+        <img class="view" id="dog" alt="机器狗本体">
+        <div class="pose" id="pose">—</div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>3D 激光雷达点云（16 线环形）· 机器人 3D 位置
+        <span class="r">拖拽旋转 / 滚轮缩放</span></h2>
+      <div class="stage">
+        <canvas id="p3d"></canvas>
+        <div class="hint">蓝→绿→黄→红 = 距离由近到远　|　白框 = 机器狗　|　蓝线 = A* 路径　|　橙线 = 轨迹</div>
+        <div class="cbar"><div>距离 0 → 6 m</div><div class="grad"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 中：双目 + 俯视 + 感知 -->
+  <div class="col cM">
+    <div class="card">
+      <h2>机载双目（左 / 右目）</h2>
+      <img class="view" id="stereo" alt="双目">
+    </div>
+    <div class="card">
+      <h2>俯视 · 占据栅格 / 路径 / 轨迹 / 航点</h2>
+      <div class="stage"><canvas id="map"></canvas></div>
+    </div>
+    <div class="card">
+      <h2>高斯泼溅渲染（Mali OpenCL 实时光栅化）
+        <span class="r" id="gsinfo">—</span></h2>
+      <div class="stage"><img class="view" id="gsimg" alt="高斯渲染"></div>
+    </div>
+    <div class="card">
+      <h2>高斯环境建模 · 激光雷达占据概率体 / 双目视差深度</h2>
+      <div class="stage" style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+        <div style="position:relative"><canvas id="gauss"></canvas>
+          <div class="hint" style="left:6px;bottom:6px">激光雷达 · 高斯占据概率</div></div>
+        <div style="position:relative"><canvas id="depth"></canvas>
+          <div class="hint" style="left:6px;bottom:6px">双目 · 视差深度</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>感知 · 激光雷达 5 扇区 / 最近障碍</h2>
+      <div class="body">
+        <div id="sectors"></div>
+        <div class="kv" id="kv" style="margin-top:6px"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 右：GPT 对话 + 长期记忆 -->
+  <div class="col cR">
+    <div class="card">
+      <h2>与 GPT-6.1-sol 的操作对话</h2>
+      <div class="body"><div class="chat" id="chat"></div></div>
+    </div>
+    <div class="card">
+      <h2>长期记忆（SQLite 持久化）</h2>
+      <div class="body">
+        <div class="kv" id="mem"></div>
+        <div style="margin-top:6px;color:var(--dim)">命名航点（点对点）：</div>
+        <div id="wps"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+let SC=null;
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+// ---------- 3D 相机 ----------
+const cam = { yaw:-0.6, pitch:0.55, dist:7.5, focal:520, ox:0, oy:0, oz:0, auto:true };
+function proj(x,y,z,cv){
+  const dx=x-cam.ox, dy=y-cam.oy, dz=z-cam.oz;
+  const c=Math.cos(cam.yaw), s=Math.sin(cam.yaw);
+  const x1=dx*c+dy*s, y1=-dx*s+dy*c, z1=dz;
+  const cp=Math.cos(cam.pitch), sp=Math.sin(cam.pitch);
+  const y2=y1*cp-z1*sp, z2=y1*sp+z1*cp;
+  const d=cam.dist+y2;
+  if(d<0.15) return null;
+  const f=cam.focal/d;
+  return [cv.width/2+x1*f, cv.height/2-z2*f, d];
+}
+function colorByDist(d,maxd){
+  const t=Math.max(0,Math.min(1,d/maxd));
+  const st=[[43,108,255],[53,208,138],[245,214,35],[255,77,77]];
+  const i=Math.min(2,Math.floor(t*3)), f=t*3-i, a=st[i], b=st[i+1];
+  return `rgb(${Math.round(a[0]+(b[0]-a[0])*f)},${Math.round(a[1]+(b[1]-a[1])*f)},${Math.round(a[2]+(b[2]-a[2])*f)})`;
+}
+// ---------- 高斯光斑 sprite（按距离分桶预渲染，避免逐点建渐变）----------
+let splat = true;
+const _sp = {};
+function gaussSprite(d,maxd){
+  const t=Math.max(0,Math.min(1,d/maxd));
+  const b=Math.round(t*24);
+  if(_sp[b]) return _sp[b];
+  const S=64, c=document.createElement('canvas'); c.width=S; c.height=S;
+  const g=c.getContext('2d');
+  const col=colorByDist(t*maxd,maxd);
+  const m=col.match(/\d+/g).map(Number);
+  const gr=g.createRadialGradient(S/2,S/2,0,S/2,S/2,S/2);
+  gr.addColorStop(0,   `rgba(${m[0]},${m[1]},${m[2]},1)`);
+  gr.addColorStop(0.35,`rgba(${m[0]},${m[1]},${m[2]},0.55)`);
+  gr.addColorStop(0.7, `rgba(${m[0]},${m[1]},${m[2]},0.14)`);
+  gr.addColorStop(1,   `rgba(${m[0]},${m[1]},${m[2]},0)`);
+  g.fillStyle=gr; g.fillRect(0,0,S,S);
+  _sp[b]=c; return c;
+}
+
+function fit(cv){const W=cv.clientWidth,H=cv.clientHeight;
+  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;} return [W,H];}
+
+function draw3D(){
+  const cv=$('p3d'), ctx=cv.getContext('2d'); fit(cv);
+  ctx.fillStyle='#05070a'; ctx.fillRect(0,0,cv.width,cv.height);
+  if(!SC) return;
+  if(SC.pose){ cam.ox=SC.pose.x; cam.oy=SC.pose.y; cam.oz=0; }
+  ctx.strokeStyle='rgba(70,90,120,.28)'; ctx.lineWidth=1;
+  const R=6;
+  for(let i=-R;i<=R;i++){
+    let a=proj(cam.ox+i,cam.oy-R,0,cv), b=proj(cam.ox+i,cam.oy+R,0,cv);
+    if(a&&b){ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();}
+    a=proj(cam.ox-R,cam.oy+i,0,cv); b=proj(cam.ox+R,cam.oy+i,0,cv);
+    if(a&&b){ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();}
+  }
+  const cloud=SC.cloud||[], maxd=6.0;
+  if(splat){
+    // 高斯光斑：预渲染的径向渐变 sprite + 叠加混合
+    // 视觉上就是那种柔和发光的环形点云；每点按距离着色、按深度缩放
+    ctx.globalCompositeOperation='lighter';
+    for(let i=0;i<cloud.length;i++){
+      const p=cloud[i], q=proj(p[0],p[1],p[2],cv);
+      if(!q) continue;
+      const sz=Math.max(3, 16/q[2]*1.5);
+      const sp=gaussSprite(p[3],maxd);
+      ctx.globalAlpha=Math.min(0.85, 0.22+1.6/q[2]);
+      ctx.drawImage(sp, q[0]-sz/2, q[1]-sz/2, sz, sz);
+    }
+    ctx.globalCompositeOperation='source-over';
+  } else {
+    for(let i=0;i<cloud.length;i++){
+      const p=cloud[i], q=proj(p[0],p[1],p[2],cv);
+      if(!q) continue;
+      const sz=Math.max(1.4, 5.5/q[2]*1.6);
+      ctx.fillStyle=colorByDist(p[3],maxd);
+      ctx.globalAlpha=Math.min(1, 0.55+2.2/q[2]);
+      ctx.fillRect(q[0]-sz/2,q[1]-sz/2,sz,sz);
+    }
+  }
+  ctx.globalAlpha=1;
+  const poly=(pts,z,col,lw)=>{ if(!pts||pts.length<2) return;
+    ctx.strokeStyle=col; ctx.lineWidth=lw; ctx.beginPath(); let st=false;
+    pts.forEach(p=>{const q=proj(p[0],p[1],z,cv); if(!q)return;
+      if(!st){ctx.moveTo(q[0],q[1]);st=true;} else ctx.lineTo(q[0],q[1]);});
+    ctx.stroke(); };
+  poly(SC.plan,0.04,'#4c9aff',2.5);
+  poly(SC.traj,0.05,'#f5a623',3);
+  const mark=(x,y,c,r)=>{const q=proj(x,y,0.05,cv); if(!q)return;
+    ctx.fillStyle=c; ctx.beginPath(); ctx.arc(q[0],q[1],r,0,7); ctx.fill();
+    ctx.strokeStyle='#fff'; ctx.lineWidth=1; ctx.stroke();};
+  if(SC.start) mark(SC.start[0],SC.start[1],'#35d08a',6);
+  if(SC.goal)  mark(SC.goal[0],SC.goal[1],'#ff4d4d',7);
+  if(SC.pose){
+    const yaw=SC.pose.yaw, c=Math.cos(yaw), s=Math.sin(yaw);
+    const L=0.19, Wd=0.13, Hh=0.30;
+    const corner=(lx,ly,z)=>proj(SC.pose.x+lx*c-ly*s, SC.pose.y+lx*s+ly*c, z, cv);
+    const pts=[[L,Wd,0],[L,-Wd,0],[-L,-Wd,0],[-L,Wd,0],[L,Wd,Hh],[L,-Wd,Hh],[-L,-Wd,Hh],[-L,Wd,Hh]];
+    const P=pts.map(p=>corner(p[0],p[1],p[2]));
+    ctx.strokeStyle='#fff'; ctx.lineWidth=1.6;
+    [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]].forEach(([a,b])=>{
+      if(P[a]&&P[b]){ctx.beginPath();ctx.moveTo(P[a][0],P[a][1]);ctx.lineTo(P[b][0],P[b][1]);ctx.stroke();}});
+    const h1=corner(L,0,Hh), h2=corner(L+0.16,0,Hh);
+    if(h1&&h2){ctx.strokeStyle='#4c9aff';ctx.lineWidth=3;
+      ctx.beginPath();ctx.moveTo(h1[0],h1[1]);ctx.lineTo(h2[0],h2[1]);ctx.stroke();}
+  }
+  ctx.fillStyle=SC.estop?'#ff4d4d':'#7f8ea3'; ctx.font='12px sans-serif';
+  ctx.fillText(SC.estop?'🛑 急停中':('点云 '+cloud.length+' 点'), 10, 18);
+}
+(function(){
+  const cv=$('p3d'); let drag=false, lx=0, ly=0;
+  cv.addEventListener('mousedown',e=>{drag=true;cam.auto=false;lx=e.clientX;ly=e.clientY;});
+  window.addEventListener('mouseup',()=>drag=false);
+  window.addEventListener('mousemove',e=>{ if(!drag)return;
+    cam.yaw+=(e.clientX-lx)*0.008;
+    cam.pitch=Math.max(0.05,Math.min(1.45,cam.pitch+(e.clientY-ly)*0.006));
+    lx=e.clientX; ly=e.clientY; });
+  cv.addEventListener('wheel',e=>{e.preventDefault();
+    cam.dist=Math.max(2,Math.min(20,cam.dist*(e.deltaY>0?1.1:0.9)));},{passive:false});
+})();
+
+function w2c(s,x,y,cv){const g=s.grid_meta; if(!g||!g.nx)return[0,0];
+  const sx=cv.width/g.nx, sy=cv.height/g.ny;
+  return [(x-g.x_min)/g.res*sx, cv.height-(y-g.y_min)/g.res*sy];}
+
+function drawMap(){
+  const cv=$('map'), ctx=cv.getContext('2d'); fit(cv);
+  ctx.fillStyle='#05070a'; ctx.fillRect(0,0,cv.width,cv.height);
+  if(!SC) return;
+  const g=SC.grid, gm=SC.grid_meta;
+  if(g&&gm&&gm.nx){
+    const img=ctx.createImageData(gm.nx,gm.ny);
+    for(let r=0;r<gm.ny;r++) for(let c=0;c<gm.nx;c++){
+      const v=g[r][c], i=((gm.ny-1-r)*gm.nx+c)*4;
+      let R=52,G=60,B=74; if(v===1){R=20;G=25;B=33;} else if(v===2){R=9;G=11;B=16;}
+      img.data[i]=R;img.data[i+1]=G;img.data[i+2]=B;img.data[i+3]=255;
+    }
+    const t=document.createElement('canvas'); t.width=gm.nx; t.height=gm.ny;
+    t.getContext('2d').putImageData(img,0,0);
+    ctx.imageSmoothingEnabled=false; ctx.drawImage(t,0,0,cv.width,cv.height);
+  }
+  ctx.strokeStyle='#ff4d4d'; ctx.lineWidth=1.5;
+  (SC.obstacles||[]).forEach(o=>{const [k,x,y,sx,sy]=o;
+    const [x0,y0]=w2c(SC,x-sx,y+sy,cv),[x1,y1]=w2c(SC,x+sx,y-sy,cv);
+    if(k==='box') ctx.strokeRect(x0,y0,x1-x0,y1-y0);
+    else {ctx.beginPath();ctx.ellipse((x0+x1)/2,(y0+y1)/2,Math.abs(x1-x0)/2,Math.abs(y1-y0)/2,0,0,7);ctx.stroke();}});
+  if(SC.plan&&SC.plan.length>1){ctx.strokeStyle='#4c9aff';ctx.lineWidth=2.5;ctx.beginPath();
+    SC.plan.forEach((p,i)=>{const[x,y]=w2c(SC,p[0],p[1],cv);i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();}
+  if(SC.traj&&SC.traj.length>1){ctx.strokeStyle='#f5a623';ctx.lineWidth=3;ctx.beginPath();
+    SC.traj.forEach((p,i)=>{const[x,y]=w2c(SC,p[0],p[1],cv);i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();}
+  const named=(SC.memory&&SC.memory.named)||{}; ctx.font='11px sans-serif';
+  Object.keys(named).forEach(n=>{const[x,y]=w2c(SC,named[n].x,named[n].y,cv);
+    ctx.fillStyle='#b98cff';ctx.beginPath();ctx.arc(x,y,5,0,7);ctx.fill();
+    ctx.fillStyle='#e6dcff';ctx.fillText(n,x+7,y+4);});
+  const dot=(x,y,c,r)=>{const[a,b]=w2c(SC,x,y,cv);ctx.fillStyle=c;ctx.beginPath();ctx.arc(a,b,r,0,7);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1;ctx.stroke();};
+  if(SC.start) dot(SC.start[0],SC.start[1],'#35d08a',6);
+  if(SC.goal) dot(SC.goal[0],SC.goal[1],'#ff4d4d',6);
+  if(SC.pose){const[a,b]=w2c(SC,SC.pose.x,SC.pose.y,cv);
+    ctx.save();ctx.translate(a,b);ctx.rotate(-SC.pose.yaw);
+    ctx.fillStyle='#fff';ctx.fillRect(-9,-6,18,12);ctx.fillStyle='#4c9aff';ctx.fillRect(4,-2,6,4);ctx.restore();}
+}
+
+function drawGauss(){
+  const cv=$('gauss'), ctx=cv.getContext('2d'); fit(cv);
+  ctx.fillStyle='#05070a'; ctx.fillRect(0,0,cv.width,cv.height);
+  const g=SC&&SC.gauss;
+  if(g&&g.length){
+    const H=g.length, W=g[0].length;
+    const img=ctx.createImageData(W,H);
+    for(let r=0;r<H;r++) for(let c=0;c<W;c++){
+      const p=g[r][c], i=(r*W+c)*4;
+      // 概率 0→1：黑→蓝→青→黄→红
+      const t=Math.max(0,Math.min(1,p));
+      img.data[i]  =Math.round(255*Math.min(1,t*2));
+      img.data[i+1]=Math.round(255*Math.max(0,Math.min(1,(t-0.35)*2.2)));
+      img.data[i+2]=Math.round(255*(t<0.35? t*2.4 : Math.max(0,1-(t-0.35)*2.4)));
+      img.data[i+3]=255;
+    }
+    const t=document.createElement('canvas'); t.width=W; t.height=H;
+    t.getContext('2d').putImageData(img,0,0);
+    ctx.imageSmoothingEnabled=false; ctx.drawImage(t,0,0,cv.width,cv.height);
+  }
+  const st=(SC&&SC.gauss_stats)||{};
+  ctx.fillStyle='#7f8ea3'; ctx.font='11px sans-serif';
+  ctx.fillText(st.error?('不可用 '+st.error):('体素 '+(st.occupied_voxels??'—')+' / '+(st.voxels??'—')), 8, 16);
+}
+function drawDepth(){
+  const cv=$('depth'), ctx=cv.getContext('2d'); fit(cv);
+  ctx.fillStyle='#05070a'; ctx.fillRect(0,0,cv.width,cv.height);
+  const d=SC&&SC.depth;
+  if(d&&d.length){
+    const H=d.length, W=d[0].length;
+    let mx=0.1; for(let r=0;r<H;r++) for(let c=0;c<W;c++) if(d[r][c]>mx) mx=d[r][c];
+    const img=ctx.createImageData(W,H);
+    for(let r=0;r<H;r++) for(let c=0;c<W;c++){
+      const v=d[r][c], i=(r*W+c)*4;
+      if(v<=0){ img.data[i]=12;img.data[i+1]=14;img.data[i+2]=20; }
+      else { const t=Math.min(1,v/mx);
+        img.data[i]  =Math.round(255*Math.max(0,1-t*1.6));
+        img.data[i+1]=Math.round(255*(1-Math.abs(t-0.5)*1.8));
+        img.data[i+2]=Math.round(255*Math.min(1,t*1.6));
+      }
+      img.data[i+3]=255;
+    }
+    const t=document.createElement('canvas'); t.width=W; t.height=H;
+    t.getContext('2d').putImageData(img,0,0);
+    ctx.imageSmoothingEnabled=false; ctx.drawImage(t,0,0,cv.width,cv.height);
+  }
+  const st=(SC&&SC.depth_stats)||{};
+  ctx.fillStyle='#7f8ea3'; ctx.font='11px sans-serif';
+  ctx.fillText(st.error?('不可用 '+st.error):
+    ('有效 '+(st.valid_ratio!=null?Math.round(st.valid_ratio*100)+'%':'—')+
+     ' 中位深度 '+(st.median_depth_m??'—')+'m'), 8, 16);
+}
+
+function draw(){
+  if(!SC) return;
+  const ph={idle:'空闲',planning:'规划中',scanning:'扫描中',moving:'移动中',done:'到达',stopped:'已停止'}[SC.phase]||SC.phase;
+  $('phase').textContent='阶段 '+ph;
+  const ls=SC.llm_status||'unknown', lc=$('llm');
+  lc.textContent='GPT-6.1-sol · '+(ls==='connected'?'在线':(ls==='offline'?'离线':'不可达'));
+  lc.className='chip '+(ls==='connected'?'ok':(ls==='offline'?'warn':'err'));
+  const ec=$('estopchip'), eb=$('estop');
+  ec.textContent=SC.estop?'🛑 急停中':'急停 正常';
+  ec.className='chip '+(SC.estop?'err':'ok');
+  eb.className=SC.estop?'on':'';
+  eb.textContent=SC.estop?'🛑 已急停（点击解除）':'🛑 急停';
+
+  draw3D(); drawMap(); drawGauss(); drawDepth();
+  const t=Date.now();
+  $('dog').src='/api/dog.jpg?t='+t;
+  $('gsimg').src='/api/gs.jpg?t='+t;
+  const gst=SC.gs_stats||{};
+  $('gsinfo').textContent=gst.error?('不可用 '+gst.error):((gst.gaussians??'—')+' 个高斯 · '+(gst.line||''));
+  $('stereo').src='/api/stereo.jpg?t='+t;
+  if(SC.pose){
+    const deg=(SC.pose.yaw*180/Math.PI).toFixed(1);
+    $('pose').innerHTML=`<b>x ${SC.pose.x.toFixed(2)}　y ${SC.pose.y.toFixed(2)}</b><br>朝向 ${deg}°　高度 ${(SC.pose.z!=null?SC.pose.z.toFixed(3):'0.320')} m<br>速度 ${(SC.metrics&&SC.metrics.speed!=null?SC.metrics.speed.toFixed(2):'—')} m/s`;
+  }
+
+  const sec=SC.sectors||{};
+  const names=[['far_left','左远'],['left','左'],['center','正前'],['right','右'],['far_right','右远']];
+  let minv=99;
+  $('sectors').innerHTML=names.map(([k,l])=>{
+    const v=sec[k]; if(v!=null&&v<minv) minv=v;
+    const pct=v==null?0:Math.min(100,v/5*100);
+    const col=v==null?'#555':(v<0.45?'var(--err)':(v<1.0?'var(--warn)':'var(--ray)'));
+    return `<div class="sector"><span>${l}</span><div class="bar"><i style="width:${pct}%;background:${col}"></i></div><span>${v==null?'—':v.toFixed(2)+'m'}</span></div>`;
+  }).join('');
+  const m=SC.metrics||{};
+  const rows=[['最近障碍',minv<99?minv.toFixed(2)+' m':'—'],['距目标',m.dist_to_goal!=null?m.dist_to_goal+' m':'—'],
+    ['点云点数',SC.cloud?SC.cloud.length:'—'],['规划次数',m.plans??'—'],
+    ['移动步数',m.moves??'—'],['撞停',m.blocked??'—'],
+    ['路径验证 通过/否决',(m.validated??'—')+' / '+(m.rejected??'—')],
+    ['地图 free/occ/unknown',`${m.free??'—'}/${m.occ??'—'}/${m.unknown??'—'}`],
+    ['仿真时间',SC.t!=null?SC.t+' s':'—']];
+  $('kv').innerHTML=rows.map(r=>`<span>${r[0]}</span><span>${r[1]}</span>`).join('');
+
+  const log=SC.llm_log||[];
+  $('chat').innerHTML=log.slice().reverse().map(e=>{
+    if(e.role==='llm'){
+      let b=`<div class="msg gpt"><div class="who">GPT-6.1-sol</div>${esc(e.content||'')}`;
+      if(e.tool) b+=`<pre>调用 ${esc(e.tool)} ${esc(JSON.stringify(e.args||{}))}</pre>`;
+      if(e.done) b+='<pre>done</pre>';
+      return b+'</div>';
+    }
+    if(e.role==='result'){
+      return `<div class="msg tool ${e.ok===false?'bad':''}"><div class="who">执行结果</div><pre>${esc(e.tool||'')} → ${e.ok?'OK':'失败'}\n${esc(JSON.stringify(e.result||{}))}</pre></div>`;
+    }
+    if(e.role==='user') return `<div class="msg you"><div class="who">你</div>${esc(e.content||'')}</div>`;
+    return `<div class="msg sys">${esc(e.content||'')}</div>`;
+  }).join('');
+  if(SC.error) $('chat').insertAdjacentHTML('afterbegin',`<div class="msg sys">${esc(SC.error)}</div>`);
+
+  const mm=SC.memory||{}, named2=(mm.named)||{};
+  const mrows=[['本会话路点',mm.waypoints??'—'],['数据库总路点',mm.total_db??'—'],
+    ['历史会话',mm.sessions??'—'],['累计里程',mm.traveled_m!=null?mm.traveled_m+' m':'—'],
+    ['活动范围',mm.extent_m?JSON.stringify(mm.extent_m):'—'],['环境变化',mm.env_changes??'—'],
+    ['最窄处',mm.narrowest&&mm.narrowest.length?mm.narrowest[0].min_m+' m':'—']];
+  $('mem').innerHTML=mrows.map(r=>`<span>${r[0]}</span><span>${r[1]}</span>`).join('');
+  const keys=Object.keys(named2);
+  $('wps').innerHTML=keys.length?keys.map(n=>{const p=named2[n];
+    return `<div class="wp"><b>${esc(n)}</b><span class="tag">(${p.x.toFixed(2)}, ${p.y.toFixed(2)})</span>
+      <button onclick="gotoNamed('${esc(n)}')">去这里</button></div>`;}).join('')
+    :'<span style="color:var(--dim)">还没有（顶栏填名字 → 记住此处）</span>';
+}
+
+async function fetchState(){
+  try{ const r=await fetch('/api/state',{cache:'no-store'}); SC=await r.json(); draw(); }catch(e){}
+}
+async function gotoNamed(n){
+  await fetch('/api/mission',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({goal:n,instruction:'去航点 '+n})});
+}
+async function loadScenarios(){
+  try{ const r=await fetch('/api/scenarios'); const d=await r.json();
+    $('scn').innerHTML=Object.keys(d).map(k=>`<option value="${k}">${k}</option>`).join('');
+    const c=$('scn').value; if(c&&d[c]){$('gx').value=d[c].goal[0];$('gy').value=d[c].goal[1];}
+  }catch(e){}
+}
+$('scn').addEventListener('change',async()=>{
+  const r=await fetch('/api/scenarios'); const d=await r.json();
+  const s=d[$('scn').value]; if(s){$('gx').value=s.goal[0];$('gy').value=s.goal[1];}
+});
+$('go').addEventListener('click',async()=>{
+  const goal=[parseFloat($('gx').value),parseFloat($('gy').value)];
+  if(isNaN(goal[0])||isNaN(goal[1])){alert('目标坐标不对');return;}
+  await fetch('/api/mission',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({goal,instruction:`导航到 (${goal[0]}, ${goal[1]})`})});
+});
+$('savewp').addEventListener('click',async()=>{
+  const name=$('wpname').value.trim(); if(!name){alert('先填名字');return;}
+  await fetch('/api/waypoint',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({name,here:true})});
+});
+const act=b=>fetch('/api/action',{method:'POST',headers:{'Content-Type':'application/json'},
+  body:JSON.stringify(b)});
+$('act_emo').addEventListener('click',()=>act({kind:'emotion',id:19}));
+$('act_say').addEventListener('click',()=>act({kind:'speak',text:'我在这里'}));
+$('estop').addEventListener('click',async()=>{
+  await fetch(SC&&SC.estop?'/api/resume':'/api/estop',{method:'POST'});
+});
+$('splatbtn').addEventListener('click',()=>{
+  splat=!splat;
+  $('splatbtn').textContent='点云：'+(splat?'高斯光斑':'硬点');
+});
+
+loadScenarios(); fetchState();
+setInterval(fetchState,220);
+setInterval(()=>{ if(cam.auto) cam.yaw += 0.004; }, 50);
+</script>
+</body>
+</html>

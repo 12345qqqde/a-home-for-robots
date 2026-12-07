@@ -1,0 +1,1 @@
+{"model": "gpt-6-astra", "messages": [{"role": "user", "content": "只回复 ok"}], "max_tokens": 20, "reasoning_effort": "low"}

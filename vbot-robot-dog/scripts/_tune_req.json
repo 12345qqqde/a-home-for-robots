@@ -1,0 +1,1 @@
+{"model": "gpt-6.1-sol", "messages": [{"role": "system", "content": "只回一个 JSON。"}, {"role": "user", "content": "当前观测：8 扇区净空[7.2,5.3,5.4,5.2,5.3,1.1,1.0,6.9]m，请决策下一步，回 {\"why\":\"…\",\"action\":\"forward\",\"dist\":0.5}"}], "max_tokens": 300, "temperature": 0.2, "stream": true}

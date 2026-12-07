@@ -1,0 +1,24 @@
+{
+  "devices": [
+    {
+      "deviceId": "rdk-s600",
+      "kind": "rdk",
+      "host": "10.20.40.36",
+      "user": "sunrise",
+      "auth": {
+        "method": "private-key",
+        "privateKeyPath": "C:/Users/sunjunjie/.ssh/id_ed25519_rdk"
+      }
+    },
+    {
+      "deviceId": "vbot-dog",
+      "kind": "linux",
+      "host": "192.168.43.7",
+      "user": "vbot",
+      "auth": {
+        "method": "private-key",
+        "privateKeyPath": "C:/Users/sunjunjie/.ssh/id_ed25519_rdk"
+      }
+    }
+  ]
+}

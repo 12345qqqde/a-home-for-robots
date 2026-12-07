@@ -1,0 +1,333 @@
+#!/usr/bin/env python3
+"""Vbot 大监控大屏 —— 全部实时数据，无模拟无造假。
+
+数据源（全部真机实测端点）：
+  127.0.0.1:8766  dog_collector（SSH 隧道到机器狗，官方 aorta CLI）
+                  /api/state  位姿/雷达/运动/BMS/感知
+                  /api/left.jpg  /api/right.jpg  双目 JPEG
+  127.0.0.1:8770  dog_patrol（巡逻大脑）
+                  /api/patrol  巡逻状态/LLM 决策日志/轨迹
+
+本进程额外计算（真实算力，不是贴图）：
+  双目去畸变(cv2.undistort, 官方 rational_polynomial) → SGBM 立体匹配
+  → 视差 → 深度(Z = fx*B/d, B=0.0695m 来自 /slam/static_transforms 实测)
+  → 相机系点云 → 机体/世界系（用真位姿 yaw）→ 视觉占据栅格(累积+衰减)
+  → 与雷达点云做最近邻对齐误差评估
+"""
+from __future__ import annotations
+
+import io
+import json
+import math
+import os
+import threading
+import time
+import traceback
+import urllib.request
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+import cv2
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+PORT = int(os.environ.get("BS_PORT", "8775"))
+DOG = os.environ.get("DOG_URL", "http://127.0.0.1:8766")
+PATROL = os.environ.get("PATROL_URL", "http://127.0.0.1:8770")
+
+# ---- 真机标定（/stereo_left/camera_info 原始 1920x1080）----
+FX0, FY0, CX0, CY0 = 788.193359375, 788.234619140625, 957.283996582031, 538.738159179688
+DIST = np.array([0.669363796711, 0.034548588097, -0.000091960901,
+                 -0.000039125898, -0.001657722634, 1.045942544937,
+                 0.180312380195, -0.003936416935], np.float64)
+BASE_M = 0.0695          # TF: head_link->stereo_left y=+0.0349, ->stereo_right y=-0.0346
+CAM_FWD, CAM_LEFT = 0.098, 0.035   # TF 平移（head_link 前向/左向）
+
+SH = {"lock": threading.Lock(), "dog": {}, "patrol": {}, "vision": {},
+      "depth_jpg": None, "left": None, "right": None, "traj": [],
+      "err": {}, "t": {}}
+
+_ts = lambda: time.strftime("%H:%M:%S")
+
+
+def http_json(url: str, timeout: float = 5.0) -> dict:
+    with urllib.request.urlopen(url, timeout=timeout) as r:
+        return json.loads(r.read())
+
+
+def http_bytes(url: str, timeout: float = 6.0) -> bytes:
+    with urllib.request.urlopen(url, timeout=timeout) as r:
+        return r.read()
+
+
+def put(key, val, errkey=None):
+    with SH["lock"]:
+        SH[key] = val
+        SH["t"][errkey or key] = time.time()
+        if errkey and errkey in SH["err"]:
+            SH["err"].pop(errkey, None)
+
+
+def mark_err(key, msg):
+    with SH["lock"]:
+        SH["err"][key] = f"{_ts()} {msg}"[:300]
+        SH["t"][key] = time.time()
+
+
+class Vision:
+    """真实双目环境建模：去畸变→SGBM→深度→世界系点云→占据栅格。"""
+
+    def __init__(self):
+        self.n_disp = 128
+        self.bs = 5
+        self.sgbm = cv2.StereoSGBM_create(
+            minDisparity=0, numDisparities=self.n_disp, blockSize=self.bs,
+            P1=8 * self.bs * self.bs, P2=32 * self.bs * self.bs,
+            disp12MaxDiff=1, uniquenessRatio=10, speckleWindowSize=100,
+            speckleRange=2, mode=cv2.STEREO_SGBM_MODE_SGBM_3WAY)
+        self.grid = {}          # (ix, iy) -> 命中计数
+        self.res = 0.15
+        self.n_frames = 0
+        self.fps = 0.0
+        self.t_last = time.time()
+        self.k = None
+
+    def calib(self, w: int):
+        s = w / 1920.0
+        K = np.array([[FX0 * s, 0, CX0 * s], [0, FY0 * s, CY0 * s], [0, 0, 1]], np.float64)
+        return K, FX0 * s
+
+    def run(self):
+        while True:
+            t0 = time.time()
+            try:
+                Lb = http_bytes(f"{DOG}/api/left.jpg")
+                Rb = http_bytes(f"{DOG}/api/right.jpg")
+                L = cv2.imdecode(np.frombuffer(Lb, np.uint8), cv2.IMREAD_GRAYSCALE)
+                R = cv2.imdecode(np.frombuffer(Rb, np.uint8), cv2.IMREAD_GRAYSCALE)
+                if L is None or R is None:
+                    raise RuntimeError("JPEG 解码失败")
+                if L.shape != R.shape:
+                    raise RuntimeError(f"左右尺寸不一致 {L.shape} vs {R.shape}")
+                H, W = L.shape
+                K, fx = self.calib(W)
+                self.k = K
+                Lu = cv2.undistort(L, K, DIST)
+                Ru = cv2.undistort(R, K, DIST)
+                disp = self.sgbm.compute(Lu, Ru).astype(np.float32) / 16.0
+                d = disp
+                vmask = (d > 1.0) & (d < self.n_disp)
+                z = np.zeros_like(d)
+                z[vmask] = fx * BASE_M / d[vmask]
+                zmask = vmask & (z > 0.15) & (z < 6.0)
+
+                # 深度伪彩（真实视差→距离）
+                viz = np.zeros((H, W), np.uint8)
+                vv = (np.clip((z - 0.3) / 4.7, 0, 1) * 255).astype(np.uint8)
+                viz[zmask] = 255 - vv[zmask]
+                color = cv2.applyColorMap(viz, cv2.COLORMAP_TURBO)
+                color[~zmask] = (18, 18, 18)
+                ok, jpg = cv2.imencode(".jpg", color, [cv2.IMWRITE_JPEG_QUALITY, 82])
+                if ok:
+                    with SH["lock"]:
+                        SH["depth_jpg"] = jpg.tobytes()
+
+                # 点云（步长 3 抽取）
+                stride = 3
+                us, vs = np.where(zmask)
+                keep = (us % stride == 0) & (vs % stride == 0)
+                us, vs = us[keep], vs[keep]
+                zz = z[vs, us]
+                if len(us):
+                    X = (us.astype(np.float32) - CX0 * (W / 1920.0)) * zz / fx
+                    Y = (vs.astype(np.float32) - CY0 * (W / 1920.0)) * zz / fx
+                else:
+                    X = Y = zz = np.zeros(0, np.float32)
+
+                dog = SH.get("dog") or {}
+                pose = dog.get("pose") or {}
+                yaw = float(pose.get("yaw", 0.0))
+                px, py = float(pose.get("x", 0.0)), float(pose.get("y", 0.0))
+                has_pose = bool(pose)
+
+                # 相机系 → 机体（x前 y左 z上）→ 世界（只转 yaw）
+                fwd = zz + CAM_FWD
+                left = -X + CAM_LEFT
+                up = -Y
+                cy_, sy_ = math.cos(yaw), math.sin(yaw)
+                wx = px + cy_ * fwd - sy_ * left
+                wy = py + sy_ * fwd + cy_ * left
+                pts = np.stack([wx, wy, up], 1).astype(np.float32) if len(zz) else np.zeros((0, 3), np.float32)
+
+                # 视觉占据栅格（世界系，累积 + 时间衰减）
+                for (a, b) in zip(wx[::2], wy[::2]):
+                    key = (int(math.floor(a / self.res)), int(math.floor(b / self.res)))
+                    self.grid[key] = self.grid.get(key, 0.0) + 1.0
+                if self.n_frames % 3 == 0:
+                    for k in list(self.grid.keys()):
+                        self.grid[k] *= 0.92
+                        if self.grid[k] < 0.2:
+                            self.grid.pop(k, None)
+                self.n_frames += 1
+
+                # 与雷达的最近邻对齐误差（xy, 机体/世界同一系）
+                lidar = dog.get("lidar") or []
+                dd = float("nan")
+                if lidar and len(pts) > 20:
+                    lp = np.array([p[:3] for p in lidar[:600]], np.float32)
+                    # 雷达点在机体系(x前 y左 z上) → 世界系（与视觉同一 yaw 变换）
+                    lwx = px + cy_ * lp[:, 0] - sy_ * lp[:, 1]
+                    lwy = py + sy_ * lp[:, 0] + cy_ * lp[:, 1]
+                    wp = np.stack([lwx, lwy], 1)
+                    vp = pts[::4, :2]
+                    best = np.full(len(vp), 1e9, np.float32)
+                    for i in range(0, len(wp), 100):
+                        seg = wp[i:i + 100]
+                        if len(seg) == 0:
+                            continue
+                        dst = np.linalg.norm(vp[:, None, :] - seg[None, :, :], axis=2).min(1)
+                        best = np.minimum(best, dst)
+                    dd = float(np.median(best))
+
+                # 占据栅格下发（以狗为中心 12m 窗口）
+                ix0 = int(math.floor(px / self.res)) - 40
+                iy0 = int(math.floor(py / self.res)) - 40
+                cells = []
+                for (a, b), c in self.grid.items():
+                    i, j = a - ix0, b - iy0
+                    if 0 <= i < 80 and 0 <= j < 80:
+                        cells.append([i, j, round(min(c, 9.0), 1)])
+                cells.sort(key=lambda c: -c[2])
+                cells = cells[:2600]
+
+                now = time.time()
+                self.fps = 0.9 * self.fps + 0.1 / max(now - self.t_last, 1e-3)
+                self.t_last = now
+                vstat = {
+                    "valid_pct": round(float(zmask.mean() * 100), 1),
+                    "depth_p50": round(float(np.median(z[zmask])) if zmask.any() else 0, 2),
+                    "depth_p90": round(float(np.percentile(z[zmask], 90)) if zmask.any() else 0, 2),
+                    "points": int(len(pts)),
+                    "grid_cells": int(len(self.grid)),
+                    "align_err_m": None if math.isnan(dd) else round(dd, 2),
+                    "fps": round(self.fps, 1),
+                    "pose": has_pose,
+                    "w": W, "h": H,
+                    "ts": now,
+                    "fx": round(fx, 1), "baseline_m": BASE_M,
+                    "cells": cells, "ix0": ix0, "iy0": iy0,
+                    "pts3d": pts[::25].round(2).tolist(),
+                }
+                put("vision", vstat, "vision")
+                # 轨迹
+                if has_pose:
+                    with SH["lock"]:
+                        tr = SH["traj"]
+                        if not tr or abs(tr[-1][0] - px) + abs(tr[-1][1] - py) > 0.02:
+                            tr.append((px, py, yaw, now))
+                            if len(tr) > 400:
+                                tr.pop(0)
+            except Exception:
+                mark_err("vision", traceback.format_exc().splitlines()[-1])
+                time.sleep(1.0)
+            time.sleep(0.35)
+
+
+def merge_loop():
+    """汇总狗采集器 + 巡逻大脑状态。"""
+    while True:
+        try:
+            d = http_json(f"{DOG}/api/state", 6)
+            d.pop("left", None)
+            d.pop("right", None)
+            with SH["lock"]:
+                SH["dog"] = d
+                SH["t"]["dog"] = time.time()
+        except Exception:
+            mark_err("dog", "采集器 8766 无响应")
+        try:
+            p = http_json(f"{PATROL}/api/patrol", 6)
+            if isinstance(p.get("log"), list):
+                p["log"] = p["log"][-90:]
+            with SH["lock"]:
+                SH["patrol"] = p
+                SH["t"]["patrol"] = time.time()
+        except Exception:
+            mark_err("patrol", "巡逻服务 8770 无响应")
+        time.sleep(0.8)
+
+
+def img_loop():
+    while True:
+        for key, ep in (("left", "left"), ("right", "right")):
+            try:
+                b = http_bytes(f"{DOG}/api/{ep}.jpg")
+                with SH["lock"]:
+                    SH[key] = b
+                    SH["t"][key] = time.time()
+                if "img" in SH["err"]:
+                    SH["err"].pop("img", None)
+            except Exception:
+                mark_err("img", "双目图获取失败")
+        time.sleep(0.9)
+
+
+class H(BaseHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"
+
+    def log_message(self, *a):
+        pass
+
+    def _send(self, code, body=b"", ctype="application/json; charset=utf-8"):
+        self.send_response(code)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        try:
+            self.wfile.write(body)
+        except Exception:
+            pass
+
+    def do_GET(self):
+        p = self.path.split("?")[0]
+        if p == "/":
+            with open(os.path.join(HERE, "index.html"), "rb") as fh:
+                return self._send(200, fh.read(), "text/html; charset=utf-8")
+        if p == "/api/state":
+            now = time.time()
+            with SH["lock"]:
+                out = {
+                    "now": now,
+                    "dog": SH["dog"],
+                    "patrol": SH["patrol"],
+                    "vision": SH["vision"],
+                    "traj": SH["traj"][-300:],
+                    "err": dict(SH["err"]),
+                    "age": {k: round(now - v, 2) for k, v in SH["t"].items()},
+                }
+            return self._send(200, json.dumps(out, ensure_ascii=False).encode())
+        for name, key, ctype in (("/api/left.jpg", "left", "image/jpeg"),
+                                 ("/api/right.jpg", "right", "image/jpeg"),
+                                 ("/api/depth.jpg", "depth_jpg", "image/jpeg")):
+            if p == name:
+                with SH["lock"]:
+                    b = SH[key]
+                if not b:
+                    return self._send(204, b"", ctype)
+                return self._send(200, b, ctype)
+        if p == "/health":
+            return self._send(200, b'{"ok":true}')
+        self._send(404, b"{}")
+
+
+def main():
+    for fn in (merge_loop, img_loop):
+        threading.Thread(target=fn, daemon=True).start()
+    threading.Thread(target=Vision().run, daemon=True).start()
+    print(f"[bigscreen] http://127.0.0.1:{PORT}/  dog={DOG} patrol={PATROL}", flush=True)
+    ThreadingHTTPServer(("127.0.0.1", PORT), H).serve_forever()
+
+
+if __name__ == "__main__":
+    main()

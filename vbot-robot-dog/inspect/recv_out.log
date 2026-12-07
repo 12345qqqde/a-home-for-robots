@@ -1,0 +1,45 @@
+[recv] 监听 0.0.0.0:9110（等狗主动连入）
+[dec] left 解码器就绪[dec] right 解码器就绪
+
+[recv] 狗已连接 192.168.43.7:58586 协议=h265
+[recv] HTTP http://0.0.0.0:8781/  推流端口=9110
+[recv] 狗已连接 192.168.43.7:39004 协议=h265
+[recv] 狗已连接 192.168.43.7:41090 协议=h265
+[recv] 连接结束 ConnectionError: peer closed
+[recv] 连接结束 ConnectionError: peer closed
+[recv] 连接结束 ConnectionError: peer closed
+[recv] 狗已连接 192.168.43.7:54638 协议=h265
+[recv] 狗已连接 192.168.43.7:34908 协议=h265
+[recv] 连接结束 ConnectionError: peer closed
+[recv] 狗已连接 192.168.43.7:34974 协议=h265
+[recv] 连接结束 ConnectionError: peer closed
+[recv] 狗已连接 192.168.43.7:35462 协议=h265
+[recv] 连接结束 ConnectionError: peer closed
+[recv] 狗已连接 192.168.43.7:51942 协议=h265
+[recv] 狗已连接 192.168.43.7:51886 协议=h265
+[recv] 狗已连接 192.168.43.7:60768 协议=h265
+[recv] 狗已连接 192.168.43.7:37042 协议=h265
+[recv] 连接结束 ConnectionError: peer closed
+[recv] 连接结束 ConnectionError: peer closed
+[recv] 连接结束 ConnectionError: peer closed
+[recv] 连接结束 ConnectionError: peer closed
+[recv] 狗已连接 192.168.43.7:35944 协议=h265
+[recv] 连接结束 ConnectionError: peer closed
+[recv] 狗已连接 192.168.43.7:53834 协议=h265
+[recv] 狗已连接 192.168.43.7:52056 协议=h265
+[recv] 狗已连接 192.168.43.7:52146 协议=h265
+[recv] 狗已连接 192.168.43.7:55122 协议=h265
+[recv] 狗已连接 192.168.43.7:33210 协议=h265
+[recv] 狗已连接 192.168.43.7:41620 协议=h265
+[recv] 连接结束 ConnectionError: peer closed
+[recv] 连接结束 ConnectionError: peer closed
+[recv] 连接结束 ConnectionError: peer closed
+[recv] 连接结束 ConnectionError: peer closed
+[recv] 连接结束 ConnectionError: peer closed
+[recv] 狗已连接 192.168.43.7:55754 协议=h265
+[recv] 连接结束 ConnectionError: peer closed
+[recv] 狗已连接 192.168.43.7:52654 协议=h265
+[recv] 狗已连接 192.168.43.7:58678 协议=h265
+[recv] 连接结束 ConnectionError: peer closed
+[recv] 连接结束 ConnectionError: peer closed
+[recv] 连接结束 ConnectionError: peer closed

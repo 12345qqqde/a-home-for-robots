@@ -1,0 +1,10 @@
+[dog_node 16:35:41] stream lidar up pid=34636
+[dog_node 16:35:41] stream odom up pid=44292
+[dog_node 16:35:41] stream locomotion up pid=9384
+[dog_node 16:35:41] stream bms up pid=41048
+[dog_node 16:35:41] stream sm up pid=32876
+[dog_node 16:35:41] stream servo up pid=37572
+[dog_node 16:35:41] stream detections error OSError: [WinError 1455] 页面文件太小，无法完成操作。
+[dog_node 16:35:42] stream detections up pid=20576
+[dog_node 16:35:43] 架构=常驻流（7 个话题进程，稳态零 spawn）
+[dog_node 16:35:43] 状态落盘=D:\视觉抓取\_nodetest  看门狗=开  http://0.0.0.0:8791/

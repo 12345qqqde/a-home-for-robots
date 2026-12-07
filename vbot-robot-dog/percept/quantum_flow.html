@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>量子算力 · 运作实况</title>
+<style>
+:root{
+  --bg:#070b14; --panel:#0d1424; --line:#1d2942; --ink:#e8f0ff; --dim:#7d8db0;
+  --q:#22d3ee; --c:#f59e0b; --ok:#34d399; --bad:#f87171; --v:#a78bfa;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:radial-gradient(1200px 600px at 20% -10%,#12203a 0%,var(--bg) 60%);
+  color:var(--ink); font:13px/1.5 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;
+  overflow:hidden; user-select:none;
+}
+#app{display:flex;flex-direction:column;height:100vh}
+header{
+  display:flex;align-items:center;gap:8px;padding:8px 10px;
+  background:linear-gradient(90deg,#0b1striped,#0b1220);
+  background:linear-gradient(90deg,#101c33,#0a1120);
+  border-bottom:1px solid var(--line); cursor:move; flex:0 0 auto;
+}
+header .dot{width:8px;height:8px;border-radius:50%;background:var(--q);
+  box-shadow:0 0 10px var(--q);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.35}}
+header h1{font-size:13px;font-weight:600;letter-spacing:.4px}
+header .sub{font-size:10px;color:var(--dim);margin-left:auto;white-space:nowrap}
+.badge{font-size:10px;padding:1px 6px;border-radius:8px;border:1px solid var(--line);color:var(--dim)}
+.badge.live{color:var(--ok);border-color:#14532d;background:#052e1a}
+.badge.cache{color:var(--c);border-color:#4a3410;background:#2a1e05}
+
+/* 阶段导轨 */
+#rail{display:flex;gap:3px;padding:7px 10px;flex:0 0 auto;border-bottom:1px solid var(--line)}
+#rail .st{flex:1;height:22px;border-radius:4px;background:#111c31;border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--dim);
+  cursor:pointer;transition:.18s;position:relative;overflow:hidden}
+#rail .st.done{color:#9fb3d9;border-color:#25405f}
+#rail .st.on{color:#04121a;background:var(--q);border-color:var(--q);font-weight:700;
+  box-shadow:0 0 12px rgba(34,211,238,.45)}
+#rail .st .fill{position:absolute;left:0;top:0;bottom:0;background:rgba(34,211,238,.18);width:0}
+
+main{flex:1 1 auto;overflow:hidden;position:relative;padding:10px}
+#stage{height:100%;display:flex;flex-direction:column;gap:8px}
+#stitle{font-size:14px;font-weight:600;color:var(--q)}
+#sdesc{font-size:11.5px;color:#a9bad8;line-height:1.55;flex:0 0 auto}
+#viz{flex:1 1 auto;min-height:0;position:relative;background:var(--panel);
+  border:1px solid var(--line);border-radius:8px;overflow:hidden}
+#viz canvas{display:block;width:100%;height:100%}
+#metrics{display:flex;gap:6px;flex-wrap:wrap;flex:0 0 auto}
+.m{background:#101a2e;border:1px solid var(--line);border-radius:6px;padding:4px 8px;min-width:74px}
+.m b{display:block;font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
+.m span{font-size:9.5px;color:var(--dim)}
+.m.q b{color:var(--q)} .m.c b{color:var(--c)} .m.ok b{color:var(--ok)} .m.bad b{color:var(--bad)}
+
+footer{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:8px 10px;
+  border-top:1px solid var(--line);background:#0a1120}
+button{background:#152238;color:var(--ink);border:1px solid #26364f;border-radius:6px;
+  padding:5px 9px;font-size:11px;cursor:pointer;font-family:inherit}
+button:hover{border-color:var(--q);color:var(--q)}
+button.pri{background:#0e3a44;border-color:#155e6b;color:#a5f3fc}
+button:disabled{opacity:.45;cursor:not-allowed}
+select{background:#152238;color:var(--ink);border:1px solid #26364f;border-radius:6px;
+  padding:4px 6px;font-size:11px;font-family:inherit}
+#note{font-size:10px;color:var(--dim);margin-left:auto;text-align:right;max-width:46%;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#toast{position:absolute;left:50%;bottom:56px;transform:translateX(-50%);
+  background:#0e2a33;border:1px solid #155e6b;color:#a5f3fc;padding:6px 12px;border-radius:8px;
+  font-size:11px;opacity:0;transition:.25s;pointer-events:none;max-width:90%;text-align:center;z-index:9}
+#toast.on{opacity:1}
+.legend{position:absolute;right:8px;top:6px;font-size:9.5px;color:var(--dim);
+  background:rgba(7,11,20,.72);padding:3px 7px;border-radius:6px;border:1px solid var(--line)}
+.legend i{display:inline-block;width:8px;height:2px;vertical-align:middle;margin:0 3px 0 6px}
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="drag">
+    <span class="dot"></span>
+    <h1>量子算力 · 运作实况</h1>
+    <span class="badge" id="src">加载中</span>
+    <span class="sub" id="team">Metis</span>
+  </header>
+  <div id="dogbar" style="display:flex;flex-wrap:wrap;gap:4px 10px;padding:6px 10px;
+       background:#0d1729;border-bottom:1px solid #1d2b45;font:11px/1.5 'Segoe UI',sans-serif;color:#8fa6c8">
+    <span>巡逻 <b id="dRun" style="color:#f59e0b">—</b></span>
+    <span>步 <b id="dStep" style="color:#dbe7ff">—</b></span>
+    <span>位移 <b id="dDisp" style="color:#dbe7ff">—</b></span>
+    <span>已走过 <b id="dVis" style="color:#22d3ee">—</b> 格</span>
+    <span>位姿 <b id="dPose" style="color:#dbe7ff">—</b></span>
+    <span>雷达 <b id="dLid" style="color:#dbe7ff">—</b></span>
+    <span>前沿 <b id="dFr" style="color:#dbe7ff">—</b></span>
+    <span>量子下一站 <b id="dNext" style="color:#34d399">—</b></span>
+  </div>
+  <div id="rail"></div>
+  <main>
+    <div id="stage">
+      <div id="stitle">—</div>
+      <div id="sdesc">—</div>
+      <div id="viz"><canvas id="cv"></canvas><div class="legend" id="lg" style="display:none"></div></div>
+      <div id="metrics"></div>
+    </div>
+    <div id="toast"></div>
+  </main>
+  <footer>
+    <button id="play" class="pri">⏸ 暂停</button>
+    <button id="prev">◀</button>
+    <button id="next">▶</button>
+    <button id="go">▶ 让狗走</button>
+    <button id="halt">■ 停</button>
+    <button id="run">⟳ 立即重算</button>
+    <span id="note">—</span>
+  </footer>
+</div>
+<script>
+const API = location.origin.startsWith('http') ? location.origin : 'http://127.0.0.1:8911';
+const $ = s => document.querySelector(s);
+let DATA=null, idx=0, playing=true, t0=0, prog=0, raf=null;
+const DUR=[4200,6000,6000,4200,7000,6000,6000,4200];
+const cv=$('#cv'), ctx=cv.getContext('2d');
+let W=0,H=0,DPR=Math.min(2,window.devicePixelRatio||1);
+
+function fit(){
+  const r=$('#viz').getBoundingClientRect();
+  W=Math.max(80,r.width); H=Math.max(60,r.height);
+  cv.width=W*DPR; cv.height=H*DPR; ctx.setTransform(DPR,0,0,DPR,0,0);
+}
+new ResizeObserver(()=>{fit();draw(prog)}).observe($('#viz'));
+
+function toast(m,ms=2600){const t=$('#toast');t.textContent=m;t.classList.add('on');
+  clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),ms)}
+function metrics(list){
+  $('#metrics').innerHTML=list.map(m=>
+    `<div class="m ${m[2]||''}"><b>${m[1]}</b><span>${m[0]}</span></div>`).join('');
+}
+function legend(html){const l=$('#lg');l.style.display=html?'block':'none';l.innerHTML=html||''}
+
+/* ---------- 绘图工具 ---------- */
+function clear(){ctx.clearRect(0,0,W,H)}
+function route(ctx,pts,order,ox,oy,sx,sy,color,dash,width,prog){
+  if(!order||!pts.length)return;
+  ctx.save();ctx.strokeStyle=color;ctx.lineWidth=width||2;
+  ctx.setLineDash(dash||[]);ctx.beginPath();
+  const seq=order.concat([order[0]]);
+  const total=seq.length-1, upto=Math.max(0,Math.min(total,(prog==null?1:prog)*total));
+  for(let i=0;i<=Math.ceil(upto);i++){
+    const a=pts[seq[i]],b=pts[seq[Math.min(i+1,total)]];
+    const f=i<Math.floor(upto)?1:(upto-Math.floor(upto));
+    const x=ox+(a[0]+(b[0]-a[0])*f)*sx, y=oy-(a[1]+(b[1]-a[1])*f)*sy;
+    if(i===0)ctx.moveTo(ox+a[0]*sx,oy-a[1]*sy);
+    ctx.lineTo(x,y);
+  }
+  ctx.stroke();ctx.restore();
+}
+function nodes(ctx,pts,labels,ox,oy,sx,sy,color,r){
+  ctx.save();
+  const lb=labels||[];
+  pts.forEach((p,i)=>{
+    const x=ox+p[0]*sx,y=oy-p[1]*sy;
+    ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r||4,0,7);ctx.fill();
+    ctx.fillStyle='#dbe7ff';ctx.font='10px Segoe UI';ctx.textAlign='center';
+    ctx.fillText(lb[i]!=null?lb[i]:String.fromCharCode(65+i),x,y-8);
+  });ctx.restore();
+}
+function frame(pts,pad){
+  const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
+  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const sx=(W-pad*2)/Math.max(1e-6,x1-x0), sy=(H-pad*2)/Math.max(1e-6,y1-y0);
+  const s=Math.min(sx,sy);
+  return {ox:pad-x0*s+((W-pad*2)-(x1-x0)*s)/2, oy:H-pad+y0*s-((H-pad*2)-(y1-y0)*s)/2, s};
+}
+
+/* ---------- 各阶段 ---------- */
+const RENDER={
+problem(d,p){
+  clear();const f=frame(d.points,34);
+  ctx.strokeStyle='#16233c';ctx.lineWidth=1;
+  for(let i=0;i<=8;i++){const x=i*W/8;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();
+    const y=i*H/8;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+  route(ctx,d.points,null,f.ox,f.oy,f.s,f.s,'#223',[],1);
+  // 全连接淡线
+  ctx.save();ctx.strokeStyle='rgba(120,150,200,.16)';ctx.lineWidth=1;
+  for(let i=0;i<d.n;i++)for(let j=i+1;j<d.n;j++){
+    ctx.beginPath();ctx.moveTo(f.ox+d.points[i][0]*f.s,f.oy-d.points[i][1]*f.s);
+    ctx.lineTo(f.ox+d.points[j][0]*f.s,f.oy-d.points[j][1]*f.s);ctx.stroke()}
+  ctx.restore();
+  nodes(ctx,d.points,d.labels,f.ox,f.oy,f.s,f.s,'#22d3ee',5);
+  metrics([['巡检点',d.n,'q'],['排列总数',d.permutations,''],['变量数',d.n*d.n,'q']]);
+  legend('TSP · 最短闭合回路');
+},
+encode(d,p){
+  clear();const N=d.n_vars, cell=Math.min((W-16)/N,(H-16)/N);
+  const ox=(W-cell*N)/2, oy=(H-cell*N)/2;
+  const mx=Math.max(1,...d.Q.flat().map(Math.abs));
+  const upto=Math.floor(p*N);
+  for(let i=0;i<N;i++)for(let j=0;j<N;j++){
+    if(i>upto)continue;
+    const v=d.Q[i][j];
+    if(!v){ctx.fillStyle='#0f1729'}
+    else{const t=Math.min(1,Math.abs(v)/mx);
+      ctx.fillStyle=v>0?`rgba(248,113,113,${.18+t*.72})`:`rgba(52,211,153,${.18+t*.72})`}
+    ctx.fillRect(ox+j*cell,oy+i*cell,Math.max(1,cell-.6),Math.max(1,cell-.6));
+  }
+  // one-hot 分块线
+  ctx.strokeStyle='rgba(167,139,250,.5)';ctx.lineWidth=1;
+  const n=Math.round(Math.sqrt(N));
+  for(let k=0;k<=n;k++){const q=ox+k*n*cell;
+    ctx.beginPath();ctx.moveTo(q,oy);ctx.lineTo(q,oy+N*cell);ctx.stroke();
+    const r=oy+k*n*cell;ctx.beginPath();ctx.moveTo(ox,r);ctx.lineTo(ox+N*cell,r);ctx.stroke()}
+  metrics([['QUBO 变量',N,'q'],['非零元',d.nonzero,''],['惩罚 P',d.penalty,'c'],
+           ['系数范围',d.qmin+'…'+d.qmax,'']]);
+  legend('<i style="background:#f87171"></i>正 <i style="background:#34d399"></i>负 <i style="background:#a78bfa"></i>one-hot 块');
+},
+quantize(d,p){
+  clear();const s=d.search||[];if(!s.length)return;
+  const pad=34, bw=(W-pad*2)/s.length, maxHi=Math.max(8192,...s.map(x=>Math.max(Math.abs(x.hi),Math.abs(x.lo))));
+  const y0=H-30, sc=(H-70)/maxHi;
+  // 14 位上限线
+  ctx.save();ctx.strokeStyle='#f59e0b';ctx.setLineDash([5,4]);ctx.lineWidth=1.4;
+  const yl=y0-8192*sc;ctx.beginPath();ctx.moveTo(pad-8,yl);ctx.lineTo(W-pad+8,yl);ctx.stroke();
+  ctx.setLineDash([]);ctx.fillStyle='#f59e0b';ctx.font='10px Segoe UI';ctx.textAlign='left';
+  ctx.fillText('14 位上限 8192',pad-6,yl-5);ctx.restore();
+  const upto=Math.floor(p*s.length);
+  s.forEach((x,i)=>{
+    if(i>upto)return;
+    const h=Math.max(2,Math.max(Math.abs(x.hi),Math.abs(x.lo))*sc);
+    const bx=pad+i*bw+bw*.18, bwid=bw*.64;
+    ctx.fillStyle=x.ok?'rgba(34,211,238,.85)':'rgba(248,113,113,.7)';
+    ctx.fillRect(bx,y0-h,bwid,h);
+    if(x.scale===d.scale){ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.strokeRect(bx,y0-h,bwid,h)}
+    ctx.fillStyle=x.ok?'#a5f3fc':'#fca5a5';ctx.font='9.5px Segoe UI';ctx.textAlign='center';
+    ctx.fillText('s='+x.scale,bx+bwid/2,y0+12);
+    ctx.fillStyle='#7d8db0';ctx.fillText(x.resolution_mm+'mm',bx+bwid/2,y0+23);
+    ctx.fillText(x.ok?'✓':'✗',bx+bwid/2,y0-h-4);
+  });
+  metrics([['选中 scale',d.scale,'q'],['距离分辨率',d.resolution_mm+' mm','ok'],
+           ['行和/上三角',d.lo+'…'+d.hi,''],['惩罚比',d.pen_ratio,'c']]);
+  legend('柱高 = 最大系数量级 · ✗ 溢出');
+},
+submit(d,p){
+  clear();
+  const steps=[['构造请求','POST /v0/optimization-tasks'],['鉴权','Bearer qsk_…'],
+               ['平台排队','optimizer=cim · level='+d.tier],['硬件求解','CIM 采样'],
+               ['回传候选','candidates[]']];
+  const pad=26, lh=(H-pad*2)/steps.length;
+  const upto=p*steps.length;
+  steps.forEach((s,i)=>{
+    const y=pad+i*lh+lh/2, on=i<upto;
+    ctx.strokeStyle=on?'#22d3ee':'#22314d';ctx.lineWidth=2;
+    if(i<steps.length-1){ctx.beginPath();ctx.moveTo(pad+10,y+8);ctx.lineTo(pad+10,y+lh-8);ctx.stroke()}
+    ctx.fillStyle=on?'#22d3ee':'#1b2740';ctx.beginPath();ctx.arc(pad+10,y,6,0,7);ctx.fill();
+    ctx.fillStyle=on?'#e8f0ff':'#5d6d8c';ctx.font='600 12px Segoe UI';ctx.textAlign='left';
+    ctx.fillText(s[0],pad+26,y-1);
+    ctx.fillStyle=on?'#8fa5c8':'#4a5872';ctx.font='10px Segoe UI';
+    ctx.fillText(s[1],pad+26,y+13);
+  });
+  metrics([['任务',(d.task_id||'—').slice(0,8),'q'],['结果',d.outcome||'—',d.outcome==='succeeded'?'ok':''],
+           ['档位',d.tier,'c'],['云端',d.live?'已接入':'未接入',d.live?'ok':'bad']]);
+  legend(d.created_at?('提交 '+String(d.created_at).slice(11,19)+' → 完成 '+String(d.completed_at||'').slice(11,19)):'');
+},
+sample(d,p){
+  clear();const s=d.samples||[];if(!s.length)return;
+  const rows=Math.min(s.length,10), pad=10;
+  const rh=(H-pad*2)/rows, bits=(s[0].bits||[]).length||36;
+  const bw=Math.min(7,(W-150)/bits), ox=8;
+  const emin=Math.min(...s.map(x=>x.energy)), emax=Math.max(...s.map(x=>x.energy));
+  const upto=Math.floor(p*rows*1.6);
+  s.slice(0,rows).forEach((x,i)=>{
+    if(i>upto)return;
+    const y=pad+i*rh;
+    (x.bits||[]).forEach((b,j)=>{
+      ctx.fillStyle=b?'#22d3ee':'#16233c';
+      ctx.fillRect(ox+j*bw,y+rh*.22,Math.max(1,bw-1),Math.max(2,rh*.42));
+    });
+    const t=(x.energy-emin)/Math.max(1,emax-emin);
+    const bx=ox+bits*bw+8, bwid=W-bx-52;
+    ctx.fillStyle='#16233c';ctx.fillRect(bx,y+rh*.3,bwid,rh*.26);
+    ctx.fillStyle=x.valid?'rgba(52,211,153,.9)':'rgba(248,113,113,.8)';
+    ctx.fillRect(bx,y+rh*.3,bwid*(1-t*.85),rh*.26);
+    ctx.fillStyle='#c7d6f0';ctx.font='9.5px Segoe UI';ctx.textAlign='right';
+    ctx.fillText(String(x.energy),W-8,y+rh*.52);
+    ctx.textAlign='left';ctx.fillStyle=x.valid?'#34d399':'#f87171';
+    ctx.fillText(x.valid?'✓':'✗',ox+bits*bw+1,y+rh*.52);
+  });
+  metrics([['候选解',d.total,'q'],['最低能量',d.raw_best_energy,''],['比特/解',bits,'']]);
+  legend('<i style="background:#22d3ee"></i>bit=1 · 能量越低越好');
+},
+decode(d,p){
+  clear();
+  const s=(DATA.stages[4].data.samples||[]).slice(0,8);
+  const pad=14, rh=(H-pad*2)/Math.max(1,s.length);
+  const upto=Math.floor(p*s.length*1.3);
+  s.forEach((x,i)=>{
+    if(i>upto)return;
+    const y=pad+i*rh+rh/2;
+    ctx.fillStyle=x.valid?'rgba(52,211,153,.14)':'rgba(248,113,113,.12)';
+    ctx.fillRect(8,y-rh*.36,W-16,rh*.72);
+    ctx.strokeStyle=x.valid?'#34d399':'#f87171';ctx.lineWidth=1;
+    ctx.strokeRect(8,y-rh*.36,W-16,rh*.72);
+    ctx.font='600 11px Segoe UI';ctx.textAlign='left';
+    ctx.fillStyle=x.valid?'#34d399':'#f87171';
+    ctx.fillText(x.valid?'合法':'违规',16,y+4);
+    ctx.fillStyle='#a9bad8';ctx.font='10px Segoe UI';
+    const msg=x.valid
+      ? '路线 '+x.order.map(i=>String.fromCharCode(65+i)).join('→')+'  ·  '+x.length+' m'
+      : '行违规 '+x.row_violations+' · 列违规 '+x.col_violations+'（one-hot 不满足）';
+    ctx.fillText(msg,62,y+4);
+    ctx.textAlign='right';ctx.fillStyle='#7d8db0';
+    ctx.fillText('E='+x.energy,W-14,y+4);
+  });
+  const b=d.best;
+  metrics([['合法采样',d.valid+'/'+d.total,d.valid?'ok':'bad'],
+           ['最优路程',b?b.length+' m':'需修复',b?'q':'c'],
+           ['能量',b?b.energy:'—','']]);
+  legend(b?'✓ 用真实距离矩阵复核路程':'✗ 全部违规 → 量子引导经典修复');
+},
+compare(d,p){
+  clear();const pts=d.points,f=frame(pts,36);
+  const q=d.quantum||{},nn=d.nn||{},ex=d.exact||{};
+  route(ctx,pts,ex.order,f.ox,f.oy,f.s,f.s,'rgba(167,139,250,.75)',[3,3],1.6,p);
+  route(ctx,pts,nn.order,f.ox,f.oy,f.s,f.s,'rgba(245,158,11,.85)',[6,4],1.8,p);
+  route(ctx,pts,q.order,f.ox,f.oy,f.s,f.s,'#22d3ee',[],2.6,p);
+  nodes(ctx,pts,d.labels,f.ox,f.oy,f.s,f.s,'#e8f0ff',4);
+  const L=[['量子 CIM',q.length,'#22d3ee'],['最近邻',nn.length,'#f59e0b'],['精确最优',ex.length,'#a78bfa']];
+  const mx=Math.max(...L.map(x=>x[1]||0))*1.12;
+  L.forEach((x,i)=>{
+    const y=H-14-i*0; // 条形放在底部一行
+  });
+  // 底部三根条
+  const bh=8, gap=13, by=H-12;
+  L.forEach((x,i)=>{
+    const yy=by-i*gap, w=(W-96)*((x[1]||0)/mx);
+    ctx.fillStyle='#16233c';ctx.fillRect(76,yy-bh,W-96,bh);
+    ctx.fillStyle=x[2];ctx.fillRect(76,yy-bh,w*p,bh);
+    ctx.fillStyle='#c7d6f0';ctx.font='9.5px Segoe UI';ctx.textAlign='left';
+    ctx.fillText(x[0],6,yy-1);
+    ctx.textAlign='right';ctx.fillText((x[1]||0)+' m',W-6,yy-1);
+  });
+  metrics([['量子路程',(q.length||'—')+' m','q'],['比最近邻省',
+           (d.gain_vs_nn_pct!=null?d.gain_vs_nn_pct+'%':'—'),'ok'],
+           ['与最优差',(q.length&&ex.length?Math.abs(q.length-ex.length).toFixed(3)+' m':'—'),'']]);
+  legend('<i style="background:#22d3ee"></i>量子 <i style="background:#f59e0b"></i>最近邻 <i style="background:#a78bfa"></i>精确');
+},
+quota(d,p){
+  clear();const q=d.quota||{},pad=24;
+  const tiers=[['fast',q.fast||{},'#f59e0b',10],['ultra',q.ultra||{},'#22d3ee',1]];
+  const bh=26, gap=54;
+  tiers.forEach((t,i)=>{
+    const y=pad+i*gap+30, used=t[1].consumed||t[1].used||0, grant=t[1].granted||t[1].total||0;
+    const left=t[1].available!=null?t[1].available:(t[1].remaining!=null?t[1].remaining:Math.max(0,grant-used));
+    const w=W-pad*2;
+    ctx.fillStyle='#c7d6f0';ctx.font='600 12px Segoe UI';ctx.textAlign='left';
+    ctx.fillText('CIM '+t[0],pad,y-10);
+    ctx.fillStyle='#7d8db0';ctx.font='10px Segoe UI';ctx.textAlign='right';
+    ctx.fillText('单次扣 '+t[3]+' · 剩 '+left,W-pad,y-10);
+    ctx.fillStyle='#16233c';ctx.fillRect(pad,y,w,bh);
+    const f=grant?Math.min(1,used/grant):0;
+    ctx.fillStyle=t[2];ctx.globalAlpha=.85;ctx.fillRect(pad,y,w*f*p,bh);ctx.globalAlpha=1;
+    ctx.strokeStyle='#26364f';ctx.strokeRect(pad,y,w,bh);
+    ctx.fillStyle='#e8f0ff';ctx.font='10px Segoe UI';ctx.textAlign='left';
+    ctx.fillText('已用 '+used+' / 授予 '+grant,pad+6,y+17);
+  });
+  const y=pad+2*gap+34;
+  ctx.fillStyle='#a9bad8';ctx.font='11px Segoe UI';ctx.textAlign='left';
+  ctx.fillText('云端任务累计 '+d.tasks_succeeded+'/'+d.tasks_total+' 全部 succeeded',pad,y);
+  ctx.fillStyle='#7d8db0';ctx.font='10px Segoe UI';
+  ctx.fillText('限速：CIM 1 QPS / 5 QPM · SA 10 次/分',pad,y+18);
+  metrics([['fast 剩余',(q.fast||{}).available!=null?(q.fast||{}).available:'—','c'],
+           ['ultra 剩余',(q.ultra||{}).available!=null?(q.ultra||{}).available:'—','q'],
+           ['本次消耗',d.cost,'']]);
+  legend('');
+}};
+
+function draw(p){
+  if(!DATA)return;
+  const st=DATA.stages[idx];
+  try{RENDER[st.id](st.data,Math.max(0,Math.min(1,p)))}catch(e){clear();
+    ctx.fillStyle='#f87171';ctx.font='11px Segoe UI';ctx.fillText('渲染错误 '+e.message,10,20)}
+}
+function show(i){
+  idx=(i+DATA.stages.length)%DATA.stages.length;
+  const st=DATA.stages[idx];
+  $('#stitle').textContent=st.name;
+  $('#sdesc').textContent=st.desc;
+  [...$('#rail').children].forEach((e,k)=>{
+    e.classList.toggle('on',k===idx);e.classList.toggle('done',k<idx);
+    e.querySelector('.fill').style.width=k<idx?'100%':'0'});
+  t0=performance.now();prog=0;fit();draw(0);
+  $('#note').textContent=st.name.replace(/^[①②③④⑤⑥⑦⑧]\s*/,'')+' · '+(idx+1)+'/8';
+}
+function loop(now){
+  raf=requestAnimationFrame(loop);
+  if(!DATA)return;
+  if(playing){
+    prog=Math.min(1,(now-t0)/DUR[idx]);
+    const f=$('#rail').children[idx].querySelector('.fill');
+    if(f)f.style.width=(prog*100)+'%';
+    draw(prog);
+    if(prog>=1){ if(idx<DATA.stages.length-1) show(idx+1); else {playing=false;syncPlay();toast('一轮完成 · 点 ▶ 重播')} }
+  }
+}
+function syncPlay(){$('#play').textContent=playing?'⏸ 暂停':'▶ 播放'}
+
+let LIVE=null, lastTask='', dogTimer=null;
+
+function paintDog(d,a){
+  if(!d)return;
+  const run=$('#dRun');
+  run.textContent=d.running?'跑动中':(d.state==='done'?'本轮结束':'待命');
+  run.style.color=d.running?'#34d399':'#f59e0b';
+  $('#dStep').textContent=d.step!=null?d.step:'—';
+  $('#dDisp').textContent=d.displacement||'—';
+  $('#dVis').textContent=d.visited!=null?d.visited:'—';
+  $('#dPose').textContent=d.pose?('('+d.pose[0]+', '+d.pose[1]+')'):'—';
+  $('#dLid').textContent=(d.lidar_pts||0)+'点 / '+(d.lidar_age!=null?d.lidar_age+'s':'—')
+    +(d.stale?' ⚠陈旧':'');
+  $('#dFr').textContent=d.n_frontiers!=null?d.n_frontiers:'—';
+  $('#dNext').textContent=(a&&a.next)?(a.next.label+' ('+a.next.xy[0]+', '+a.next.xy[1]+')'):'—';
+}
+
+function applyStages(j){
+  DATA={ok:true,stages:j.stages,source:j.source,live:j.live};
+  $('#rail').innerHTML=DATA.stages.map((s,i)=>
+    `<div class="st" data-i="${i}"><span class="fill"></span>${i+1}</div>`).join('');
+  [...$('#rail').children].forEach(e=>e.onclick=()=>{show(+e.dataset.i);playing=true;syncPlay()});
+  const liveSrc=j.source==='live_patrol';
+  $('#src').textContent=liveSrc?'实时 · 真实前沿':'真实云端回执';
+  $('#src').className='badge '+(j.live?'live':'cache');
+}
+
+async function load(){
+  try{
+    const r=await fetch(API+'/api/live',{cache:'no-store'});
+    const j=await r.json();
+    if(!j.ok)throw new Error(j.err||'接口失败');
+    LIVE=j;applyStages(j);paintDog(j.dog,j.advice);
+    if(j.advice)lastTask=j.advice.task_id;
+    show(0);playing=true;syncPlay();
+    noteLive(j);
+  }catch(e){toast('加载失败：'+e.message,5000);$('#src').textContent='离线';$('#src').className='badge cache'}
+  try{
+    const s=await (await fetch(API+'/api/summary',{cache:'no-store'})).json();
+    $('#team').textContent=(s.team&&(s.team.name||s.team.slug))||'Metis';
+  }catch(e){}
+}
+
+function noteLive(j){
+  const h=(j.history||[]).slice(-3).reverse();
+  const txt=h.map(x=>`#${x.task_id} 步${x.step} 合法${x.valid}/${x.total} ${x.length||'—'}m → ${x.next?x.next.label:'—'}`).join('  |  ');
+  $('#note').textContent=(j.busy?'☁ 正在云端求解… ':'')+(txt||'等待第一次实时决策')
+    +(j.err?'  ⚠ '+j.err:'');
+}
+
+async function pollLive(){
+  try{
+    const j=await (await fetch(API+'/api/live',{cache:'no-store'})).json();
+    if(!j.ok)return;
+    LIVE=j;paintDog(j.dog,j.advice);noteLive(j);
+    const t=j.advice&&j.advice.task_id;
+    if(t&&t!==lastTask){                 // 新的真实云端决策 → 重播整条链路
+      lastTask=t;applyStages(j);show(0);playing=true;syncPlay();
+      const a=j.advice;
+      toast('新量子决策 · 任务 '+t.slice(0,8)+' · 合法 '+a.valid_samples+'/'+a.samples
+        +' · 回路 '+(a.length||'—')+'m · 下一站 '+(a.next?a.next.label:'—'),6000);
+    }else if(j.stages&&DATA&&j.source==='live_patrol'&&DATA.source!=='live_patrol'){
+      applyStages(j);show(0);playing=true;syncPlay();
+    }
+  }catch(e){}
+}
+
+async function runLive(){
+  const b=$('#run');b.disabled=true;b.textContent='☁ 重算中…';
+  toast('已请求：用狗当前真实前沿立刻做一次云端 CIM 求解',8000);
+  try{
+    await fetch(API+'/api/advise/refresh',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
+  }catch(e){toast('请求失败：'+e.message,5000)}
+  setTimeout(()=>{b.disabled=false;b.textContent='⟳ 立即重算'},1200);
+}
+
+$('#play').onclick=()=>{if(!playing&&prog>=1)show(0);playing=!playing;
+  if(playing)t0=performance.now()-prog*DUR[idx];syncPlay()};
+$('#prev').onclick=()=>{show(idx-1);playing=true;syncPlay()};
+$('#next').onclick=()=>{show(idx+1);playing=true;syncPlay()};
+$('#run').onclick=runLive;
+$('#go').onclick=async()=>{
+  const b=$('#go');b.disabled=true;
+  try{
+    const j=await (await fetch(API+'/api/patrol/start',{method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({goal:'自主探索未覆盖区域，按量子回路顺序走',max_steps:30,vision:false})})).json();
+    toast(j.ok?'巡逻已启动 · 量子算力开始按真实前沿选路':('启动失败：'+(j.err||'')),5000);
+  }catch(e){toast('启动失败：'+e.message,5000)}
+  setTimeout(()=>b.disabled=false,1500);
+};
+$('#halt').onclick=async()=>{
+  try{
+    await fetch(API+'/api/patrol/stop',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
+    toast('已请求停止巡逻',3000);
+  }catch(e){toast('停止失败：'+e.message,4000)}
+};
+document.addEventListener('keydown',e=>{
+  if(e.code==='Space'){e.preventDefault();$('#play').click()}
+  if(e.code==='ArrowRight')$('#next').click();
+  if(e.code==='ArrowLeft')$('#prev').click();
+});
+fit();load();dogTimer=setInterval(pollLive,4000);raf=requestAnimationFrame(loop);
+</script>
+</body>
+</html>

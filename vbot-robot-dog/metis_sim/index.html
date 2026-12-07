@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Metis 虚拟仿真 · 环境快速搭建 · 虚拟狗扫描</title>
+<style>
+  :root{--bg:#0b0e14;--panel:#121722;--line:#243044;--txt:#dfe7f3;--dim:#8a98ad;--acc:#3ee0c5;--acc2:#ffb454}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font:13px/1.5 "Segoe UI",Consolas,sans-serif}
+  header{display:flex;align-items:center;gap:14px;padding:10px 16px;border-bottom:1px solid var(--line);background:#0e131d}
+  header h1{font-size:16px;margin:0;letter-spacing:1px}
+  header .tag{padding:2px 8px;border:1px solid var(--acc);color:var(--acc);border-radius:10px;font-size:11px}
+  header .sub{color:var(--dim);font-size:12px;margin-left:auto}
+  main{display:grid;grid-template-columns:1fr 360px;gap:12px;padding:12px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px}
+  canvas{width:100%;background:#0d1119;border-radius:8px;display:block}
+  .row{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+  button{background:#1b2536;color:var(--txt);border:1px solid #33415a;border-radius:8px;padding:7px 12px;cursor:pointer;font-size:13px}
+  button:hover{background:#243149}
+  button.pri{border-color:var(--acc);color:var(--acc)}
+  button.warn{border-color:var(--acc2);color:var(--acc2)}
+  select{background:#1b2536;color:var(--txt);border:1px solid #33415a;border-radius:8px;padding:7px;font-size:13px}
+  .inset{display:flex;gap:8px;margin:8px 0}
+  .inset .box{flex:1;background:#0d1119;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .inset img{width:100%;display:block;aspect-ratio:16/10;object-fit:cover;image-rendering:auto}
+  .inset .lbl{font-size:11px;color:var(--dim);padding:3px 6px}
+  .kv{display:grid;grid-template-columns:88px 1fr;gap:2px 8px;font-size:12px}
+  .kv b{color:var(--dim);font-weight:400}
+  .kv span{color:var(--txt);word-break:break-all}
+  .mono{font-family:Consolas,monospace}
+  .badge{display:inline-block;padding:1px 7px;border-radius:9px;font-size:11px;background:#1c2a3f;color:var(--acc)}
+  .badge.amber{background:#33281a;color:var(--acc2)}
+  .log{height:120px;overflow:auto;font-size:11px;color:var(--dim);border-top:1px dashed var(--line);margin-top:6px;padding-top:6px}
+  .planbox{font-size:12px;color:#bcd2ea}
+  @media(max-width:1000px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>METIS 虚拟仿真 · 环境快速搭建</h1>
+  <span class="tag">虚拟狗 · RGB-D + LiDAR + 自动扫描</span>
+  <span class="tag">QUBO 覆盖路线规划</span>
+  <span class="sub" id="hint">127.0.0.1:8899 · 真机不可用时的离线训练环境</span>
+</header>
+<main>
+  <section class="card">
+    <div class="row">
+      <select id="scene">
+        <option value="warehouse">仓库 warehouse</option>
+        <option value="office">办公区 office</option>
+        <option value="exhibition">展厅 exhibition</option>
+      </select>
+      <button id="btnScene">载入场景</button>
+      <button class="pri" id="btnPlan">用 Metis 规划路线</button>
+      <button id="btnStart">开始扫描</button>
+      <button class="warn" id="btnStop">暂停</button>
+      <button id="btnReset">重置</button>
+    </div>
+    <canvas id="map" width="1100" height="720"></canvas>
+    <div class="log mono" id="log"></div>
+  </section>
+  <aside>
+    <div class="card">
+      <div class="inset">
+        <div class="box"><div class="lbl">狗视角 RGB（虚拟双目）</div><img id="fpv" alt="fpv"></div>
+        <div class="box"><div class="lbl">深度图</div><img id="depth" alt="depth"></div>
+      </div>
+      <div class="kv">
+        <b>场景</b><span id="kScene">-</span>
+        <b>位姿</b><span id="kPose">-</span>
+        <b>状态</b><span id="kState">-</span>
+        <b>栅格覆盖</b><span id="kGrid">-</span>
+        <b>扫描进度</b><span id="kWp">-</span>
+        <b>渲染</b><span id="kFps">-</span>
+        <b>训练样本</b><span id="kData">-</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="badge" id="planMethod">规划：未规划</div>
+      <div class="planbox" id="planInfo" style="margin-top:6px">点「用 Metis 规划路线」：在自由空间选覆盖点，把「巡检顺序」编码成 QUBO（位置编码 TSP），本机 SA 求解；配置 METIS_API_KEY 时同一份 QUBO 直接提交云端 SA。</div>
+    </div>
+  </aside>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let scene=null, state=null, lidar=null;
+const canvas=$("map"), ctx=canvas.getContext("2d");
+const W=canvas.width, H=canvas.height;
+let logLines=[];
+function log(s){const t=new Date().toTimeString().slice(0,8);logLines.push(`[${t}] ${s}`);if(logLines.length>60)logLines.shift();$("log").textContent=logLines.join("\n");$("log").scrollTop=9e9;}
+
+function mapXY(x,y,w,h,pad){ // world -> canvas
+  const s=Math.min((W-2*pad)/w,(H-2*pad)/h);
+  return [pad+x*s, H-pad-y*s, s];
+}
+function draw(){
+  if(!scene) return;
+  const [w,h]=scene.size, pad=26;
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle="#0b0f16"; ctx.fillRect(0,0,W,H);
+  const [ox,oy,s]=mapXY(0,0,w,h,pad);
+  // 地板
+  ctx.fillStyle="#121826";
+  ctx.fillRect(ox,oy-h*s,w*s,h*s);
+  // 网格
+  ctx.strokeStyle="#1a2233"; ctx.lineWidth=1;
+  for(let gx=0;gx<=w;gx+=1){const p=mapXY(gx,0,w,h,pad);ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(p[0],p[1]-h*s);ctx.stroke();}
+  for(let gy=0;gy<=h;gy+=1){const p=mapXY(0,gy,w,h,pad);ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(p[0]+w*s,p[1]);ctx.stroke();}
+  // 占据栅格（已知/占用）
+  if(state&&state.grid){
+    // 不逐格画：用覆盖色块
+  }
+  if(scene.pois){
+    scene.pois.forEach((p,i)=>{
+      const q=mapXY(p[0],p[1],w,h,pad);
+      ctx.beginPath();ctx.arc(q[0],q[1],5,0,7);ctx.fillStyle=i===0?"#ffb454":"#3ee0c5";ctx.fill();
+      ctx.fillStyle="#0b0e14";ctx.font="10px Consolas";ctx.fillText(String(i),q[0]-3,q[1]+3);
+    });
+  }
+  // 墙
+  ctx.strokeStyle="#8a8377"; ctx.lineWidth=2.2;
+  scene.walls.forEach(([x1,y1,x2,y2])=>{const a=mapXY(x1,y1,w,h,pad),b=mapXY(x2,y2,w,h,pad);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();});
+  // 箱体
+  scene.boxes.forEach(b=>{
+    const cx=b.cx,cy=b.cy,ang=b.ang||0,c=Math.cos(ang),sn=Math.sin(ang);
+    const pts=[[-b.w/2,-b.h/2],[b.w/2,-b.h/2],[b.w/2,b.h/2],[-b.w/2,b.h/2]].map(([px,py])=>mapXY(cx+c*px-sn*py,cy+sn*px+c*py,w,h,pad));
+    ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();
+    ctx.fillStyle=(b.color||"#889")+"aa";ctx.fill();ctx.strokeStyle=b.color||"#889";ctx.lineWidth=1.5;ctx.stroke();
+  });
+  // 路线
+  if(state&&state.plan&&state.route_len>0){
+    // 路线由 state 中 route 点给出（服务端不返回 route 坐标，用 plan.points 顺序近似）
+    const pts=state.plan.points||[];
+    if(pts.length){
+      const order=state.plan.order||pts.map((_,i)=>i);
+      ctx.strokeStyle="#3ee0c5cc";ctx.lineWidth=1.6;ctx.beginPath();
+      const start=mapXY(scene.start[0],scene.start[1],w,h,pad);
+      ctx.moveTo(start[0],start[1]);
+      order.forEach(i=>{const q=mapXY(pts[i][0],pts[i][1],w,h,pad);ctx.lineTo(q[0],q[1]);});
+      ctx.stroke();
+    }
+  }
+  // 激光
+  if(lidar&&state){
+    const [px,py,yaw]=state.pose;const o=mapXY(px,py,w,h,pad);
+    ctx.strokeStyle="#3ee0c522";ctx.lineWidth=1;
+    ctx.beginPath();
+    lidar.ranges.forEach((r,i)=>{const a=-Math.PI+i*2*Math.PI/lidar.ranges.length;const q=mapXY(px+r*Math.cos(a),py+r*Math.sin(a),w,h,pad);ctx.moveTo(o[0],o[1]);ctx.lineTo(q[0],q[1]);});
+    ctx.stroke();
+  }
+  // 狗
+  if(state){
+    const [px,py,yaw]=state.pose;const o=mapXY(px,py,w,h,pad);
+    ctx.save();ctx.translate(o[0],o[1]);ctx.rotate(-yaw);
+    ctx.beginPath();ctx.moveTo(12,0);ctx.lineTo(-7,-7);ctx.lineTo(-4,0);ctx.lineTo(-7,7);ctx.closePath();
+    ctx.fillStyle=state.exploring?"#3ee0c5":"#7fd3ff";ctx.fill();
+    ctx.strokeStyle="#0b0e14";ctx.lineWidth=1.5;ctx.stroke();ctx.restore();
+    ctx.fillStyle="#cfe";ctx.font="11px Consolas";ctx.fillText(state.exploring?"● 扫描中":"◦ 待机",o[0]+14,o[1]-8);
+  }
+  // 比例尺
+  ctx.fillStyle="#8a98ad";ctx.font="11px Consolas";
+  const sc=mapXY(0,0,w,h,pad)[2];const bar=Math.round(sc*2);
+  ctx.fillRect(ox,H-16,bar,3);ctx.fillText("2 m",ox+bar+6,H-13);
+}
+async function fetchScene(){
+  scene=await (await fetch("/api/scene?scene="+$("scene").value)).json();
+  draw();
+}
+async function tick(){
+  try{
+    const s=await (await fetch("/api/state")).json();state=s;
+    if(lidar===null||(s.ticks&3)===0) lidar=await (await fetch("/api/lidar")).json();
+    // 面板
+    $("kScene").textContent=s.scene+"  "+scene.size[0].toFixed(0)+"×"+scene.size[1].toFixed(0)+" m";
+    $("kPose").textContent=`x=${s.pose[0]} y=${s.pose[1]} yaw=${s.pose[2]}`;
+    $("kState").textContent=(s.exploring?"扫描中":"待机")+"  wp "+s.wp+"/"+s.route_len;
+    $("kGrid").textContent=`known ${s.grid.known_cells} / occ ${s.grid.occupied} (${(s.grid.coverage*100).toFixed(1)}%)`;
+    $("kWp").textContent=s.route_len?`${Math.min(s.wp,s.route_len)}/${s.route_len} 点`:"-";
+    $("kFps").textContent=s.fps+" fps";
+    $("kData").textContent=s.dataset.frames+" 帧"+(s.dataset.dir?(" → "+s.dataset.dir):"");
+    if(s.plan){planPanel(s.plan);}
+    const ts=Date.now();
+    $("fpv").src="/api/fpv.png?t="+ts;
+    $("depth").src="/api/depth.png?t="+ts;
+    draw();
+  }catch(e){}
+  setTimeout(tick,280);
+}
+function planPanel(p){
+  $("planMethod").textContent="规划："+(p.method||"-")+(p.cloud&&p.cloud.task?" · 云端任务 "+p.cloud.task:"");
+  $("planMethod").className="badge"+(p.cloud&&p.cloud.error?" amber":"");
+  $("planInfo").innerHTML=
+    `覆盖点 <b>${p.points?p.points.length:0}</b> 个 · QUBO <b>${p.qubo?p.qubo.nvars:0}</b> 变量<br>`+
+    `本机 SA 路程 <b>${p.length_m} m</b> · 最近邻 ${p.nearest_neighbor_m} m · 改进 <b>${p.improvement_pct}%</b><br>`+
+    `能量 ${p.energy} · 耗时 ${p.ms||"-"} ms<br>`+
+    (p.cloud&&p.cloud.error?`<span style="color:#ffb454">云端未调用：${p.cloud.error}</span>`:"<span style='color:#3ee0c5'>QUBO 已就绪（同款可直接提交 Metis 云端 SA）</span>");
+}
+$("btnScene").onclick=async()=>{await fetch("/api/reset",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({scene:$("scene").value})});await fetchScene();log("载入场景 "+$("scene").value);};
+$("btnPlan").onclick=async()=>{
+  log("规划中：选点 → QUBO（位置编码 TSP）→ SA ...");
+  $("btnPlan").disabled=true;
+  const r=await (await fetch("/api/plan",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({scene:$("scene").value,k:8,use_cloud:true})})).json();
+  $("btnPlan").disabled=false;
+  if(r.ok){log(`规划完成：${r.plan.points.length} 点，路程 ${r.plan.length_m} m（最近邻 ${r.plan.nearest_neighbor_m}），改进 ${r.plan.improvement_pct}%`);}
+  else log("规划失败");
+  await fetchScene();
+};
+$("btnStart").onclick=async()=>{const r=await (await fetch("/api/start",{method:"POST"})).json();log(r.ok?"开始扫描":"无法开始："+r.msg);};
+$("btnStop").onclick=async()=>{await fetch("/api/stop",{method:"POST"});log("已暂停");};
+$("btnReset").onclick=async()=>{await fetch("/api/reset",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({scene:scene.name})});await fetchScene();log("已重置");};
+(async()=>{await fetchScene();log("就绪：先「用 Metis 规划路线」，再「开始扫描」");tick();})();
+</script>
+</body>
+</html>

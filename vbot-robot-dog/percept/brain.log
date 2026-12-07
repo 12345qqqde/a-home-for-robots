@@ -1,0 +1,96 @@
+[brain] http://127.0.0.1:8920/api/state  走+视觉仲裁+gated坐下抬爪
+[system] {"msg": "大脑启动：自主走 + 视觉仲裁 + gated坐下抬爪"}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.73m", "secs": 0.3}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.73m", "secs": 0.3}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.73m", "secs": 0.5}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.73m", "secs": 0.2}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.73m", "secs": 0.3}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.73m", "secs": 0.2}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.73m", "secs": 0.4}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.73m", "secs": 0.3}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.73m", "secs": 0.3}
+[vision] {"person": true, "hand": true, "reaching": false, "which": "unknown", "conf": 0.94, "note": "画面中央偏右穿条纹衣的人手臂弯在胸前，手部细节不清，未见朝镜头伸手。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.73m", "secs": 0.2}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.73m", "secs": 0.5}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.73m", "secs": 0.3}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.73m", "secs": 0.2}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.73m", "secs": 1.0}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.72m", "secs": 0.2}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.72m", "secs": 1.1}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.72m", "secs": 0.7}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.72m", "secs": 0.4}
+[vision] {"person": true, "hand": true, "reaching": false, "which": "none", "conf": 0.96, "note": "画面右侧条纹衣人物露出一截手臂，手臂自然下垂，没有伸向镜头。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.72m", "secs": 0.3}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.71m", "secs": 0.5}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.72m", "secs": 0.3}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.72m", "secs": 0.3}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.72m", "secs": 0.9}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.72m", "secs": 0.3}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.72m", "secs": 0.4}
+[vision] {"person": true, "hand": true, "reaching": false, "which": "unknown", "conf": 0.97, "note": "画面右侧穿条纹上衣的人一只手自然垂在身侧，没有朝镜头伸出。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.71m", "secs": 0.2}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.72m", "secs": 0.4}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.72m", "secs": 0.4}
+[vision] {"person": true, "hand": true, "reaching": false, "which": "none", "conf": 0.98, "note": "画面中央偏右背对镜头的条纹衫男子双臂可见，右臂弯曲，右手靠近腰侧。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.72m", "secs": 0.6}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.72m", "secs": 1.0}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.72m", "secs": 0.2}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.72m", "secs": 0.2}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.72m", "secs": 0.4}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.72m", "secs": 0.2}
+[vision] {"person": true, "hand": true, "reaching": false, "which": "none", "conf": 0.96, "note": "画面中间偏左的坐着的人将前臂伸向桌面，没有朝镜头伸手。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.72m", "secs": 0.4}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.72m", "secs": 1.9}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.72m", "secs": 0.5}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.72m", "secs": 1.1}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.72m", "secs": 0.7}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.72m", "secs": 0.7}
+[vision] {"person": true, "hand": true, "reaching": false, "which": "none", "conf": 0.97, "note": "画面中间偏右、背对镜头的条纹衫男子露出右臂，手垂在身侧，没有伸向镜头。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.72m", "secs": 3.0}
+[vision] {"person": true, "hand": true, "reaching": false, "which": "none", "conf": 0.98, "note": "画面左侧站立者的手臂垂在身侧，中间偏左的坐姿人物屈臂把手放在桌边，均未朝镜头伸手。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.72m", "secs": 4.8}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.72m", "secs": 1.3}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.72m", "secs": 0.7}
+[vision] {"person": true, "hand": true, "reaching": false, "which": "none", "conf": 0.99, "note": "画面中间偏右穿条纹上衣的人手臂自然垂在身侧，左侧穿浅色上衣的人手臂弯在身前，未见有人朝镜头伸手。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.71m", "secs": 3.1}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.71m", "secs": 1.6}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.72m", "secs": 1.3}
+[vision] {"person": true, "hand": true, "reaching": false, "which": "none", "conf": 0.97, "note": "画面左侧站立者的手臂弯在身前，右侧也露出部分手臂，没有人向镜头伸手。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.73m", "secs": 0.4}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.72m", "secs": 0.3}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.73m", "secs": 0.2}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.72m", "secs": 0.9}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.72m", "secs": 0.2}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.73m", "secs": 0.3}
+[vision] {"person": true, "hand": true, "reaching": false, "which": "none", "conf": 0.96, "note": "左侧有人弯腰将手伸向桌面，右侧条纹衣人物的手臂垂在身侧，未见有人向镜头伸手。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.73m", "secs": 0.2}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.73m", "secs": 0.3}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.73m", "secs": 0.3}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.72m", "secs": 0.5}
+[vision] {"person": true, "hand": true, "reaching": false, "which": "none", "conf": 0.96, "note": "画面右侧穿条纹上衣的人双臂垂在身体两侧，左侧穿浅色衣服的人弯着手臂靠向桌面，没有人朝镜头伸手。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.73m", "secs": 0.2}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.73m", "secs": 0.2}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.73m", "secs": 0.4}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.73m", "secs": 0.8}
+[vision] {"person": true, "hand": true, "reaching": false, "which": "unknown", "conf": 0.96, "note": "画面左侧站立的人露出部分手臂，弯着手肘将前臂放在身前，没有伸向镜头。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.73m", "secs": 1.5}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.73m", "secs": 0.7}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.72m", "secs": 0.4}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.72m", "secs": 0.6}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.72m", "secs": 0.5}
+[vision] {"person": true, "hand": true, "reaching": false, "which": "none", "conf": 0.96, "note": "画面左侧穿浅色衣服的人弯腰，一只手伸向桌面，没有朝镜头伸手。"}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.73m", "secs": 0.3}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.72m", "secs": 0.4}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.73m", "secs": 0.7}
+[move] {"dir": "forward", "dist": 0.45, "ok": false, "why": "正前净空 0.72m", "secs": 0.9}
+[move] {"dir": "forward", "dist": 0.36, "ok": false, "why": "正前净空 0.61m", "secs": 0.9}
+[vision] {"person": true, "hand": true, "reaching": false, "which": "unknown", "conf": 0.96, "note": "画面中央偏右的条纹衣男子背对镜头弯腰，一条手臂朝画面左侧伸出。"}
+[move] {"dir": "forward", "dist": 0.36, "ok": false, "why": "正前净空 0.61m", "secs": 0.2}
+[move] {"dir": "forward", "dist": 0.36, "ok": false, "why": "正前净空 0.61m", "secs": 0.3}
+[move] {"dir": "forward", "dist": 0.36, "ok": false, "why": "正前净空 0.61m", "secs": 0.3}
+[vision] {"person": true, "hand": true, "reaching": false, "which": "unknown", "conf": 0.94, "note": "画面左后方白衣人的手臂朝画面右侧伸出，未朝向镜头，左右手难以辨认。"}
+[move] {"dir": "forward", "dist": 0.36, "ok": false, "why": "正前净空 0.61m", "secs": 0.3}
+[move] {"dir": "forward", "dist": 0.36, "ok": false, "why": "正前净空 0.61m", "secs": 0.4}
+[move] {"dir": "forward", "dist": 0.36, "ok": false, "why": "正前净空 0.61m", "secs": 0.2}
+[move] {"dir": "forward", "dist": 0.36, "ok": false, "why": "正前净空 0.61m", "secs": 1.0}
+[move] {"dir": "forward", "dist": 0.36, "ok": false, "why": "正前净空 0.61m", "secs": 0.4}
