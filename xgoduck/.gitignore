@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 私密配置（只提交 .env.example）
+.env
+.env.local
+*.key
+*.pem
+
+# 模型与数据（体积大，用 scripts/download_models.sh 获取）
+models/
+vision/models/
+vision/testdata/
+vision/cockpit/
+*.hbm
+*.onnx
+*.bin
+*.pt
+
+# 运行时产物
+*.log
+*.wav
+*.jpg
+*.mp4
+!docs/media/*.jpg
+!docs/media/*.png
+!docs/media/*.mp4
+/tmp_*
+
+# 备份
+*.bak
+*.bak*
+*~
+
+# 编辑器
+.vscode/
+.idea/
+.DS_Store

@@ -1,0 +1,28 @@
+[
+  {
+    "name": "light_on",
+    "keywords": ["开灯", "把灯打开", "亮起来"],
+    "type": "http",
+    "method": "POST",
+    "url": "http://192.168.1.50/api/relay/1/on",
+    "body": {"channel": 1, "state": "on"},
+    "timeout": 3
+  },
+  {
+    "name": "light_off",
+    "keywords": ["关灯", "把灯关掉", "熄灯"],
+    "type": "http",
+    "method": "POST",
+    "url": "http://192.168.1.50/api/relay/1/off",
+    "body": {"channel": 1, "state": "off"},
+    "timeout": 3
+  },
+  {
+    "name": "fan_on",
+    "keywords": ["开风扇", "吹风"],
+    "type": "http",
+    "method": "GET",
+    "url": "http://192.168.1.51/on",
+    "timeout": 3
+  }
+]

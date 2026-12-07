@@ -79,7 +79,10 @@ firmware/    下位机固件（ESP32-S3）
 cad/         结构件、工程图
 docs/        设计文档、接线说明、BOM
 media/       演示视频、截图
+xgoduck/     子项目：一句话指挥三台机器人（曲景阳，独立 README）
 ```
+
+`xgoduck/` 是队友的独立子项目，说明见 [xgoduck/README.md](xgoduck/README.md)。
 
 一人一个目录提交，减少冲突。
 

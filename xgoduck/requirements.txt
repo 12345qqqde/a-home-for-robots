@@ -1,0 +1,26 @@
+# 运行环境：RDK S100P / RDK OS 4.0.5-Beta / Python 3.10.12
+# 下列版本号取自开发机实测（pip list），非最低要求。
+
+# 语音识别
+vosk==0.3.45
+sherpa-onnx==2.0.3
+
+# 语音合成
+edge-tts==7.4.2
+piper-tts==1.9.0
+
+# 视觉
+numpy==1.26.4
+opencv-python==4.11.0.86
+onnxruntime==1.23.2
+
+# 机械臂（松灵 Piper，CAN）
+piper_sdk==0.6.2
+
+# 网络
+requests==2.34.2
+websockets==15.0.1
+
+# 板端（随 RDK OS 预装，pip 安装可能失败）
+# Hobot.GPIO==0.0.2
+# hobot-vio==4.0.5
