@@ -1,0 +1,15 @@
+[Unit]
+Description=Xiaoxie: face / TFT / HDMI panel / e-skin gesture
+After=multi-user.target
+
+[Service]
+Type=simple
+WorkingDirectory=@APP_DIR@
+ExecStart=/usr/bin/python3 -u x5_p3_live_eyes.py
+Restart=always
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

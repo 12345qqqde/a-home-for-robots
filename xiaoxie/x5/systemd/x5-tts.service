@@ -1,0 +1,16 @@
+[Unit]
+Description=Xiaoxie: speech playback + wake word + voice upload
+After=multi-user.target x5-eyes.service
+
+[Service]
+Type=simple
+WorkingDirectory=@APP_DIR@
+ExecStartPre=-/sbin/modprobe snd-soc-simple-card
+ExecStart=/usr/bin/python3 -u tts_server.py --port 9100 --relay @PC_IP@:9200
+Restart=always
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

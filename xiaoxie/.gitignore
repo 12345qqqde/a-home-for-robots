@@ -1,0 +1,28 @@
+# 密钥与个人配置：只提交样例文件
+voice_config.json
+pc/voice_config.json
+speakers.json
+*.key
+
+# 运行时产物
+__pycache__/
+*.py[cod]
+affinity.json
+cache/
+voice/
+voice_enroll/
+
+# 模型（用 tools/fetch_models.py 下载）
+asr_model/
+tts_local/
+sv_model/
+
+# 音频与图片
+*.wav
+*.mp3
+!kws_model/*.wav
+
+# 编辑器
+.vscode/
+.idea/
+.DS_Store

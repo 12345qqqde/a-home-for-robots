@@ -1,0 +1,6 @@
+# RDK X5 端 (系统 python3, 一般已带 numpy/Pillow)
+numpy
+pyusb
+Pillow
+opencv-python
+sherpa-onnx==2.0.3

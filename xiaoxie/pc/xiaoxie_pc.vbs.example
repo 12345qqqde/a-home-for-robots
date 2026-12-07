@@ -1,0 +1,15 @@
+' XiaoXie PC services: start TTS relay + chat service on login (hidden windows)
+'
+' HOW TO USE
+'   1. Change the folder below to where you unzipped this repo (the pc\ folder).
+'   2. Rename this file to xiaoxie_pc.vbs
+'   3. Press Win+R, type: shell:startup  -> copy the file into that folder
+'   To disable autostart, just delete the file.
+'
+' NOTE: keep this file pure ASCII, or save it as UTF-16 LE, otherwise WScript
+'       may fail to parse a non-ASCII path on some systems.
+
+Set sh = CreateObject("WScript.Shell")
+sh.CurrentDirectory = "D:\xiaoxie\pc"
+sh.Run "py -3.10 tts_relay.py", 0, False
+sh.Run "py -3.10 voice_chat.py", 0, False

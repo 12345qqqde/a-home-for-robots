@@ -1,0 +1,6 @@
+# 电脑端
+numpy
+requests
+sherpa-onnx==2.0.3
+edge-tts
+paramiko

@@ -1,0 +1,12 @@
+# 统一行尾, 否则 Windows 上克隆下来 shell 脚本会带 \r, 在板子上跑不了
+* text=auto eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.vbs text eol=crlf
+
+# 二进制
+*.onnx binary
+*.npz binary
+*.wav binary

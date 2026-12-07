@@ -1,0 +1,19 @@
+{
+  "api_base": "https://ai-api-public.d-robotics.cc/v1",
+  "api_key": "sk-REPLACE_WITH_YOUR_KEY",
+  "model": "deepseek-v4-flash",
+  "reasoning_effort": "none",
+  "max_tokens": 300,
+  "history": 6,
+
+  "x5_host": "192.168.1.50",
+  "x5_port": 9100,
+  "body_host": "192.168.1.50",
+  "body_port": 9101,
+  "servo_count": 0,
+
+  "owner": "",
+  "only_owner": false,
+  "stranger_reply": "",
+  "speaker_threshold": 0.38
+}

@@ -1,0 +1,15 @@
+[Unit]
+Description=Xiaoxie: Feetech servo body service
+After=multi-user.target
+
+[Service]
+Type=simple
+WorkingDirectory=@APP_DIR@
+ExecStart=/usr/bin/python3 -u body_server.py
+Restart=always
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
