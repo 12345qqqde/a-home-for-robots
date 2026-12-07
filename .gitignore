@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.venv-cad/
+venv/
+pip-*/
+*.egg-info/
+
+# PlatformIO / 嵌入式构建产物
+.pio/
+.pioenvs/
+.piolibdeps/
+build/
+*.elf
+*.bin.tmp
+
+# 编辑器与系统
+.vscode/
+.idea/
+.cache/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 密钥与本地配置
+.env
+.env.*
+*.pem
+*_token*
+secrets/
+credentials*
+
+# 大文件与临时文件
+*.step
+*.stp
+*.tmp
+tmp_*
+*.log
